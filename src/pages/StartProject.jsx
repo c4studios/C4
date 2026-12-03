@@ -170,7 +170,7 @@ const TIMELINES = [
   { key: 'flexible', label: 'Flexible' },
 ];
 
-const fieldClass = "w-full rounded-sm px-4 py-3 text-[14px] focus:outline-none transition-colors duration-300";
+const fieldClass = "w-full rounded-sm px-4 py-3 text-base md:text-[14px] focus:outline-none transition-colors duration-300";
 const labelClass = "block text-[11px] uppercase tracking-[0.15em] font-medium mb-2";
 
 function PillSelect({ options, value, onChange }) {
@@ -180,6 +180,7 @@ function PillSelect({ options, value, onChange }) {
         <button
           key={opt.key}
           type="button"
+          aria-pressed={value === opt.key}
           onClick={() => onChange(value === opt.key ? '' : opt.key)}
           className="px-4 py-2 text-[12.5px] font-medium border rounded-sm transition-all duration-300"
           style={value === opt.key
@@ -354,6 +355,7 @@ export default function StartProject() {
                 className={fieldClass}
                 style={{ backgroundColor: 'var(--c4-card-bg)', border: '1px solid var(--c4-border)', color: 'var(--c4-text)' }}
                 required
+                autoComplete="name"
                 value={form.name}
                 onChange={e => update('name', e.target.value)}
                 placeholder="Your name"
@@ -367,6 +369,7 @@ export default function StartProject() {
                 style={{ backgroundColor: 'var(--c4-card-bg)', border: '1px solid var(--c4-border)', color: 'var(--c4-text)' }}
                 type="email"
                 required
+                autoComplete="email"
                 value={form.email}
                 onChange={e => update('email', e.target.value)}
                 placeholder="you@company.com"
@@ -385,6 +388,7 @@ export default function StartProject() {
               id="sp-company"
               className={fieldClass}
               style={{ backgroundColor: 'var(--c4-card-bg)', border: '1px solid var(--c4-border)', color: 'var(--c4-text)' }}
+              autoComplete="organization"
               value={form.company}
               onChange={e => update('company', e.target.value)}
               placeholder="Optional"
@@ -423,6 +427,7 @@ export default function StartProject() {
                         <button
                           key={addon}
                           type="button"
+                          aria-pressed={selected}
                           onClick={() => {
                             update('addOns', selected
                               ? form.addOns.filter(a => a !== addon)
