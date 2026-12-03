@@ -23,7 +23,7 @@ export default function SubmitButton({
     <button
       type="submit"
       disabled={submitting || disabled}
-      className="group relative inline-flex items-center gap-2 px-6 py-3 text-[11px] uppercase tracking-[0.14em] font-medium transition-all duration-300 disabled:pointer-events-none overflow-hidden"
+      className="group relative inline-flex items-center gap-2 px-6 py-3 text-[11px] uppercase tracking-[0.14em] font-medium transition-[background-color,color,opacity,transform] duration-300 disabled:pointer-events-none overflow-hidden"
       style={{
         backgroundColor: 'var(--c4-text)',
         color: 'var(--c4-bg)',
