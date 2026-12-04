@@ -14,9 +14,10 @@
  * Concepts view and this drum agree. The WA Police face follows them.
  *
  * What the faces may say. Every face has a Live site link. Only a concept
- * with a real case study entry (caseStudyData.jsx) gets a Case study link:
- * the WA Police concept has none (S1XTEEN got its entry on 31 Oct 2026).
- * Every face carries the
+ * with a real case study entry (caseStudyData.jsx) gets a Case study link.
+ * All five have one now: S1XTEEN got its entry on 31 Oct 2026, and the WA
+ * Police concept on 4 Dec 2026, so the drum and /Portfolio's Concepts view
+ * agree (Caleb: "make sure they're consistent"). Every face carries the
  * same notice: "Unofficial concept. Not affiliated with…" (S1XTEEN's own
  * site says "not made with or for", and its face keeps those words). Caleb
  * asked for the notice on all five on 15 Oct 2026. The Wooster and IOPA
@@ -118,14 +119,14 @@ const CONCEPT_FACES = [
   },
   {
     key: 'wapf',
-    slug: null,
+    slug: 'wa-police-force',
     name: 'WA Police Force',
     standing: 'Unofficial concept. Not affiliated with WA Police.',
     line: 'A front door for WA Police services. Every number and link on it was taken from the official pages.',
     img: cptWapf,
     avif: cptWapfAvif,
     live: 'https://wapf-concept.vercel.app',
-    caseStudy: null,
+    caseStudy: '/CaseStudy/wa-police-force',
     alt: 'The unofficial WA Police Force concept: the concept banner and the force’s crest above a police motorcyclist at a street event, beside the line “Every way in, on one page.”',
   },
 ];

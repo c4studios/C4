@@ -3219,6 +3219,241 @@ export const CASE_STUDIES = {
       'Episodes published since 26 October 2026',
     ],
   },
+
+  /* Neu, added 4 Dec 2026 at Caleb's request ("neu can go up on the concepts
+     page of c4 studios portfolio"). An unpaid concept to pitch to Neu. Facts
+     come from the concept's PRODUCT.md, DESIGN.md and research/FACTS.md and
+     the live site, read on 4 Dec 2026. Birchal and investment stay out, as
+     they do on the concept itself. Neu's photos and can art are theirs, as
+     the concept's footer says. */
+  'neu-drink': {
+    slug: 'neu-drink',
+    name: 'Neu Drink',
+    oneLiner: 'An unofficial concept site for Neu, a 4% vodka premix with no bubbles, led by Neu’s own campaign photos and a 10-second film of the can turning in mid-air.',
+    client: 'Concept. Australian vodka premix brand',
+    location: 'Australia',
+    timeline: '',
+    budget: '',
+    role: 'Solo (concept, design, development, 3D film, deployment)',
+    liveUrl: 'https://neu-drink-concept.vercel.app',
+    year: '2026',
+    /* Vercel project neu-drink-concept, oldest deployment
+       dpl_4r7hQM3odX7cqi7jJQSH7KFjbTz2, 2026-10-09 11:47 UTC. The product
+       film went in on 26 Oct 2026. */
+    firstDeployed: '2026-10-09',
+    category: 'web_design',
+    tags: ['Website', 'Concept', 'Beverage / RTD', 'Product Film', 'Next.js'],
+    featured: false,
+    concept: true,
+    budgetOrder: 0,
+
+    cover: null,
+    brandColor: '#F8DE08',
+    backdropStyle: { backgroundColor: '#c4c7d0' },
+    thumbnail: '/captures/neu-drink-concept-vercel-app/desktop/01-hero.png',
+    /* Straight apostrophes in photoCredit, as for S1XTEEN (B612 Mono). */
+    photoCredit: 'The photos and can artwork on the concept are Neu\'s own, from its store and its Instagram. They belong to Neu Drinks Pty Ltd and the people in them.',
+
+    overview: 'Unofficial concept. Not affiliated with Neu Drinks. Neu is a 4% vodka premix with no bubbles, in two flavours: Lemon Crush & Vodka and Passionfruit & Vodka. C4 built this concept to show Neu’s team what their store could be, and the notice on every page says nothing on it is for sale. Neu’s own campaign photos lead the site. Their cheers shot is the hero, with their black-and-white campaign banner straight under it. Their product shots and Instagram photos carry the rest. Next comes a 10-second product film of one can hanging in mid-air, beaded with cold water and turning slowly. It was rendered in 3D in Blender from a model of the can, wearing label artwork redrawn by C4. The stockist finder works from Neu’s own list, which has 138 listings and 135 places once duplicates are merged. The trolley is a demo that sells nothing. The site asks 18+ first and is hidden from search. It was built in October 2026, and the film was added on 26 October 2026.',
+
+    screenshots: [
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/01-hero.png', caption: 'NO BUBBLES. over Neu’s own cheers photo, with Find Neu near you as the first button' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/02-banner.png', caption: 'Neu’s black-and-white campaign banner runs full width under the hero' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/03-film.png', caption: 'The product film. The can turns slowly in mid-air, and the name of the flavour facing the lens turns white' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/04-neighbourhood.png', caption: 'The Neu Neighbourhood: photos from Neu’s own Instagram, each with its place and date' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/05-finder.png', caption: 'Neu near you. Type a postcode and the ten closest places come up, each with its distance and directions' },
+    ],
+
+    desktopScreenshots: [
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/01-hero.png', caption: 'NO BUBBLES. over Neu’s own cheers photo, with Find Neu near you as the first button' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/02-banner.png', caption: 'Neu’s black-and-white campaign banner runs full width under the hero' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/03-film.png', caption: 'The product film. The can turns slowly in mid-air, and the name of the flavour facing the lens turns white' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/04-neighbourhood.png', caption: 'The Neu Neighbourhood: photos from Neu’s own Instagram, each with its place and date' },
+      { url: '/captures/neu-drink-concept-vercel-app/desktop/05-finder.png', caption: 'Neu near you. Type a postcode and the ten closest places come up, each with its distance and directions' },
+    ],
+
+    mobileScreenshots: [
+      { url: '/captures/neu-drink-concept-vercel-app/mobile/01-hero.png', caption: 'The cheers photo on a phone, with the short concept notice above it' },
+      { url: '/captures/neu-drink-concept-vercel-app/mobile/03-film.png', caption: 'On a phone the film gets its own tall cut, with the flavour names under it' },
+      { url: '/captures/neu-drink-concept-vercel-app/mobile/04-neighbourhood.png', caption: 'The Neu Neighbourhood on a phone, one photo to a row' },
+      { url: '/captures/neu-drink-concept-vercel-app/mobile/05-finder.png', caption: 'Neu near you on a phone. The ten closest places to a postcode, each with directions' },
+    ],
+
+    delivered: [
+      'A home page, a finder page, a shop page and a contact page, in Neu’s own campaign look',
+      'A 10-second product film of the can in mid-air, rendered in Blender, with a wide cut and a tall cut for phones',
+      'A stockist finder over Neu’s own list, by postcode, suburb or your location',
+      'A demo trolley that sells nothing, with checkout switched off',
+      'An 18+ question before anything else',
+      'The concept notice on every page, with noindex in both the page and its headers',
+    ],
+
+    features: [
+      'NO BUBBLES. over Neu’s own cheers photo. Once the age question is answered, the line rises into place',
+      'Neu’s black-and-white campaign banner, full width under the hero',
+      'The film turns the can twice in each loop, Lemon Crush first and then Passionfruit. The label changes while the blank back faces the lens, so the swap can’t be seen',
+      'The flavour names beside the film follow it, and the one facing the lens turns white',
+      'A band of the can’s NO BUBBLES badge that moves only as the page scrolls',
+      'The Neu Neighbourhood, a board of Neu’s own Instagram photos, each with its place and date',
+      'Neu near you finds the closest places to a postcode, a suburb or your location, with the distance and directions to each, and maps every place on the NSW and Queensland coast',
+      'A button pauses and plays the film',
+    ],
+
+    stack: [
+      'Next.js 16.4 (App Router)',
+      'React 19.3',
+      'TypeScript',
+      'Sofia Sans in three widths and Archivo Italic, self-hosted',
+      'Blender 4.5 (Cycles) for the product film, encoded as H.264 and VP9',
+      'Vercel hosting',
+    ],
+
+    integrations: [
+      'Stockists from Neu’s own store locator, as listed on 9 October 2026',
+      'Links out to Neu’s real store and its Instagram',
+      'No form service and no checkout: the forms and the trolley send nothing',
+      'C4 Studios footer credit',
+    ],
+
+    performance: [
+      'Every page sends noindex in a header and in the page',
+      'The film loads only as its section nears the screen, and stops when it’s off screen or the tab is hidden',
+      'Each poster frame for the film is under 90 KB',
+      'Yellow never carries text on white. Text on yellow is ink, at 14.5:1',
+    ],
+
+    challenges: [
+      'Making sure nobody could take it for Neu’s real store: a notice on every page, and the site kept out of search',
+      'Keeping a concept for an alcohol brand responsible. It asks 18+ first, and nothing on it is for sale',
+      'Moving the can without an image model drawing it. The film is a 3D render of the can, wearing label artwork redrawn by C4',
+      'Neu’s stockist list had some venues twice and untidy suburbs and postcodes. The finder merges the doubles and tidies the rest',
+    ],
+
+    improvements: [
+      'Neu’s liquor licence number, which shows as a placeholder',
+      'Stockists read live from Neu’s store locator, in place of the 9 October 2026 list',
+    ],
+  },
+
+  /* The WA Police Force concept, added 4 Dec 2026 so the portfolio matches
+     the /ServiceWeb drum, where it has been a face since 15 Oct 2026 (Caleb,
+     4 Dec 2026: "the police one is on the web service page but not
+     portfolio, so make sure they're consistent"). Self-initiated, never
+     commissioned. Facts come from the concept's README, PRODUCT.md and
+     CLAUDE.md and its live /concept and /credits pages, read on 4 Dec 2026.
+     The crest shows in the screenshots (Caleb, 15 Oct 2026: "yes crest can
+     appear and should"). Photos are credited as the concept credits them. */
+  'wa-police-force': {
+    slug: 'wa-police-force',
+    name: 'WA Police Force',
+    oneLiner: 'An unofficial concept for a WA Police Force website: one front door to the force’s public services, sorted by how urgent the task is.',
+    client: 'Concept. A state police force’s public website',
+    location: 'Western Australia',
+    timeline: '',
+    budget: '',
+    role: 'Solo (concept, research, design, development, deployment)',
+    liveUrl: 'https://wapf-concept.vercel.app',
+    year: '2026',
+    /* Vercel project wapf-concept, oldest deployment
+       dpl_25qSSrAvy62uXXSpGJKiZDTWBKrt, 2026-08-24 12:24 UTC. The site as
+       described here is the design pass of 3 Dec 2026. */
+    firstDeployed: '2026-08-24',
+    category: 'web_design',
+    tags: ['Website', 'Concept', 'Public Service', 'Maps & Data', 'React'],
+    featured: false,
+    concept: true,
+    budgetOrder: 0,
+
+    cover: null,
+    brandColor: '#004990',
+    backdropStyle: { backgroundColor: '#004990' },
+    thumbnail: '/captures/wapf-concept-vercel-app/desktop/01-hero.png',
+    /* Straight apostrophes in photoCredit, as for S1XTEEN (B612 Mono). */
+    photoCredit: 'The photos on the concept are from Wikimedia Commons, each credited on the site. In these screenshots: the motorcyclist by Michael_Spencer from Perth, WA, Australia (CC BY 2.0), and the Kimberley by Ben Cordia (CC BY-SA 4.0).',
+
+    overview: 'Unofficial concept. Not affiliated with WA Police. When the concept was built, the WA Police Force had no website of its own, and police.wa.gov.au redirected into the whole-of-government site. C4 built this self-initiated concept to show what a dedicated site for the force could look like. It’s one front door that sorts every task by how urgent it is. The first screen gives the three numbers to call and says how many station counters are open right now. The search knows 1,699 suburbs and names the station that covers each one. The station map shows all 159 stations, and its time slider shows which counters are open at any hour of the week. Every phone number, address, opening hour and statistic comes from an official WA Government page, and every service link goes to the official page for that service. Station details were captured on 24 August 2026. The site collects nothing, and the search runs in the browser. The force’s crest sits in the masthead. Every page carries a banner saying it’s an unofficial design study by C4 Studios, and the site is hidden from search.',
+
+    screenshots: [
+      { url: '/captures/wapf-concept-vercel-app/desktop/01-hero.png', caption: 'The first screen. The three numbers to call sit under the crest, and the panel says how many station counters are open right now' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/02-triage.png', caption: 'What do you need? Three options sorted by how urgent it is: 000, 131 444 or Crime Stoppers' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/03-map.png', caption: 'The station map with its time moved to 2 am on a Friday, when 17 of the 159 counters are open' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/04-open-24-hours.png', caption: 'The stations furthest from a counter that never closes, by straight-line distance' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/05-statistics.png', caption: 'The force’s own published counts for six offence groups, each drawn with its 25-month trend' },
+    ],
+
+    desktopScreenshots: [
+      { url: '/captures/wapf-concept-vercel-app/desktop/01-hero.png', caption: 'The first screen. The three numbers to call sit under the crest, and the panel says how many station counters are open right now' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/02-triage.png', caption: 'What do you need? Three options sorted by how urgent it is: 000, 131 444 or Crime Stoppers' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/03-map.png', caption: 'The station map with its time moved to 2 am on a Friday, when 17 of the 159 counters are open' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/04-open-24-hours.png', caption: 'The stations furthest from a counter that never closes, by straight-line distance' },
+      { url: '/captures/wapf-concept-vercel-app/desktop/05-statistics.png', caption: 'The force’s own published counts for six offence groups, each drawn with its 25-month trend' },
+    ],
+
+    mobileScreenshots: [
+      { url: '/captures/wapf-concept-vercel-app/mobile/01-hero.png', caption: 'The first screen on a phone, with the concept banner above the crest' },
+      { url: '/captures/wapf-concept-vercel-app/mobile/02-triage.png', caption: 'What do you need? on a phone, with 000 first' },
+      { url: '/captures/wapf-concept-vercel-app/mobile/03-map.png', caption: 'The time slider on a phone, set to 2 am, above the map' },
+      { url: '/captures/wapf-concept-vercel-app/mobile/04-open-24-hours.png', caption: 'The stations furthest from an all-hours counter, on a phone' },
+    ],
+
+    delivered: [
+      'A front page that sorts every task by how urgent it is, with 000, 131 444 and Crime Stoppers first',
+      'A suburb search that names the station covering each suburb and whether its counter is open',
+      'A station map of all 159 stations, with a time slider for any hour of the week',
+      'A page for the 17 counters that never close, with how far every other station is from one',
+      'Crime statistics for six offence groups as charts, from the force’s own published spreadsheet',
+      'An app concept from the same design',
+      'A page for reviewers that says what’s real on the site and what to try first',
+    ],
+
+    features: [
+      'The first screen says how many of the 159 station counters are open right now, in Perth time',
+      'The numbers to call sit in a bar under the masthead',
+      'The search at the top of every page knows 1,699 suburbs',
+      'The station map’s time slider. Set it to 2 am on any day and see how many counters are still open',
+      'Straight-line distances from every station to the nearest 24-hour counter, from the official station list and OpenStreetMap coordinates',
+      'A quick exit on the family violence page. Escape, or Shift pressed three times, swaps the page for a weather site',
+      'Works offline through a service worker',
+    ],
+
+    stack: [
+      'Vite 6 with React 18',
+      'React Router 6',
+      'Tailwind CSS 3.4',
+      'Heebo, self-hosted',
+      'A service worker and a web app manifest',
+      'Vercel hosting',
+    ],
+
+    integrations: [
+      'Every service link goes to the official page for that service',
+      'Station details for all 159 stations, captured from the official pages on 24 August 2026',
+      'Crime statistics from the force’s own published data, retrieved on 24 August 2026',
+      'Photos from Wikimedia Commons, each credited with its author and licence',
+      'Nothing is collected. The search runs in the browser and sends nothing',
+    ],
+
+    performance: [
+      'Every page is noindexed two ways, in a header and in the page',
+      'The build fails if a colour pairing fails its contrast check',
+      'Automated accessibility checks run on the concept',
+      'A skip link straight to the main content',
+    ],
+
+    challenges: [
+      'Making sure nobody could take it for the force’s real site. Every page carries the concept banner, and the site is kept out of search',
+      'Sorting every task by how urgent it is, so the first choice is between 000, 131 444 and Crime Stoppers',
+      'Showing how far some stations are from a 24-hour counter without overstating it. The distances are straight-line, and the page says the drive is longer',
+      'Station hours and news are a snapshot from August 2026, and the site says so',
+    ],
+
+    improvements: [
+      'Live station hours and news from the force’s own systems',
+      'The force’s own photography',
+      'Testing with people who use screen readers',
+      'Online crime reporting, as a systems project of its own',
+    ],
+  },
   'quotr': {
     slug: 'quotr',
     name: 'Quotr',
@@ -3713,10 +3948,11 @@ export const BUILD_ORDER = [
   'cia-solutions', 'as-he-leads',
   // apps
   'people-power',
-  // concepts (self-initiated, built after the client work); S1XTEEN's first
-  // deploy was 9 Oct 2026
+  // concepts (self-initiated, built after the client work); the WA Police
+  // concept's first deploy was 24 Aug 2026, and Neu's was 9 Oct 2026, 19
+  // minutes before S1XTEEN's. Both were added here on 4 Dec 2026.
   'wooster-core', 'barrys-drink', 'jk-plumbing-solutions', 'iopa',
-  'sgr-prestige', 'eurochem', 'cmc-lawns', 's1xteen',
+  'sgr-prestige', 'eurochem', 'cmc-lawns', 'wa-police-force', 'neu-drink', 's1xteen',
   'quotr',
   // C4Site's website, live on c4site.com.au 9 Oct 2026
   'c4site',
