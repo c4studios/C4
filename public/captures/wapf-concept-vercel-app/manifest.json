@@ -1,0 +1,125 @@
+{
+  "version": 3,
+  "sourceUrl": "https://wapf-concept.vercel.app",
+  "slug": "wapf-concept-vercel-app",
+  "curated": true,
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureCount": 5,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "The first screen. The three numbers to call sit under the crest, and the panel says how many station counters are open right now",
+          "route": "/",
+          "bytes": 1001285,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/01-hero.png"
+        },
+        {
+          "id": "02-triage",
+          "caption": "What do you need? Three options sorted by how urgent it is: 000, 131 444 or Crime Stoppers",
+          "route": "/",
+          "bytes": 97921,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/02-triage.png"
+        },
+        {
+          "id": "03-map",
+          "caption": "The station map with its time moved to 2 am on a Friday, when 17 of the 159 counters are open",
+          "route": "/map",
+          "bytes": 75146,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/03-map.png"
+        },
+        {
+          "id": "04-open-24-hours",
+          "caption": "The stations furthest from a counter that never closes, by straight-line distance",
+          "route": "/open-24-hours",
+          "bytes": 427294,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/04-open-24-hours.png"
+        },
+        {
+          "id": "05-statistics",
+          "caption": "The force’s own published counts for six offence groups, each drawn with its 25-month trend",
+          "route": "/statistics",
+          "bytes": 104675,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/05-statistics.png"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "captureCount": 4,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "The first screen. The three numbers to call sit under the crest, and the panel says how many station counters are open right now",
+          "route": "/",
+          "bytes": 689570,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/01-hero.png"
+        },
+        {
+          "id": "02-triage",
+          "caption": "What do you need? Three options sorted by how urgent it is: 000, 131 444 or Crime Stoppers",
+          "route": "/",
+          "bytes": 138712,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/02-triage.png"
+        },
+        {
+          "id": "03-map",
+          "caption": "The station map with its time moved to 2 am on a Friday, when 17 of the 159 counters are open",
+          "route": "/map",
+          "bytes": 107007,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/03-map.png"
+        },
+        {
+          "id": "04-open-24-hours",
+          "caption": "The stations furthest from a counter that never closes, by straight-line distance",
+          "route": "/open-24-hours",
+          "bytes": 228873,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/04-open-24-hours.png"
+        }
+      ]
+    }
+  }
+}

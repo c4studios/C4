@@ -15,6 +15,8 @@
  *                      Chromium, for sites whose film or WebGL needs it.
  *   block: [RegExp]    requests to abort, such as the site's own analytics, so
  *                      a capture run isn't counted as visits to a client's site.
+ *   session: { k: v }  sessionStorage to seed before the site's scripts run,
+ *                      like `storage` (4 Dec 2026, for Neu's age gate).
  *
  * And one more (28 Nov 2026):
  *   cover: { file, width, height, route? }
@@ -139,6 +141,8 @@ async function openContext(browser, kind, vp) {
   /* cfg.storage seeds the site's own saved answers before its scripts run (e.g. an age
      gate). A target can opt out for one load by setting sessionStorage 'cm-no-seed'. */
   if (cfg.storage) await context.addInitScript((kv) => { try { if (sessionStorage.getItem('cm-no-seed')) return; for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); } catch (_) {} }, cfg.storage);
+  /* cfg.session does the same in sessionStorage, for a gate that asks once a tab (Neu). */
+  if (cfg.session) await context.addInitScript((kv) => { try { for (const [k, v] of Object.entries(kv)) sessionStorage.setItem(k, v); } catch (_) {} }, cfg.session);
   return context;
 }
 

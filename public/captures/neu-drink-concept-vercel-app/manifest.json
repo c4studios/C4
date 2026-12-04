@@ -1,0 +1,125 @@
+{
+  "version": 3,
+  "sourceUrl": "https://neu-drink-concept.vercel.app",
+  "slug": "neu-drink-concept-vercel-app",
+  "curated": true,
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureCount": 5,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "NO BUBBLES. over Neu’s own cheers photo, with Find Neu near you as the first button",
+          "route": "/",
+          "bytes": 886753,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/01-hero.png"
+        },
+        {
+          "id": "02-banner",
+          "caption": "Neu’s black-and-white campaign banner runs full width under the hero",
+          "route": "/",
+          "bytes": 758722,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/02-banner.png"
+        },
+        {
+          "id": "03-film",
+          "caption": "The product film. The can turns slowly in mid-air, and the name of the flavour facing the lens turns white",
+          "route": "/",
+          "bytes": 471495,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/03-film.png"
+        },
+        {
+          "id": "04-neighbourhood",
+          "caption": "The Neu Neighbourhood: photos from Neu’s own Instagram, each with its place and date",
+          "route": "/",
+          "bytes": 1309618,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/04-neighbourhood.png"
+        },
+        {
+          "id": "05-finder",
+          "caption": "Neu near you. Type a postcode and the ten closest places come up, each with its distance and directions",
+          "route": "/find",
+          "bytes": 183752,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/05-finder.png"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "captureCount": 4,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "NO BUBBLES. over Neu’s own cheers photo, with Find Neu near you as the first button",
+          "route": "/",
+          "bytes": 942856,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/01-hero.png"
+        },
+        {
+          "id": "03-film",
+          "caption": "The product film. The can turns slowly in mid-air, and the name of the flavour facing the lens turns white",
+          "route": "/",
+          "bytes": 610925,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/03-film.png"
+        },
+        {
+          "id": "04-neighbourhood",
+          "caption": "The Neu Neighbourhood: photos from Neu’s own Instagram, each with its place and date",
+          "route": "/",
+          "bytes": 1335430,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/04-neighbourhood.png"
+        },
+        {
+          "id": "05-finder",
+          "caption": "Neu near you. Type a postcode and the ten closest places come up, each with its distance and directions",
+          "route": "/find",
+          "bytes": 165750,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/05-finder.png"
+        }
+      ]
+    }
+  }
+}

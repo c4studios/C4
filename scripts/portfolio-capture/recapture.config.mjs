@@ -33,6 +33,40 @@ const readTo = (selector, gap) => async (page) => {
   await page.waitForTimeout(1500);
 };
 
+/* Neu's product film plays only while it's on screen. This waits for it to
+   load, stops it and puts it on its first frame, where Lemon Crush faces the
+   lens. */
+const stillFilm = async (page) => {
+  await page.evaluate(async () => {
+    const v = document.querySelector('#the-can video');
+    if (!v) return;
+    for (let i = 0; i < 40 && v.readyState < 2; i += 1) await new Promise((r) => setTimeout(r, 250));
+    v.pause();
+    await new Promise((r) => { v.addEventListener('seeked', r, { once: true }); v.currentTime = 0.05; setTimeout(r, 3000); });
+  });
+  await page.waitForTimeout(800);
+};
+
+/* A postcode typed into Neu's finder, then the field and its results brought
+   up the screen. */
+const findNear = (postcode) => async (page) => {
+  const field = page.locator('input[id^="pc-"]').first();
+  await field.fill(postcode);
+  await field.press('Enter');
+  await page.waitForTimeout(2500);
+  await lift('input[id^="pc-"]', 160)(page);
+};
+
+/* The WA Police station map with its time slider moved to 2 am, the hour its
+   own concept page suggests trying, and the slider brought up the screen. */
+const twoAm = async (page) => {
+  const slider = page.locator('input[type="range"]').first();
+  await slider.fill('120');
+  await slider.blur();
+  await page.waitForTimeout(600);
+  await lift('input[type="range"]', 320)(page);
+};
+
 const ring = async (page) => {
   for (const zone of ['Bonnet and front bar', 'Off-side front wheel', "Driver's door"]) {
     const btn = page.locator('#condition-report button', { hasText: zone }).first();
@@ -391,6 +425,39 @@ export const CONFIGS = {
       { id: '07-night', route: '/nights/jeleel', caption: 'A night’s own page. The name glitches in over smoke, with the date and venue set large' },
       { id: '08-night-photo', route: '/nights/jeleel', scrollTo: 700, desktopOnly: true, caption: 'The lead photo runs full width and drifts as you scroll, with the crew’s own words as white caption boxes' },
       { id: '09-not-on-the-list', route: '/nope', desktopOnly: true, caption: 'The 404: Not on the list' },
+    ],
+  },
+
+  // Neu, first shot 4 Dec 2026 for its case study. The age gate asks once a
+  // tab, so `session` answers yes before the site's scripts run. The film is
+  // stopped on its first frame (stillFilm). Captions match caseStudyData.jsx.
+  'neu-drink-concept-vercel-app': {
+    site: 'https://neu-drink-concept.vercel.app',
+    channel: 'chrome',
+    block: [/\/_vercel\/(insights|speed-insights)\//],
+    session: { 'neu-concept-age': 'yes' },
+    targets: [
+      { id: '01-hero', route: '/', settle: 3500, caption: 'NO BUBBLES. over Neu’s own cheers photo, with Find Neu near you as the first button' },
+      { id: '02-banner', route: '/', selector: 'section[aria-label^="Neu campaign"]', desktopOnly: true, caption: 'Neu’s black-and-white campaign banner runs full width under the hero' },
+      { id: '03-film', route: '/', selector: '#the-can', action: stillFilm, caption: 'The product film. The can turns slowly in mid-air, and the name of the flavour facing the lens turns white' },
+      { id: '04-neighbourhood', route: '/', selector: '#neighbourhood', action: lift('#neighbourhood [class*="columns"]', 30), caption: 'The Neu Neighbourhood: photos from Neu’s own Instagram, each with its place and date' },
+      { id: '05-finder', route: '/find', action: findNear('2026'), caption: 'Neu near you. Type a postcode and the ten closest places come up, each with its distance and directions' },
+    ],
+  },
+
+  // The WA Police Force concept, first shot 4 Dec 2026 for its case study.
+  // 01-hero also refreshes the frame the About page has shown since September.
+  // Captions match caseStudyData.jsx.
+  'wapf-concept-vercel-app': {
+    site: 'https://wapf-concept.vercel.app',
+    channel: 'chrome',
+    block: [/\/_vercel\/(insights|speed-insights)\//],
+    targets: [
+      { id: '01-hero', route: '/', settle: 3500, caption: 'The first screen. The three numbers to call sit under the crest, and the panel says how many station counters are open right now' },
+      { id: '02-triage', route: '/', selector: '#triage-h', caption: 'What do you need? Three options sorted by how urgent it is: 000, 131 444 or Crime Stoppers' },
+      { id: '03-map', route: '/map', action: twoAm, caption: 'The station map with its time moved to 2 am on a Friday, when 17 of the 159 counters are open' },
+      { id: '04-open-24-hours', route: '/open-24-hours', selector: '#distance-h', caption: 'The stations furthest from a counter that never closes, by straight-line distance' },
+      { id: '05-statistics', route: '/statistics', selector: '#groups-h', desktopOnly: true, caption: 'The force’s own published counts for six offence groups, each drawn with its 25-month trend' },
     ],
   },
 
