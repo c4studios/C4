@@ -3687,10 +3687,10 @@ export const CASE_STUDIES = {
      DESIGN.md, PRODUCT.md, docs/PRE-LAUNCH-REPORT.md), the brain's work_log
      (443, 614, 628, 643) and the live site, read on 30 Oct 2026. No person
      is named, and the About page (it shows the co-founder) isn't shown.
-     Retaken 5 Dec 2026 from the live site, which runs release caa2064 of
-     25 Nov 2026. The new sentences come from that release, read through git,
-     and from the live pages. Sentences that were still true were left as
-     they were. */
+     Retaken 5 Dec 2026 from the live site, which runs release fd5eb4a, put
+     live that evening. The new sentences come from that release, read
+     through git, and from the live pages. Sentences that were still true
+     were left as they were. */
   'c4site': {
     slug: 'c4site',
     name: 'C4Site',
