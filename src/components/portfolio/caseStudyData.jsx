@@ -2282,7 +2282,9 @@ export const CASE_STUDIES = {
     location: 'Perth, WA',
     /* Refurbished 27 to 28 Nov 2026 in the look of Mark's trailer sign, live on
        28 Nov (brain rows 433 and 537; the Tidy repo's DESIGN.md records the
-       look). Captures retaken from the live site the same day. */
+       look). Captures retaken from the live site the same day. Mark's prices
+       changed on 4 Dec 2026 (mowing from $50, the rest priced by the job), so
+       every frame, cover and clip that shows a price was retaken on 5 Dec. */
     timeline: 'First deployed 23 Jun 2026, refurbished 27–28 Nov 2026',
     budget: '',
     role: 'Solo (design, development, domain recovery & migration, deployment)',

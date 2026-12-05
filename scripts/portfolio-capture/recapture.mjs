@@ -24,6 +24,14 @@
  *                      width x height into public/covers/<file>, by the same
  *                      rules as the desktop frames. The case study's cover is
  *                      its portfolio card, its hero and its share image.
+ *
+ * And one flag (5 Dec 2026):
+ *   --only id,id[,cover]
+ *                      shoots only the frames with those ids (on whichever
+ *                      device has them), and the cover only if 'cover' is in
+ *                      the list. Every other frame and its manifest entry stay
+ *                      as they were. For a change that touched a few screens,
+ *                      such as Tidy Gardens' prices on 4 Dec 2026.
  */
 import path from 'node:path';
 import fs from 'node:fs/promises';
@@ -38,6 +46,8 @@ if (!slug || !CONFIGS[slug]) {
 
 const cfg = CONFIGS[slug];
 const OUT_ROOT = path.resolve('public', 'captures', cfg.outSlug || slug);
+const onlyAt = process.argv.indexOf('--only');
+const ONLY = onlyAt > 0 && process.argv[onlyAt + 1] ? new Set(process.argv[onlyAt + 1].split(',')) : null;
 
 async function ensureDir(dir) { await fs.mkdir(dir, { recursive: true }); }
 
@@ -186,7 +196,7 @@ async function runDevice(browser, kind, vp) {
 
   const captures = [];
   let lastUrl = null;
-  const targets = cfg.targets.filter((t) => !(kind === 'mobile' ? t.desktopOnly : t.mobileOnly));
+  const targets = cfg.targets.filter((t) => !(kind === 'mobile' ? t.desktopOnly : t.mobileOnly) && (!ONLY || ONLY.has(t.id)));
 
   for (const t of targets) {
     const url = `${cfg.site}${t.route}`;
@@ -239,7 +249,18 @@ async function main() {
 
   manifest.devices.desktop = await runDevice(browser, 'desktop', { width: 1440, height: 900 });
   manifest.devices.mobile = await runDevice(browser, 'mobile', { width: 430, height: 932 });
-  if (cfg.cover) {
+  if (ONLY) {
+    /* Keep the frames this run didn't shoot, in the order the config lists them. */
+    const prev = JSON.parse(await fs.readFile(path.join(OUT_ROOT, 'manifest.json'), 'utf8'));
+    for (const kind of ['desktop', 'mobile']) {
+      const byId = new Map((prev.devices?.[kind]?.captures || []).map((c) => [c.id, c]));
+      for (const c of manifest.devices[kind].captures) byId.set(c.id, c);
+      const order = cfg.targets.filter((t) => !(kind === 'mobile' ? t.desktopOnly : t.mobileOnly)).map((t) => t.id);
+      const captures = order.filter((id) => byId.has(id)).map((id) => byId.get(id));
+      manifest.devices[kind] = { ...manifest.devices[kind], captureCount: captures.length, captures };
+    }
+  }
+  if (cfg.cover && (!ONLY || ONLY.has('cover'))) {
     await ensureDir(path.resolve('public', 'covers'));
     await runCover(browser);
   }

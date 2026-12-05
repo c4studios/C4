@@ -15,7 +15,7 @@
           "id": "01-hero",
           "caption": "The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign",
           "route": "/",
-          "bytes": 1612214,
+          "bytes": 1612236,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -26,7 +26,7 @@
           "id": "02-prices",
           "caption": "The price list: one row per service, each with Mark’s photo of the work and how it’s priced. See prices on the first screen comes straight here",
           "route": "/",
-          "bytes": 298056,
+          "bytes": 297686,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -156,7 +156,7 @@
           "id": "01-hero",
           "caption": "The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign",
           "route": "/",
-          "bytes": 1235369,
+          "bytes": 1235484,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -167,7 +167,7 @@
           "id": "06-prices",
           "caption": "The price list on a phone",
           "route": "/",
-          "bytes": 406160,
+          "bytes": 405689,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -189,7 +189,7 @@
           "id": "03-lawn-care",
           "caption": "Lawn care on a phone",
           "route": "/lawn-care",
-          "bytes": 963891,
+          "bytes": 963988,
           "dimensions": {
             "width": 860,
             "height": 1864

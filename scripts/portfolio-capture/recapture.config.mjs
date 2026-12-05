@@ -470,6 +470,10 @@ export const CONFIGS = {
   // so a capture run isn't counted as visits in Mark's report. `cover` also
   // shoots the first screen at 1600 x 1000 for the case study's cover and share
   // image. Captions match caseStudyData.jsx.
+  // On 4 Dec 2026 mowing went from $40 to $50 and the hourly wording became
+  // "Priced by the job". The frames that show a price were retaken on 5 Dec with
+  //   --only 01-hero,02-prices,03-lawn-care,06-prices,cover
+  // and the rest were left as they were.
   'tidygardens-com-au': {
     site: 'https://tidygardens.com.au',
     block: [/\/_vercel\/(insights|speed-insights)\//],
