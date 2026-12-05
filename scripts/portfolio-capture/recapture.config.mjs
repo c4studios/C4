@@ -660,9 +660,13 @@ export const CONFIGS = {
     targets: [
       { id: '01-hero', route: '/', settle: 3500, caption: 'The first screen opens on Luke’s photo of a red brick wall under a blue sky. The headline and both buttons sit on solid green under the photo' },
       { id: '02-services', route: '/', selector: '#services', caption: 'Our Services. Each service has one of Luke’s photos beside its own words' },
-      /* 5 Dec review: 03 ends in the gap above Our Name, Our Story, and the
-         laptop 13 scrolls 72px so it ends under the first item of the quote
-         guide with its heading whole. The phone 13 keeps the top of the page. */
+      /* 5 Dec review: 03 ends in the gap above Our Name, Our Story. The laptop
+         13 scrolls 9px. That keeps the menu in its top-of-page state, which it
+         leaves after about 60px, and the bottom edge falls in the 9px with no
+         ink between the two lines of Getting a useful quote back (measured on
+         the live page: the first line and the right column's first heading end
+         by 904px down the page, and the second line starts at 914px). The phone 13 keeps the top of
+         the page. */
       { id: '03-provide', route: '/', action: liftText('h3', 'What We Can Provide', 172), desktopOnly: true, caption: 'What We Can Provide, with a photo of the round window under the heading' },
       { id: '04-story', route: '/', caption: 'Our Story, with Luke’s site sign and the 15+ years of experience badge', action: async (page) => {
         const phone = (page.viewportSize()?.width || 1440) < 800;
@@ -702,7 +706,7 @@ export const CONFIGS = {
       } },
       { id: '12-services-page', route: '/services/', desktopOnly: true, caption: 'The services page, under the same green head as every inner page' },
       { id: '14-footer', route: '/services/', desktopOnly: true, action: lift('footer', -32), caption: 'The footer on every page, with the Master Builders WA member badge' },
-      { id: '13-contact', route: '/contact', action: byWidth(scrollToY(72)), caption: 'Contact. The enquiry form sits on the green with Luke’s email and phone number' },
+      { id: '13-contact', route: '/contact', action: byWidth(scrollToY(9)), caption: 'Contact. The enquiry form sits on the green with Luke’s email and phone number' },
       { id: '15-articles', route: '/articles/', desktopOnly: true, caption: 'Site Notes lists the articles, newest first, with a line on each' },
       { id: '16-article', route: '/articles/brick-front-wall-approvals/', desktopOnly: true, caption: 'One article asks whether a brick front wall in Perth needs approval' },
       { id: '17-affiliates', route: '/partners/', desktopOnly: true, caption: 'The brands Luke works with, each with its logo and a link to its own site' },

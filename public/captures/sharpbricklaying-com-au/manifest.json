@@ -158,7 +158,7 @@
           "id": "13-contact",
           "caption": "Contact. The enquiry form sits on the green with Luke’s email and phone number",
           "route": "/contact",
-          "bytes": 85166,
+          "bytes": 78527,
           "dimensions": {
             "width": 1440,
             "height": 900
