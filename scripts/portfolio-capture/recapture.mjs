@@ -74,11 +74,15 @@ function preConsent(context) {
 }
 
 async function dismissOverlays(page) {
-  // Click common accept buttons so React updates its own state
+  // Click common accept buttons so React updates its own state. A long button
+  // is page content, not a consent bar: on 5 Dec 2026 a C4Site guide step that
+  // reads "...then select Accept" was a button, and clicking it scrolled away.
   for (const label of ['ACCEPT', 'Accept', 'Accept all', 'Got it', 'I Agree', 'Agree']) {
     try {
       const btn = page.locator('button', { hasText: label }).first();
       if (await btn.isVisible({ timeout: 300 }).catch(() => false)) {
+        const text = ((await btn.innerText().catch(() => '')) || '').trim();
+        if (text.length > 40) continue;
         await btn.click({ timeout: 1000 }).catch(() => {});
         await page.waitForTimeout(400);
         break;

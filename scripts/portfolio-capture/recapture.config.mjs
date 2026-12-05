@@ -127,6 +127,21 @@ const ahlLift = (selector, gap) => async (page) => {
   await page.waitForTimeout(1500);
 };
 
+/* C4Site's home film plays once, about half a minute while it's on screen, and
+   ends on the logo with a dictionary entry for the name under it. This waits
+   for that last frame, when the film's own button reads Play it again. Nothing
+   is clicked. The site's security policy blocks waitForFunction, so this asks
+   once a second instead. */
+const c4siteFilmEnd = async (page) => {
+  await page.evaluate(() => scrollTo(0, 0));
+  for (let s = 0; s < 90; s++) {
+    const done = await page.evaluate(() => (document.querySelector('[data-stage-control]')?.textContent || '').includes('Play it again'));
+    if (done) { await page.waitForTimeout(800); return; }
+    await page.waitForTimeout(1000);
+  }
+  throw new Error('the home film never reached its last frame');
+};
+
 const ring = async (page) => {
   for (const zone of ['Bonnet and front bar', 'Off-side front wheel', "Driver's door"]) {
     const btn = page.locator('#condition-report button', { hasText: zone }).first();
@@ -523,28 +538,75 @@ export const CONFIGS = {
   // C4Site's website, first shot 30 Oct 2026. No frame shows a price, the
   // footer (it names the operator) or the About page (it shows the co-founder):
   // C4Site's own HQ owns its offers, prices and team.
+  // Retaken 5 Dec 2026 from the live site, release caa2064 of 25 Nov. The eight
+  // laptop and five phone frames keep their ids, and the new pages since
+  // October get frames from 09 on. Page views only: nothing is typed, nothing is
+  // sent through the prompt enhancer, and no form is touched. The only clicks
+  // are the glass folder and Look inside, as before, and one industry chip on
+  // How industries use AI. How sessions work has no frame: it sets out
+  // C4Site's session formats, which are its HQ's to describe. Cloudflare Web Analytics
+  // and every /api/ call are blocked, so a run isn't counted as visits and can't
+  // reach the forms or the enhancer. No frame names a person, so the tool
+  // training chart is Gemini's (ChatGPT's names an executive). The site's
+  // content security policy refuses recapture.mjs's style tag, so motion isn't
+  // frozen here: the frames wait for it to finish instead. Every move is
+  // downward from the top of the page, because scrolling up brings back the
+  // site's slim header. Captions match caseStudyData.jsx.
   'c4site-com-au': {
     site: 'https://c4site.com.au',
     channel: 'chrome',
+    block: [/cloudflareinsights\.com|\/cdn-cgi\/rum|\/api\//],
     targets: [
-      { id: '01-home', route: '/', settle: 4500, caption: 'Home. A chalk word-search film fills the top of the board, with the heading under it and the two actions beside it' },
-      { id: '02-schools', route: '/ai-training-for-schools/', caption: 'Schools. Three picture cards pinned to the board, and the machine’s wrong answer chalked beside them' },
-      { id: '03-rules', route: '/ai-training-for-schools/', selector: '#safety', desktopOnly: true, caption: 'The safety rules in a chalk frame, straight on the board' },
-      { id: '04-library', route: '/library/', selector: '#lib-try-h', caption: 'The library. Each activity is a paper card held to the board by a magnet' },
-      { id: '05-folder', route: '/ai-training-for-business/', selector: '#keep', desktopOnly: true, caption: 'What a team keeps: the take-home sheets in a glass folder, listed beside it' },
-      { id: '06-folder-open', route: '/ai-training-for-business/', selector: '#keep', caption: 'Open the folder and the sheets rise and fan out, and each one opens full size', action: async (page) => {
+      { id: '01-home', route: '/', settle: 4500, action: c4siteFilmEnd, caption: 'The home page’s chalk word-search film ends on C4Site’s logo and a dictionary entry for the name, above the heading and the two actions' },
+      /* On a phone the first screen cuts the line under the cards, so the
+         frame starts under the menu and stops above the price. */
+      { id: '02-schools', route: '/ai-training-for-schools/', action: byWidth(null, scrollToY(100)), caption: 'The schools page pins three picture cards to the board, with the machine’s wrong answer chalked beside them' },
+      { id: '03-rules', route: '/ai-training-for-schools/', selector: '#safety', desktopOnly: true, caption: 'The schools page sets out the rules C4Site follows in a chalk frame on the board' },
+      /* Both widths end just under the next row's labels, above its drawings.
+         No selector, so the only move is down from the top. */
+      { id: '04-library', route: '/library/', action: byWidth(lift('#lib-try-h', 111), lift('#lib-try-h', 28)), caption: 'The library’s activities sit on paper held to the board by a magnet' },
+      { id: '05-folder', route: '/ai-training-for-business/', selector: '#keep', desktopOnly: true, caption: 'The sheets a team takes home sit in a glass folder, and each one is listed beside it' },
+      /* On a phone the open folder pushes the list down, so the frame starts at
+         the top of the section and ends under the third sheet's line. */
+      { id: '06-folder-open', route: '/ai-training-for-business/', selector: '#keep', caption: 'The glass folder opens and fans out the three sheets a team takes home', action: async (page) => {
         await page.locator('#keep button.gf-hit').first().click();
         await page.waitForTimeout(2200);
+        await byWidth(null, lift('#keep', -8))(page);
       } },
-      { id: '07-packs', route: '/free-packs/', caption: 'The free packs page. Every cover is in the list, and the first pack is in the first screen' },
+      /* At the very top the second pack's age range sits half under the bottom
+         edge on a laptop. Ten pixels down it's whole. */
+      { id: '07-packs', route: '/free-packs/', action: byWidth(scrollToY(10), null), caption: 'The free packs page shows the first pack and its cover in its first screen' },
       { id: '08-look-inside', route: '/free-packs/', selector: '#pk-head', desktopOnly: true, caption: 'Look inside opens two real pages of a pack in place', action: async (page) => {
         await page.locator('summary', { hasText: 'Look inside' }).first().click();
         await page.waitForTimeout(1500);
-        await page.evaluate(() => {
-          const open = document.querySelector('details[open]');
-          if (open) scrollTo(0, open.getBoundingClientRect().top + scrollY - 140);
-        });
-        await page.waitForTimeout(900);
+        /* Starts the frame under the first pack's blurb and ends it under the
+           second pack's Look inside. */
+        await lift('#pk-head', -242)(page);
+      } },
+      { id: '09-tools-hub', route: '/ai-in-your-tools/', action: byWidth(null, lift('main h1', 57)), caption: 'AI in your tools opens on a search for the guides and a diagram that joins the AI assistants to the tools a team already uses' },
+      /* The guide's first screen would cut The short version in half, so the
+         frame starts under the menu, above the guide's breadcrumb. */
+      { id: '10-guide', route: '/ai-in-your-tools/microsoft-365/', action: byWidth(lift('#short-h', 701), lift('main h1', 123)), caption: 'The Microsoft 365 guide opens on a diagram of which assistants can read it and which can make changes' },
+      { id: '11-guide-connect', route: '/ai-in-your-tools/microsoft-365/', desktopOnly: true, action: lift('#connect-h', 327), caption: 'Further down the guide, Connect another AI has a tab for each assistant, with what it can see and do' },
+      { id: '12-enhancer', route: '/prompt-enhancer/', action: byWidth(null, lift('main h1', 104)), caption: 'The prompt enhancer opens on an empty box, with a puppy and the heading above it' },
+      { id: '13-prompt-guide', route: '/prompt-enhancer/', desktopOnly: true, action: lift('#peg-tools-h', 37), caption: 'Further down, the prompt engineering guide sets out one job the way each maker’s guide suggests, with a button to rewrite a prompt for that assistant' },
+      /* Law's first card is too tall to fit under the chips, so the frame
+         presses the Accounting and finance chip, whose deck fits. */
+      { id: '14-industries', route: '/how-industries-use-ai/', desktopOnly: true, action: async (page) => {
+        await page.locator('section button', { hasText: 'Accounting and finance' }).first().click();
+        await page.waitForTimeout(1500);
+        await lift('#ix-cases', 31)(page);
+        await page.waitForTimeout(600);
+      }, caption: 'How industries use AI deals out one documented case at a time, with a chip for each of the 12 industries' },
+      { id: '15-data', route: '/where-your-data-goes/', action: byWidth(lift('#dr-short-h', 142), lift('#dr-short-h', 30)), caption: 'Where your data goes gives the short answer first, then a table of which plans train on what you type' },
+      { id: '16-rules-say', route: '/what-the-rules-say/', desktopOnly: true, action: lift('#ru-sec-courts-h', 421), caption: 'What the rules say lets a reader pick what matters to them, and lists each document under its date' },
+      { id: '17-sounded-right', route: '/it-sounded-right/', action: byWidth(liftText('h2', 'Would you have caught', 47), liftText('h2', 'Would you have caught', 57)), caption: 'It sounded right puts each question’s source first, then marks every model’s answer Right or Wrong' },
+      { id: '18-templates', route: '/templates/', desktopOnly: true, action: lift('#tp-ai-policy', 77), caption: 'The templates page pins the one-page AI policy to the paper as a sheet, beside the steps for filling it in' },
+      { id: '19-agent', route: '/library/', desktopOnly: true, action: lift('#lib-agent-h', 62), caption: 'The library joins an agent to six apps, and a reader picks one of three jobs and watches it work' },
+      /* The chart draws its line once it's on screen and is still by 4.9 s. */
+      { id: '20-chart', route: '/gemini-training-perth/', desktopOnly: true, caption: 'A tool training page charts the monthly users Google has published for the Gemini app', action: async (page) => {
+        await lift('#how-many', -1)(page);
+        await page.waitForTimeout(6000);
       } },
     ],
   },

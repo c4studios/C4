@@ -9,13 +9,13 @@
         "width": 1440,
         "height": 900
       },
-      "captureCount": 8,
+      "captureCount": 20,
       "captures": [
         {
           "id": "01-home",
-          "caption": "Home. A chalk word-search film fills the top of the board, with the heading under it and the two actions beside it",
+          "caption": "The home page’s chalk word-search film ends on C4Site’s logo and a dictionary entry for the name, above the heading and the two actions",
           "route": "/",
-          "bytes": 895812,
+          "bytes": 888489,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -24,9 +24,9 @@
         },
         {
           "id": "02-schools",
-          "caption": "Schools. Three picture cards pinned to the board, and the machine’s wrong answer chalked beside them",
+          "caption": "The schools page pins three picture cards to the board, with the machine’s wrong answer chalked beside them",
           "route": "/ai-training-for-schools/",
-          "bytes": 174474,
+          "bytes": 178711,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -35,9 +35,9 @@
         },
         {
           "id": "03-rules",
-          "caption": "The safety rules in a chalk frame, straight on the board",
+          "caption": "The schools page sets out the rules C4Site follows in a chalk frame on the board",
           "route": "/ai-training-for-schools/",
-          "bytes": 83938,
+          "bytes": 76204,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -46,9 +46,9 @@
         },
         {
           "id": "04-library",
-          "caption": "The library. Each activity is a paper card held to the board by a magnet",
+          "caption": "The library’s activities sit on paper held to the board by a magnet",
           "route": "/library/",
-          "bytes": 493089,
+          "bytes": 470324,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -57,9 +57,9 @@
         },
         {
           "id": "05-folder",
-          "caption": "What a team keeps: the take-home sheets in a glass folder, listed beside it",
+          "caption": "The sheets a team takes home sit in a glass folder, and each one is listed beside it",
           "route": "/ai-training-for-business/",
-          "bytes": 235062,
+          "bytes": 240794,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -68,9 +68,9 @@
         },
         {
           "id": "06-folder-open",
-          "caption": "Open the folder and the sheets rise and fan out, and each one opens full size",
+          "caption": "The glass folder opens and fans out the three sheets a team takes home",
           "route": "/ai-training-for-business/",
-          "bytes": 275562,
+          "bytes": 281802,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -79,9 +79,9 @@
         },
         {
           "id": "07-packs",
-          "caption": "The free packs page. Every cover is in the list, and the first pack is in the first screen",
+          "caption": "The free packs page shows the first pack and its cover in its first screen",
           "route": "/free-packs/",
-          "bytes": 206886,
+          "bytes": 207481,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -92,12 +92,144 @@
           "id": "08-look-inside",
           "caption": "Look inside opens two real pages of a pack in place",
           "route": "/free-packs/",
-          "bytes": 314820,
+          "bytes": 297133,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
           "filePath": "desktop/08-look-inside.png"
+        },
+        {
+          "id": "09-tools-hub",
+          "caption": "AI in your tools opens on a search for the guides and a diagram that joins the AI assistants to the tools a team already uses",
+          "route": "/ai-in-your-tools/",
+          "bytes": 170283,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/09-tools-hub.png"
+        },
+        {
+          "id": "10-guide",
+          "caption": "The Microsoft 365 guide opens on a diagram of which assistants can read it and which can make changes",
+          "route": "/ai-in-your-tools/microsoft-365/",
+          "bytes": 188168,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/10-guide.png"
+        },
+        {
+          "id": "11-guide-connect",
+          "caption": "Further down the guide, Connect another AI has a tab for each assistant, with what it can see and do",
+          "route": "/ai-in-your-tools/microsoft-365/",
+          "bytes": 121851,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/11-guide-connect.png"
+        },
+        {
+          "id": "12-enhancer",
+          "caption": "The prompt enhancer opens on an empty box, with a puppy and the heading above it",
+          "route": "/prompt-enhancer/",
+          "bytes": 111618,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/12-enhancer.png"
+        },
+        {
+          "id": "13-prompt-guide",
+          "caption": "Further down, the prompt engineering guide sets out one job the way each maker’s guide suggests, with a button to rewrite a prompt for that assistant",
+          "route": "/prompt-enhancer/",
+          "bytes": 163611,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/13-prompt-guide.png"
+        },
+        {
+          "id": "14-industries",
+          "caption": "How industries use AI deals out one documented case at a time, with a chip for each of the 12 industries",
+          "route": "/how-industries-use-ai/",
+          "bytes": 198787,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/14-industries.png"
+        },
+        {
+          "id": "15-data",
+          "caption": "Where your data goes gives the short answer first, then a table of which plans train on what you type",
+          "route": "/where-your-data-goes/",
+          "bytes": 129373,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/15-data.png"
+        },
+        {
+          "id": "16-rules-say",
+          "caption": "What the rules say lets a reader pick what matters to them, and lists each document under its date",
+          "route": "/what-the-rules-say/",
+          "bytes": 137626,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/16-rules-say.png"
+        },
+        {
+          "id": "17-sounded-right",
+          "caption": "It sounded right puts each question’s source first, then marks every model’s answer Right or Wrong",
+          "route": "/it-sounded-right/",
+          "bytes": 121465,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/17-sounded-right.png"
+        },
+        {
+          "id": "18-templates",
+          "caption": "The templates page pins the one-page AI policy to the paper as a sheet, beside the steps for filling it in",
+          "route": "/templates/",
+          "bytes": 620787,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/18-templates.png"
+        },
+        {
+          "id": "19-agent",
+          "caption": "The library joins an agent to six apps, and a reader picks one of three jobs and watches it work",
+          "route": "/library/",
+          "bytes": 156048,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/19-agent.png"
+        },
+        {
+          "id": "20-chart",
+          "caption": "A tool training page charts the monthly users Google has published for the Gemini app",
+          "route": "/gemini-training-perth/",
+          "bytes": 431024,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/20-chart.png"
         }
       ]
     },
@@ -106,13 +238,13 @@
         "width": 430,
         "height": 932
       },
-      "captureCount": 5,
+      "captureCount": 10,
       "captures": [
         {
           "id": "01-home",
-          "caption": "Home. A chalk word-search film fills the top of the board, with the heading under it and the two actions beside it",
+          "caption": "The home page’s chalk word-search film ends on C4Site’s logo and a dictionary entry for the name, above the heading and the two actions",
           "route": "/",
-          "bytes": 808495,
+          "bytes": 788788,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -121,9 +253,9 @@
         },
         {
           "id": "02-schools",
-          "caption": "Schools. Three picture cards pinned to the board, and the machine’s wrong answer chalked beside them",
+          "caption": "The schools page pins three picture cards to the board, with the machine’s wrong answer chalked beside them",
           "route": "/ai-training-for-schools/",
-          "bytes": 256214,
+          "bytes": 260242,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -132,9 +264,9 @@
         },
         {
           "id": "04-library",
-          "caption": "The library. Each activity is a paper card held to the board by a magnet",
+          "caption": "The library’s activities sit on paper held to the board by a magnet",
           "route": "/library/",
-          "bytes": 977146,
+          "bytes": 1032948,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -143,9 +275,9 @@
         },
         {
           "id": "06-folder-open",
-          "caption": "Open the folder and the sheets rise and fan out, and each one opens full size",
+          "caption": "The glass folder opens and fans out the three sheets a team takes home",
           "route": "/ai-training-for-business/",
-          "bytes": 373794,
+          "bytes": 375976,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -154,14 +286,69 @@
         },
         {
           "id": "07-packs",
-          "caption": "The free packs page. Every cover is in the list, and the first pack is in the first screen",
+          "caption": "The free packs page shows the first pack and its cover in its first screen",
           "route": "/free-packs/",
-          "bytes": 249038,
+          "bytes": 250490,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
           "filePath": "mobile/07-packs.png"
+        },
+        {
+          "id": "09-tools-hub",
+          "caption": "AI in your tools opens on a search for the guides and a diagram that joins the AI assistants to the tools a team already uses",
+          "route": "/ai-in-your-tools/",
+          "bytes": 313917,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/09-tools-hub.png"
+        },
+        {
+          "id": "10-guide",
+          "caption": "The Microsoft 365 guide opens on a diagram of which assistants can read it and which can make changes",
+          "route": "/ai-in-your-tools/microsoft-365/",
+          "bytes": 290077,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/10-guide.png"
+        },
+        {
+          "id": "12-enhancer",
+          "caption": "The prompt enhancer opens on an empty box, with a puppy and the heading above it",
+          "route": "/prompt-enhancer/",
+          "bytes": 207327,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/12-enhancer.png"
+        },
+        {
+          "id": "15-data",
+          "caption": "Where your data goes gives the short answer first, then a table of which plans train on what you type",
+          "route": "/where-your-data-goes/",
+          "bytes": 199803,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/15-data.png"
+        },
+        {
+          "id": "17-sounded-right",
+          "caption": "It sounded right puts each question’s source first, then marks every model’s answer Right or Wrong",
+          "route": "/it-sounded-right/",
+          "bytes": 215169,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/17-sounded-right.png"
         }
       ]
     }
