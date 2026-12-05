@@ -94,6 +94,19 @@ const dsrWideTop = async (page) => {
   await page.waitForTimeout(900);
 };
 
+/* Runs `wide` on a laptop screen and `narrow` (or nothing) on a phone, for a
+   frame that needs a different scroll on each. */
+const byWidth = (wide, narrow) => async (page) => {
+  const fn = (page.viewportSize()?.width || 1440) >= 800 ? wide : narrow;
+  if (fn) await fn(page);
+};
+
+/* Scrolls to a fixed y and lets the page settle. */
+const scrollToY = (y) => async (page) => {
+  await page.evaluate((yy) => scrollTo(0, yy), y);
+  await page.waitForTimeout(900);
+};
+
 /* …as He leads…'s masthead sits in the page and shrinks to one row once you are
    past it (three rows down to one on a phone), which moves everything up after
    a scroll. Its sections also start lowered and rise in as they arrive. So this
@@ -168,14 +181,20 @@ export const CONFIGS = {
     block: [/googletagmanager\.com|google-analytics\.com|\/_vercel\/(insights|speed-insights)\//],
     targets: [
       { id: '01-hero', route: '/', settle: 3500, caption: 'The first screen opens on a photo of DSR kart 49 on the grid, under the line Go kart chassis, parts, service & racewear' },
-      { id: '02-find-part', route: '/', action: lift('section.hn-search', 65), caption: 'Find your part. The search takes a name or a part number, and the main categories sit under it as buttons' },
-      { id: '03-solutions', route: '/', desktopOnly: true, action: lift('section.hn-sol', 65), caption: 'The home page asks Having problems in karting? and tells racers to direct their attention to DSR' },
+      /* 5 Dec review: each laptop frame on the home page ends in the gap before
+         the next section's heading, so no heading is cut by the bottom edge.
+         02 starts at the foot of the first screen (headline and buttons) and
+         ends in the dark band under the search, 03 ends in the band above the
+         car racing heading, and 10 ends above Pushing to the redline. The
+         phone 02 keeps its own scroll. */
+      { id: '02-find-part', route: '/', action: byWidth(lift('section.hn-search', 575), lift('section.hn-search', 65)), caption: 'Find your part. The search takes a name or a part number, and the main categories sit under it as buttons' },
+      { id: '03-solutions', route: '/', desktopOnly: true, action: lift('section.hn-sol', 117), caption: 'The home page asks Having problems in karting? and tells racers to direct their attention to DSR' },
       { id: '04-car-racing', route: '/', desktopOnly: true, action: lift('section.hn-gear', 65), caption: 'We stock gear for car racing too. Each line opens its part of the shop, beside a photo of car 169 at Mount Panorama' },
       { id: '05-in-stock', route: '/', desktopOnly: true, action: lift('section.hn-shelf', 65), caption: 'In stock now shows six parts that are on the shelf and have a photo of their own' },
       { id: '06-kart', route: '/', desktopOnly: true, action: lift('section.kp-section', 65), caption: 'Point at the part you need. Each numbered label on the photo of a DSR kart leads to its part of the shop' },
       { id: '08-categories', route: '/', desktopOnly: true, action: lift('#categories', 65), caption: 'Shop by category. Each tile carries a photo of a part, or an icon where the category has no photo' },
       { id: '09-history', route: '/', desktopOnly: true, action: lift('section.hy', 65), caption: 'History sets DSR’s old racing photos in pairs, with a short caption under each' },
-      { id: '10-results', route: '/', desktopOnly: true, action: lift('section.rr', 65), caption: 'Endurance karting results since 2009, one row for each result with the team and the kart number' },
+      { id: '10-results', route: '/', desktopOnly: true, action: lift('section.rr', 125), caption: 'Endurance karting results since 2009, one row for each result with the team and the kart number' },
       { id: '11-redline', route: '/', caption: 'Pushing to the redline puts a tachometer beside the shop’s figures, starting with 8,000+ parts in the catalogue', action: async (page) => {
         // A phone's stack of figures runs past the screen. The section sits a little lower
         // there, so the frame ends cleanly after the third figure.
@@ -641,7 +660,10 @@ export const CONFIGS = {
     targets: [
       { id: '01-hero', route: '/', settle: 3500, caption: 'The first screen opens on Luke’s photo of a red brick wall under a blue sky. The headline and both buttons sit on solid green under the photo' },
       { id: '02-services', route: '/', selector: '#services', caption: 'Our Services. Each service has one of Luke’s photos beside its own words' },
-      { id: '03-provide', route: '/', action: liftText('h3', 'What We Can Provide', 110), desktopOnly: true, caption: 'What We Can Provide, with a photo of the round window under the heading' },
+      /* 5 Dec review: 03 ends in the gap above Our Name, Our Story, and the
+         laptop 13 scrolls 72px so it ends under the first item of the quote
+         guide with its heading whole. The phone 13 keeps the top of the page. */
+      { id: '03-provide', route: '/', action: liftText('h3', 'What We Can Provide', 172), desktopOnly: true, caption: 'What We Can Provide, with a photo of the round window under the heading' },
       { id: '04-story', route: '/', caption: 'Our Story, with Luke’s site sign and the 15+ years of experience badge', action: async (page) => {
         const phone = (page.viewportSize()?.width || 1440) < 800;
         await (phone ? lift('#about img', 140) : liftText('h2', 'Our Name, Our Story', 90))(page);
@@ -680,7 +702,7 @@ export const CONFIGS = {
       } },
       { id: '12-services-page', route: '/services/', desktopOnly: true, caption: 'The services page, under the same green head as every inner page' },
       { id: '14-footer', route: '/services/', desktopOnly: true, action: lift('footer', -32), caption: 'The footer on every page, with the Master Builders WA member badge' },
-      { id: '13-contact', route: '/contact', caption: 'Contact. The enquiry form sits on the green with Luke’s email and phone number' },
+      { id: '13-contact', route: '/contact', action: byWidth(scrollToY(72)), caption: 'Contact. The enquiry form sits on the green with Luke’s email and phone number' },
       { id: '15-articles', route: '/articles/', desktopOnly: true, caption: 'Site Notes lists the articles, newest first, with a line on each' },
       { id: '16-article', route: '/articles/brick-front-wall-approvals/', desktopOnly: true, caption: 'One article asks whether a brick front wall in Perth needs approval' },
       { id: '17-affiliates', route: '/partners/', desktopOnly: true, caption: 'The brands Luke works with, each with its logo and a link to its own site' },

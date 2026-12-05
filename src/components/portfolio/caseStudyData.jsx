@@ -1448,8 +1448,9 @@ export const CASE_STUDIES = {
     /* Captions match portfolio-capture/recapture.config.mjs. The portfolio
        card shows the cover (the logo) beside the first three of
        `screenshots`, so this list opens on the first screen. The case
-       study's own gallery reads desktopScreenshots, in the order of the
-       pages. */
+       study's own gallery reads desktopScreenshots. It opens on the first
+       screen, then the slideshow and the loader, then the rest in the order
+       of the pages. */
     screenshots: [
       { url: '/captures/sharpbricklaying-com-au/desktop/01-hero.png', caption: 'The first screen opens on Luke’s photo of a red brick wall under a blue sky. The headline and both buttons sit on solid green under the photo' },
       { url: '/captures/sharpbricklaying-com-au/desktop/08-gallery.png', caption: 'The gallery opens on four finished jobs, each photo as Luke took it and each opening its own tab' },
@@ -1471,9 +1472,9 @@ export const CASE_STUDIES = {
     ],
 
     desktopScreenshots: [
-      { url: '/captures/sharpbricklaying-com-au/desktop/07-loader.png', caption: 'While the site loads, a wall in brick red builds course by course, then lifts to show the page' },
       { url: '/captures/sharpbricklaying-com-au/desktop/01-hero.png', caption: 'The first screen opens on Luke’s photo of a red brick wall under a blue sky. The headline and both buttons sit on solid green under the photo' },
       { url: '/captures/sharpbricklaying-com-au/desktop/06-slideshow.png', caption: 'Later in the slideshow, three tall photos stand side by side on a wide screen' },
+      { url: '/captures/sharpbricklaying-com-au/desktop/07-loader.png', caption: 'While the site loads, a wall in brick red builds course by course, then lifts to show the page' },
       { url: '/captures/sharpbricklaying-com-au/desktop/02-services.png', caption: 'Our Services. Each service has one of Luke’s photos beside its own words' },
       { url: '/captures/sharpbricklaying-com-au/desktop/03-provide.png', caption: 'What We Can Provide, with a photo of the round window under the heading' },
       { url: '/captures/sharpbricklaying-com-au/desktop/04-story.png', caption: 'Our Story, with Luke’s site sign and the 15+ years of experience badge' },

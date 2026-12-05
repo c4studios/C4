@@ -26,7 +26,7 @@
           "id": "02-find-part",
           "caption": "Find your part. The search takes a name or a part number, and the main categories sit under it as buttons",
           "route": "/",
-          "bytes": 140702,
+          "bytes": 662883,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -37,7 +37,7 @@
           "id": "03-solutions",
           "caption": "The home page asks Having problems in karting? and tells racers to direct their attention to DSR",
           "route": "/",
-          "bytes": 136443,
+          "bytes": 129624,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -103,7 +103,7 @@
           "id": "10-results",
           "caption": "Endurance karting results since 2009, one row for each result with the team and the kart number",
           "route": "/",
-          "bytes": 109140,
+          "bytes": 100445,
           "dimensions": {
             "width": 1440,
             "height": 900

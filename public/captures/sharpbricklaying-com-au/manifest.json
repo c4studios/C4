@@ -37,7 +37,7 @@
           "id": "03-provide",
           "caption": "What We Can Provide, with a photo of the round window under the heading",
           "route": "/",
-          "bytes": 460875,
+          "bytes": 404369,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -158,7 +158,7 @@
           "id": "13-contact",
           "caption": "Contact. The enquiry form sits on the green with Luke’s email and phone number",
           "route": "/contact",
-          "bytes": 78049,
+          "bytes": 85166,
           "dimensions": {
             "width": 1440,
             "height": 900
