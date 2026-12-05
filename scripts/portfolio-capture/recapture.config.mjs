@@ -538,7 +538,8 @@ export const CONFIGS = {
   // C4Site's website, first shot 30 Oct 2026. No frame shows a price, the
   // footer (it names the operator) or the About page (it shows the co-founder):
   // C4Site's own HQ owns its offers, prices and team.
-  // Retaken 5 Dec 2026 from the live site, release caa2064 of 25 Nov. The eight
+  // Retaken 5 Dec 2026 from the live site, after C4Site's release fd5eb4a went
+  // live that evening (an earlier run straddled it). The eight
   // laptop and five phone frames keep their ids, and the new pages since
   // October get frames from 09 on. Page views only: nothing is typed, nothing is
   // sent through the prompt enhancer, and no form is touched. The only clicks

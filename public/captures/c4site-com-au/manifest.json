@@ -59,7 +59,7 @@
           "id": "05-folder",
           "caption": "The sheets a team takes home sit in a glass folder, and each one is listed beside it",
           "route": "/ai-training-for-business/",
-          "bytes": 240794,
+          "bytes": 240803,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -103,7 +103,7 @@
           "id": "09-tools-hub",
           "caption": "AI in your tools opens on a search for the guides and a diagram that joins the AI assistants to the tools a team already uses",
           "route": "/ai-in-your-tools/",
-          "bytes": 170283,
+          "bytes": 170043,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -114,7 +114,7 @@
           "id": "10-guide",
           "caption": "The Microsoft 365 guide opens on a diagram of which assistants can read it and which can make changes",
           "route": "/ai-in-your-tools/microsoft-365/",
-          "bytes": 188168,
+          "bytes": 187914,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -136,7 +136,7 @@
           "id": "12-enhancer",
           "caption": "The prompt enhancer opens on an empty box, with a puppy and the heading above it",
           "route": "/prompt-enhancer/",
-          "bytes": 111618,
+          "bytes": 111637,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -213,7 +213,7 @@
           "id": "19-agent",
           "caption": "The library joins an agent to six apps, and a reader picks one of three jobs and watches it work",
           "route": "/library/",
-          "bytes": 156048,
+          "bytes": 155765,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -277,7 +277,7 @@
           "id": "06-folder-open",
           "caption": "The glass folder opens and fans out the three sheets a team takes home",
           "route": "/ai-training-for-business/",
-          "bytes": 375976,
+          "bytes": 394542,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -299,7 +299,7 @@
           "id": "09-tools-hub",
           "caption": "AI in your tools opens on a search for the guides and a diagram that joins the AI assistants to the tools a team already uses",
           "route": "/ai-in-your-tools/",
-          "bytes": 313917,
+          "bytes": 313638,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -310,7 +310,7 @@
           "id": "10-guide",
           "caption": "The Microsoft 365 guide opens on a diagram of which assistants can read it and which can make changes",
           "route": "/ai-in-your-tools/microsoft-365/",
-          "bytes": 290077,
+          "bytes": 291029,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -321,7 +321,7 @@
           "id": "12-enhancer",
           "caption": "The prompt enhancer opens on an empty box, with a puppy and the heading above it",
           "route": "/prompt-enhancer/",
-          "bytes": 207327,
+          "bytes": 207191,
           "dimensions": {
             "width": 860,
             "height": 1864
