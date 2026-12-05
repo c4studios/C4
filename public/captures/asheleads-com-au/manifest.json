@@ -9,13 +9,13 @@
         "width": 1440,
         "height": 900
       },
-      "captureCount": 7,
+      "captureCount": 8,
       "captures": [
         {
           "id": "01-about",
           "caption": "The name as the ministry writes it, lowercase with an ellipsis at each end, over three photographs of Fremantle with shaded boxes between them",
           "route": "/",
-          "bytes": 470800,
+          "bytes": 483960,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -24,9 +24,9 @@
         },
         {
           "id": "02-vision",
-          "caption": "The vision statement, set large, with the ministry described in its own words underneath",
+          "caption": "About Us is followed by the Mission and Vision Statements, all in the ministry’s own words and at the same size as the text on the other pages",
           "route": "/index.html",
-          "bytes": 125477,
+          "bytes": 96589,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -37,7 +37,7 @@
           "id": "03-statement",
           "caption": "Statement of Faith. Every page opens the same way: masthead, title, then the row of photographs and shaded boxes",
           "route": "/what-we-believe.html",
-          "bytes": 434432,
+          "bytes": 434596,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -48,7 +48,7 @@
           "id": "04-creed",
           "caption": "The Apostles’ Creed, each line with its scripture references, all reproduced from the ministry’s own document",
           "route": "/what-we-believe.html",
-          "bytes": 162313,
+          "bytes": 163847,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -59,7 +59,7 @@
           "id": "05-policy",
           "caption": "Ministry policy and procedure, in the ministry’s own words, section by section",
           "route": "/ministry-policy.html",
-          "bytes": 420662,
+          "bytes": 420712,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -70,7 +70,7 @@
           "id": "06-worker-agreement",
           "caption": "The worker agreement, which prints for signing by hand, so nothing personal is collected online",
           "route": "/worker-agreement.html",
-          "bytes": 365298,
+          "bytes": 365202,
           "dimensions": {
             "width": 1440,
             "height": 900
@@ -81,12 +81,23 @@
           "id": "07-resources",
           "caption": "Resources: the ministry’s booklets as PDFs, each with its page count and size",
           "route": "/resources.html",
-          "bytes": 425410,
+          "bytes": 425483,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
           "filePath": "desktop/07-resources.png"
+        },
+        {
+          "id": "08-apps-video",
+          "caption": "Apps and Video follow the booklets. Each title opens the app’s store page or the video on YouTube",
+          "route": "/resources.html",
+          "bytes": 36044,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/08-apps-video.png"
         }
       ]
     },
@@ -95,13 +106,13 @@
         "width": 430,
         "height": 932
       },
-      "captureCount": 7,
+      "captureCount": 6,
       "captures": [
         {
           "id": "01-about",
           "caption": "The name as the ministry writes it, lowercase with an ellipsis at each end, over three photographs of Fremantle with shaded boxes between them",
           "route": "/",
-          "bytes": 311230,
+          "bytes": 296441,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -110,9 +121,9 @@
         },
         {
           "id": "02-vision",
-          "caption": "The vision statement, set large, with the ministry described in its own words underneath",
+          "caption": "About Us is followed by the Mission and Vision Statements, all in the ministry’s own words and at the same size as the text on the other pages",
           "route": "/index.html",
-          "bytes": 174152,
+          "bytes": 177133,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -120,21 +131,10 @@
           "filePath": "mobile/02-vision.png"
         },
         {
-          "id": "03-statement",
-          "caption": "Statement of Faith. Every page opens the same way: masthead, title, then the row of photographs and shaded boxes",
-          "route": "/what-we-believe.html",
-          "bytes": 344003,
-          "dimensions": {
-            "width": 860,
-            "height": 1864
-          },
-          "filePath": "mobile/03-statement.png"
-        },
-        {
           "id": "04-creed",
           "caption": "The Apostles’ Creed, each line with its scripture references, all reproduced from the ministry’s own document",
           "route": "/what-we-believe.html",
-          "bytes": 277625,
+          "bytes": 256969,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -156,7 +156,7 @@
           "id": "06-worker-agreement",
           "caption": "The worker agreement, which prints for signing by hand, so nothing personal is collected online",
           "route": "/worker-agreement.html",
-          "bytes": 313409,
+          "bytes": 313254,
           "dimensions": {
             "width": 860,
             "height": 1864
@@ -167,7 +167,7 @@
           "id": "07-resources",
           "caption": "Resources: the ministry’s booklets as PDFs, each with its page count and size",
           "route": "/resources.html",
-          "bytes": 313552,
+          "bytes": 308404,
           "dimensions": {
             "width": 860,
             "height": 1864

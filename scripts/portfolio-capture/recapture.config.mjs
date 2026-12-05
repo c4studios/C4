@@ -94,6 +94,26 @@ const dsrWideTop = async (page) => {
   await page.waitForTimeout(900);
 };
 
+/* …as He leads…'s masthead sits in the page and shrinks to one row once you are
+   past it (three rows down to one on a phone), which moves everything up after
+   a scroll. Its sections also start lowered and rise in as they arrive. So this
+   scrolls just past the masthead first, marks every section arrived (how each
+   one rests once reached), then lifts the target. Every move is downward, so the
+   masthead stays away as it does for a reader. `gap` is per screen width:
+   [desktop, phone]. */
+const ahlLift = (selector, gap) => async (page) => {
+  const wide = (page.viewportSize()?.width || 1440) >= 800;
+  await page.evaluate(() => {
+    const m = document.querySelector('.masthead');
+    scrollTo(0, (m ? m.offsetHeight : 0) + 60);
+  });
+  await page.waitForTimeout(700);
+  await page.evaluate(() => document.querySelectorAll('.movement').forEach((e) => e.classList.add('is-in')));
+  await page.waitForTimeout(1200);
+  await lift(typeof selector === 'string' ? selector : selector[wide ? 0 : 1], gap[wide ? 0 : 1])(page);
+  await page.waitForTimeout(1500);
+};
+
 const ring = async (page) => {
   for (const zone of ['Bonnet and front bar', 'Off-side front wheel', "Driver's door"]) {
     const btn = page.locator('#condition-report button', { hasText: zone }).first();
@@ -348,18 +368,35 @@ export const CONFIGS = {
 
 
 
-  // …as He leads…, first shot 5 Oct 2026. The contact page is left out on purpose:
-  // it carries people's names and phone numbers, which stay off the C4 site.
+  // …as He leads…, first shot 5 Oct 2026, retaken 5 Dec 2026 after the ministry's
+  // 7, 21 and 30 Nov lists (as-He-leads repo 7d41e94, 702f3e7, 1240b4a): About Us,
+  // Mission and Vision now sit at body size, so 02 frames all three together, and
+  // 08 shows the Apps and Video lists, where a second video arrived. The contact
+  // page is left out on purpose: it carries people's names and phone numbers,
+  // which stay off the C4 site.
   'asheleads-com-au': {
     site: 'https://www.asheleads.com.au',
     targets: [
       { id: '01-about', route: '/', caption: 'The name as the ministry writes it, lowercase with an ellipsis at each end, over three photographs of Fremantle with shaded boxes between them' },
-      { id: '02-vision', route: '/index.html', selector: '#vision', caption: 'The vision statement, set large, with the ministry described in its own words underneath' },
-      { id: '03-statement', route: '/what-we-believe.html', caption: 'Statement of Faith. Every page opens the same way: masthead, title, then the row of photographs and shaded boxes' },
-      { id: '04-creed', route: '/what-we-believe.html', selector: '#creed', caption: 'The Apostles’ Creed, each line with its scripture references, all reproduced from the ministry’s own document' },
+      { id: '02-vision', route: '/index.html', action: ahlLift('#who', [150, 140]), caption: 'About Us is followed by the Mission and Vision Statements, all in the ministry’s own words and at the same size as the text on the other pages' },
+      /* At the top of the page the screen's bottom edge cuts through the next
+         heading. A scroll shorter than the masthead keeps the masthead where it
+         is and ends the frame on whole lines. Laptop only: on a phone no scroll
+         keeps both the title clear of the masthead and the last line whole, and
+         phone frames 05 to 07 already show how each page opens. */
+      { id: '03-statement', route: '/what-we-believe.html', desktopOnly: true, action: async (page) => {
+        await page.evaluate(() => scrollTo(0, 30));
+        await page.waitForTimeout(900);
+      }, caption: 'Statement of Faith. Every page opens the same way: masthead, title, then the row of photographs and shaded boxes' },
+      /* On a phone the creed is a few pixels taller than the screen once the lines
+         above and below are kept out, so the phone frame starts at its second
+         line and ends on Amen. */
+      { id: '04-creed', route: '/what-we-believe.html', action: ahlLift(['#h-creed', '#creed .line--creed + .line--creed'], [24, 12]), caption: 'The Apostles’ Creed, each line with its scripture references, all reproduced from the ministry’s own document' },
       { id: '05-policy', route: '/ministry-policy.html', caption: 'Ministry policy and procedure, in the ministry’s own words, section by section' },
       { id: '06-worker-agreement', route: '/worker-agreement.html', caption: 'The worker agreement, which prints for signing by hand, so nothing personal is collected online' },
       { id: '07-resources', route: '/resources.html', caption: 'Resources: the ministry’s booklets as PDFs, each with its page count and size' },
+      /* Starts on the last booklet's row and stops above the footer. */
+      { id: '08-apps-video', route: '/resources.html', desktopOnly: true, action: ahlLift('#apps', [149, 149]), caption: 'Apps and Video follow the booklets. Each title opens the app’s store page or the video on YouTube' },
     ],
   },
 

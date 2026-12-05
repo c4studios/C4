@@ -581,17 +581,17 @@
   },
   "as-he-leads": {
     "liveUrl": "https://www.asheleads.com.au/",
-    "capturedOn": "2026-11-10",
+    "capturedOn": "2026-12-05",
     "scroll": {
       "desktop": {
         "src": "/captures/asheleads-com-au/motion/scroll-desktop.webp",
         "w": 1440,
-        "h": 2813
+        "h": 2248
       },
       "mobile": {
         "src": "/captures/asheleads-com-au/motion/scroll-mobile.webp",
         "w": 560,
-        "h": 3122
+        "h": 3017
       }
     },
     "play": {
