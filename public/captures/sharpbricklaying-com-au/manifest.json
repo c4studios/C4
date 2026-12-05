@@ -1,0 +1,290 @@
+{
+  "version": 3,
+  "sourceUrl": "https://sharpbricklaying.com.au",
+  "slug": "sharpbricklaying-com-au",
+  "curated": true,
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureCount": 17,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "The first screen opens on Luke’s photo of a red brick wall under a blue sky. The headline and both buttons sit on solid green under the photo",
+          "route": "/",
+          "bytes": 1218771,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/01-hero.png"
+        },
+        {
+          "id": "02-services",
+          "caption": "Our Services. Each service has one of Luke’s photos beside its own words",
+          "route": "/",
+          "bytes": 672629,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/02-services.png"
+        },
+        {
+          "id": "03-provide",
+          "caption": "What We Can Provide, with a photo of the round window under the heading",
+          "route": "/",
+          "bytes": 460875,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/03-provide.png"
+        },
+        {
+          "id": "04-story",
+          "caption": "Our Story, with Luke’s site sign and the 15+ years of experience badge",
+          "route": "/",
+          "bytes": 673357,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/04-story.png"
+        },
+        {
+          "id": "05-featured",
+          "caption": "Three of Luke’s jobs on the home page, each with a line about the work, and a link to the full gallery",
+          "route": "/",
+          "bytes": 1183514,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/05-featured.png"
+        },
+        {
+          "id": "06-slideshow",
+          "caption": "Later in the slideshow, three tall photos stand side by side on a wide screen",
+          "route": "/",
+          "bytes": 1201758,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/06-slideshow.png"
+        },
+        {
+          "id": "07-loader",
+          "caption": "While the site loads, a wall in brick red builds course by course, then lifts to show the page",
+          "route": "/",
+          "bytes": 58748,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/07-loader.png"
+        },
+        {
+          "id": "08-gallery",
+          "caption": "The gallery opens on four finished jobs, each photo as Luke took it and each opening its own tab",
+          "route": "/gallery",
+          "bytes": 541354,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/08-gallery.png"
+        },
+        {
+          "id": "09-showcase",
+          "caption": "One tab for each job. Glass Brick, Subiaco is open, with its photos and three short films",
+          "route": "/gallery",
+          "bytes": 355269,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/09-showcase.png"
+        },
+        {
+          "id": "10-elephant",
+          "caption": "The Elephant, Springs tab, with a few lines on the job above its photos",
+          "route": "/gallery",
+          "bytes": 803804,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/10-elephant.png"
+        },
+        {
+          "id": "11-viewer",
+          "caption": "Any photo in a tab opens full size in the viewer, with arrows to the next",
+          "route": "/gallery",
+          "bytes": 656711,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/11-viewer.png"
+        },
+        {
+          "id": "12-services-page",
+          "caption": "The services page, under the same green head as every inner page",
+          "route": "/services/",
+          "bytes": 305337,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/12-services-page.png"
+        },
+        {
+          "id": "14-footer",
+          "caption": "The footer on every page, with the Master Builders WA member badge",
+          "route": "/services/",
+          "bytes": 95205,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/14-footer.png"
+        },
+        {
+          "id": "13-contact",
+          "caption": "Contact. The enquiry form sits on the green with Luke’s email and phone number",
+          "route": "/contact",
+          "bytes": 78049,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/13-contact.png"
+        },
+        {
+          "id": "15-articles",
+          "caption": "Site Notes lists the articles, newest first, with a line on each",
+          "route": "/articles/",
+          "bytes": 88419,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/15-articles.png"
+        },
+        {
+          "id": "16-article",
+          "caption": "One article asks whether a brick front wall in Perth needs approval",
+          "route": "/articles/brick-front-wall-approvals/",
+          "bytes": 379895,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/16-article.png"
+        },
+        {
+          "id": "17-affiliates",
+          "caption": "The brands Luke works with, each with its logo and a link to its own site",
+          "route": "/partners/",
+          "bytes": 217783,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/17-affiliates.png"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "captureCount": 7,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "The first screen opens on Luke’s photo of a red brick wall under a blue sky. The headline and both buttons sit on solid green under the photo",
+          "route": "/",
+          "bytes": 1050077,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/01-hero.png"
+        },
+        {
+          "id": "02-services",
+          "caption": "Our Services. Each service has one of Luke’s photos beside its own words",
+          "route": "/",
+          "bytes": 607826,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/02-services.png"
+        },
+        {
+          "id": "04-story",
+          "caption": "Our Story, with Luke’s site sign and the 15+ years of experience badge",
+          "route": "/",
+          "bytes": 867366,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/04-story.png"
+        },
+        {
+          "id": "18-menu",
+          "caption": "On a phone the menu opens over the whole screen",
+          "route": "/",
+          "bytes": 61487,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/18-menu.png"
+        },
+        {
+          "id": "08-gallery",
+          "caption": "The gallery opens on four finished jobs, each photo as Luke took it and each opening its own tab",
+          "route": "/gallery",
+          "bytes": 584476,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/08-gallery.png"
+        },
+        {
+          "id": "09-showcase",
+          "caption": "One tab for each job. Glass Brick, Subiaco is open, with its photos and three short films",
+          "route": "/gallery",
+          "bytes": 130880,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/09-showcase.png"
+        },
+        {
+          "id": "13-contact",
+          "caption": "Contact. The enquiry form sits on the green with Luke’s email and phone number",
+          "route": "/contact",
+          "bytes": 126246,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/13-contact.png"
+        }
+      ]
+    }
+  }
+}

@@ -25,6 +25,15 @@
  *                      rules as the desktop frames. The case study's cover is
  *                      its portfolio card, its hero and its share image.
  *
+ * And (5 Dec 2026):
+ *   reducedMotion: true
+ *                      loads every page asking for reduced motion, so a site
+ *                      whose loader, slideshow and scroll reveals all hold
+ *                      still under it is shot at rest (Sharp Bricklaying).
+ *                      Each fresh load asks again, so a target's action can
+ *                      turn motion back on with page.emulateMedia and reload
+ *                      to shoot the motion itself.
+ *
  * And one flag (5 Dec 2026):
  *   --only id,id[,cover]
  *                      shoots only the frames with those ids (on whichever
@@ -157,6 +166,7 @@ async function openContext(browser, kind, vp) {
 }
 
 async function loadPage(page, url, settle) {
+  if (cfg.reducedMotion) await page.emulateMedia({ reducedMotion: 'reduce' });
   try { await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 }); }
   catch { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }); }
   await page.waitForTimeout(settle ?? 2500);

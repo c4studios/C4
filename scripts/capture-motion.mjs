@@ -131,7 +131,13 @@ const SITES = {
     method: 'stitch',
     /* No before: the old Weebly/Square Online site (2024-25 captures) never renders in the archive. */
   },
-  'sharp-bricklaying': { url: 'https://www.sharpbricklaying.com.au/', folder: 'sharpbricklaying-com-au' },
+  'sharp-bricklaying': {
+    url: 'https://www.sharpbricklaying.com.au/',
+    folder: 'sharpbricklaying-com-au',
+    /* Since 4 Dec 2026 a brick wall builds on first load for about 3 s, then lifts. The strip and
+       the clip start once it has gone, so they show the page. */
+    ready: "(() => { const l = document.getElementById('loader'); return !l || l.classList.contains('done'); })()",
+  },
   'hvn-gym': { url: 'https://thehvncrossfit.com', folder: 'thehvncrossfit-com' },
   /* No before: the only capture (Dec 2024) is an unstyled WordPress placeholder. */
   'groverz-tax': { url: 'https://groverztax.com.au', folder: 'groverztax-com-au' },

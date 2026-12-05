@@ -14,6 +14,24 @@ const lift = (selector, gap) => async (page) => {
   await page.waitForTimeout(900);
 };
 
+/* Puts the first <tag> whose text includes `text` (any case) `gap` px down from
+   the top of the screen, for a heading with no id (Sharp Bricklaying). */
+const liftText = (tag, text, gap) => async (page) => {
+  await page.evaluate(([t, s, g]) => {
+    const el = [...document.querySelectorAll(t)].find((e) => e.textContent.toLowerCase().includes(s.toLowerCase()) && e.getClientRects().length);
+    if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - g);
+  }, [tag, text, gap]);
+  await page.waitForTimeout(900);
+};
+
+/* Sharp's back-to-top button floats over the text on a phone. Hidden in the
+   phone frames where it would cover words; desktop keeps it, in the margin. */
+const sharpPhoneButton = async (page) => {
+  if ((page.viewportSize()?.width || 1440) >= 800) return;
+  await page.addStyleTag({ content: '#back-to-top{visibility:hidden!important}' });
+  await page.waitForTimeout(200);
+};
+
 /* Tidy Gardens' mower only ever cuts forward: once a stretch is mown it stays
    mown, so the capture's run to the foot of the page leaves the whole lawn cut
    and the mower gone. This reloads and scrolls down to the section in steps, the
@@ -496,6 +514,69 @@ export const CONFIGS = {
       { id: '09-why-choose-us', route: '/why-choose-us', desktopOnly: true, caption: 'Why us, beside a photo of Mark’s trailer, the sign the whole look is taken from' },
       { id: '10-contact', route: '/contact', desktopOnly: true, caption: 'Contact: the quote form, with the phone number and email beside it' },
       { id: '05-contact', route: '/contact', mobileOnly: true, caption: 'Contact on a phone, with the call button above the form' },
+    ],
+  },
+
+  // Sharp Bricklaying, first shot with this script on 5 Dec 2026, the day after
+  // its upgrade went live (a brick red loader wall, the gallery opening on four
+  // jobs, a white menu logo over photos, one body type scale, section motion)
+  // and the day Luke's new photos went up. Every frame before this was a
+  // May 2026 capture of the single-page site, and those are retired.
+  // reducedMotion shoots the pages at rest: the loader is skipped, the
+  // slideshow holds its opening photo and nothing waits to scroll in. The
+  // slideshow and loader frames turn motion back on for themselves. Nothing is
+  // typed into the enquiry form. On a phone the floating back-to-top button
+  // sits over the story text and the job tabs, so those two phone frames hide
+  // it. Captions match caseStudyData.jsx.
+  'sharpbricklaying-com-au': {
+    site: 'https://sharpbricklaying.com.au',
+    reducedMotion: true,
+    targets: [
+      { id: '01-hero', route: '/', settle: 3500, caption: 'The first screen opens on Luke’s photo of a red brick wall under a blue sky. The headline and both buttons sit on solid green under the photo' },
+      { id: '02-services', route: '/', selector: '#services', caption: 'Our Services. Each service has one of Luke’s photos beside its own words' },
+      { id: '03-provide', route: '/', action: liftText('h3', 'What We Can Provide', 110), desktopOnly: true, caption: 'What We Can Provide, with a photo of the round window under the heading' },
+      { id: '04-story', route: '/', caption: 'Our Story, with Luke’s site sign and the 15+ years of experience badge', action: async (page) => {
+        const phone = (page.viewportSize()?.width || 1440) < 800;
+        await (phone ? lift('#about img', 140) : liftText('h2', 'Our Name, Our Story', 90))(page);
+        await sharpPhoneButton(page);
+      } },
+      { id: '05-featured', route: '/', desktopOnly: true, action: lift('.featured__grid', 120), caption: 'Three of Luke’s jobs on the home page, each with a line about the work, and a link to the full gallery' },
+      { id: '18-menu', route: '/', mobileOnly: true, caption: 'On a phone the menu opens over the whole screen', action: async (page) => {
+        await page.locator('#nav-hamburger').click();
+        await page.waitForTimeout(900);
+      } },
+      { id: '06-slideshow', route: '/', desktopOnly: true, caption: 'Later in the slideshow, three tall photos stand side by side on a wide screen', action: async (page) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForTimeout(17500);
+      } },
+      { id: '07-loader', route: '/', desktopOnly: true, caption: 'While the site loads, a wall in brick red builds course by course, then lifts to show the page', action: async (page) => {
+        await page.evaluate(() => sessionStorage.removeItem('sharp_visited'));
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await page.waitForTimeout(1400);
+      } },
+      { id: '08-gallery', route: '/gallery', settle: 3500, caption: 'The gallery opens on four finished jobs, each photo as Luke took it and each opening its own tab' },
+      { id: '09-showcase', route: '/gallery', caption: 'One tab for each job. Glass Brick, Subiaco is open, with its photos and three short films', action: async (page) => {
+        await liftText('h2', 'PROJECT SHOWCASE', 100)(page);
+        await sharpPhoneButton(page);
+      } },
+      { id: '10-elephant', route: '/gallery', desktopOnly: true, caption: 'The Elephant, Springs tab, with a few lines on the job above its photos', action: async (page) => {
+        await page.locator('#job-tab-elephant').click();
+        await page.waitForTimeout(800);
+        await lift('#job-panel-elephant', 96)(page);
+      } },
+      { id: '11-viewer', route: '/gallery', desktopOnly: true, caption: 'Any photo in a tab opens full size in the viewer, with arrows to the next', action: async (page) => {
+        await lift('.gallery-job-panel.active .job-media-grid', 300)(page);
+        await page.locator('.gallery-job-panel.active .job-media-grid img').first().click();
+        await page.waitForTimeout(1500);
+      } },
+      { id: '12-services-page', route: '/services/', desktopOnly: true, caption: 'The services page, under the same green head as every inner page' },
+      { id: '14-footer', route: '/services/', desktopOnly: true, action: lift('footer', -32), caption: 'The footer on every page, with the Master Builders WA member badge' },
+      { id: '13-contact', route: '/contact', caption: 'Contact. The enquiry form sits on the green with Luke’s email and phone number' },
+      { id: '15-articles', route: '/articles/', desktopOnly: true, caption: 'Site Notes lists the articles, newest first, with a line on each' },
+      { id: '16-article', route: '/articles/brick-front-wall-approvals/', desktopOnly: true, caption: 'One article asks whether a brick front wall in Perth needs approval' },
+      { id: '17-affiliates', route: '/partners/', desktopOnly: true, caption: 'The brands Luke works with, each with its logo and a link to its own site' },
     ],
   },
 };
