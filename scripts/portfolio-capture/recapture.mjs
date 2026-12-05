@@ -253,7 +253,8 @@ async function main() {
   const browser = await chromium.launch({
     headless: true,
     ...(cfg.channel ? { channel: cfg.channel } : {}),
-    args: ['--autoplay-policy=no-user-gesture-required'],
+    /* cfg.args adds browser flags, e.g. the GPU ones a WebGL scene needs (DS Racing's game). */
+    args: ['--autoplay-policy=no-user-gesture-required', ...(cfg.args || [])],
   });
   const manifest = { version: 3, sourceUrl: cfg.site, slug: cfg.outSlug || slug, curated: true, devices: {} };
 

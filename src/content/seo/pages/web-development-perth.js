@@ -17,6 +17,10 @@
  *     booking), Groverz (refund estimator on the 2025-26 ATO resident rates,
  *     a rate-limited contact backend), The Rocks (a streaming-style interface,
  *     one offline file, no dependencies).
+ * Corrected 5 Dec 2026: the DS Racing card called the game a slot-car game
+ *   written in Canvas. The redesign live on 4 Dec 2026 (DS Racing repo, PR #12,
+ *   master a5779d7) replaced it with a 3D racer in three.js, and the card and
+ *   the case study now say so.
  * Do NOT add:
  *   - "We ship our own software products." The software line left the site on
  *     14 Sep 2026. Quotr is the one product, and the intro names it.
@@ -60,7 +64,7 @@ export default {
       label: 'Shipped',
       heading: 'Built and shipped',
       cases: [
-        { name: 'DS Racing Karts', summary: '499-plus go-kart parts moved across from a Square catalogue, Square checkout, and a slot-car racing game written from scratch in Canvas.', href: '/CaseStudy/ds-racing-karts', tag: 'Ecommerce' },
+        { name: 'DS Racing Karts', summary: '499-plus go-kart parts moved across from a Square catalogue, Square checkout, and a 3D racing game built for the site in three.js.', href: '/CaseStudy/ds-racing-karts', tag: 'Ecommerce' },
         { name: 'Quotr', summary: 'Our own product: a no-code calculator builder, a quote widget that installs with one snippet, and Stripe billing with monthly and lifetime plans.', href: '/CaseStudy/quotr', tag: 'SaaS' },
         { name: 'Aqua-Safe Plumbing', summary: 'Eighteen service pages and thirty-seven service-area pages generated from one content model, with ServiceM8 online booking.', href: '/CaseStudy/aqua-safe-plumbing', tag: 'Content platform' },
         { name: 'Groverz Tax', summary: 'An interactive tax refund estimator on the 2025-26 ATO resident rates, and a contact backend with rate limiting and spam protection.', href: '/CaseStudy/groverz-tax', tag: 'Calculator' },

@@ -89,6 +89,8 @@ const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (
  *   block                   requests to abort, such as the site's own analytics, so a capture run
  *                           isn't counted as visits to a client's site (as in
  *                           portfolio-capture/recapture.config.mjs)
+ *   rewindTo                seconds a finished hero video is rewound to for the clip, where the
+ *                           site starts it past 0 (default 0)
  */
 const SITES = {
   'evidence-advisory': {
@@ -127,8 +129,17 @@ const SITES = {
   'ds-racing-karts': {
     url: 'https://www.dsracingkarts.com.au/',
     folder: 'dsracingkarts-com-au',
-    /* The History timeline fades each photo out again once it leaves the screen. */
+    /* The old History timeline faded each photo out again once it left the screen. The redesign
+       (live 4 Dec 2026) brings each section in as it reaches the screen, so the strip is still
+       stitched from screens. */
     method: 'stitch',
+    /* A live shop: the cookie answer is seeded as declined so the banner never shows and
+       analytics never load, and the analytics requests are blocked as well. Nothing is clicked. */
+    storage: { 'dsr-cookie-consent': 'denied' },
+    block: [/googletagmanager\.com|google-analytics\.com|\/_vercel\/(insights|speed-insights)\//],
+    /* The intro video fades up from black over its first half second, so the site starts it at
+       0.6 s (VIDEO_START in its HeroVideo.tsx). The clip's rewind lands there too. */
+    rewindTo: 0.6,
     /* No before: the old Weebly/Square Online site (2024-25 captures) never renders in the archive. */
   },
   'sharp-bricklaying': {
@@ -576,12 +587,13 @@ async function captureClip(browser, slug, site, dir, tmp) {
      * A hero video that plays once (DS Racing's 7 s intro) has finished by now. Rewind it, so the
      * clip shows what a visitor sees on arrival rather than its last frame.
      */
-    const rewound = await page.evaluate(async () => {
+    /* site.rewindTo: where the site itself starts the video, when that is past 0 (DS Racing). */
+    const rewound = await page.evaluate(async (to) => {
       let n = 0;
       for (const v of document.querySelectorAll('video')) {
         const r = v.getBoundingClientRect();
         if (v.loop || r.top >= innerHeight || r.bottom <= 0 || !(v.duration > 0) || v.currentTime < v.duration - 0.25) continue;
-        await new Promise((res) => { v.addEventListener('seeked', res, { once: true }); v.currentTime = 0; (window.__playwright_builtins__ || window).setTimeout(res, 1500); });
+        await new Promise((res) => { v.addEventListener('seeked', res, { once: true }); v.currentTime = to; (window.__playwright_builtins__ || window).setTimeout(res, 1500); });
         /* Sites often fade the video out when it ends (DS Racing does); on arrival it is showing. */
         if (Number(getComputedStyle(v).opacity) < 0.5) {
           v.style.setProperty('transition', 'none', 'important');
@@ -590,7 +602,7 @@ async function captureClip(browser, slug, site, dir, tmp) {
         n++;
       }
       return n;
-    });
+    }, site.rewindTo || 0);
     if (rewound) log(slug, `clip: rewound ${rewound} finished hero video(s) to the start`);
     /* Each video's time at clip frame 0; later frames seek to this plus i/30 s exactly. */
     await page.evaluate(() => document.querySelectorAll('video').forEach((v) => { v.__cmT0 = v.currentTime; }));

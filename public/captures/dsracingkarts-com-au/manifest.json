@@ -1,8 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "sourceUrl": "https://www.dsracingkarts.com.au",
   "slug": "dsracingkarts-com-au",
-  "timestamp": "2026-07-24T10:47:25.454Z",
   "curated": true,
   "devices": {
     "desktop": {
@@ -10,577 +9,348 @@
         "width": 1440,
         "height": 900
       },
-      "captureCount": 30,
+      "captureCount": 31,
       "captures": [
         {
           "id": "01-hero",
-          "label": "hero",
-          "caption": "Homepage hero — \"BUILT FOR SPEED. ENGINEERED TO WIN.\" with autoplay video and cycling background images",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 830417,
+          "caption": "The first screen opens on a photo of DSR kart 49 on the grid, under the line Go kart chassis, parts, service & racewear",
+          "route": "/",
+          "bytes": 931339,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/01-hero.png",
-          "manualNote": null
+          "filePath": "desktop/01-hero.png"
         },
         {
-          "id": "02-trust-banner",
-          "label": "trust-banner",
-          "caption": "Trust banner — Race-Ready Parts, Expert Service, Australia-Wide shipping",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 880,
-            "w": 1440,
-            "h": 200
-          },
-          "bytes": 95061,
+          "id": "02-find-part",
+          "caption": "Find your part. The search takes a name or a part number, and the main categories sit under it as buttons",
+          "route": "/",
+          "bytes": 140702,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/02-trust-banner.png",
-          "manualNote": null
+          "filePath": "desktop/02-find-part.png"
         },
         {
-          "id": "03-game-teaser",
-          "label": "game-teaser",
-          "caption": "DSR Grand Prix mini-game teaser with \"PRESS START\" CTA",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 1050,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 80859,
+          "id": "03-solutions",
+          "caption": "The home page asks Having problems in karting? and tells racers to direct their attention to DSR",
+          "route": "/",
+          "bytes": 136443,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/03-game-teaser.png",
-          "manualNote": null
+          "filePath": "desktop/03-solutions.png"
         },
         {
-          "id": "04-game-racing",
-          "label": "game-racing",
-          "caption": "DSR Grand Prix in action — two karts racing head-to-head on The Circuit",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 1050,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 86924,
+          "id": "04-car-racing",
+          "caption": "We stock gear for car racing too. Each line opens its part of the shop, beside a photo of car 169 at Mount Panorama",
+          "route": "/",
+          "bytes": 606780,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/04-game-racing.png",
-          "manualNote": "Capture while game is actively running mid-race"
+          "filePath": "desktop/04-car-racing.png"
         },
         {
-          "id": "05-categories",
-          "label": "categories",
-          "caption": "Shop by Category grid with custom hand-drawn SVG icons",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 2100,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 335959,
+          "id": "05-in-stock",
+          "caption": "In stock now shows six parts that are on the shelf and have a photo of their own",
+          "route": "/",
+          "bytes": 278950,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/05-categories.png",
-          "manualNote": null
+          "filePath": "desktop/05-in-stock.png"
         },
         {
-          "id": "06-history",
-          "label": "history",
-          "caption": "History timeline — scroll-driven trunk growth with alternating cards and lightbox images",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 3100,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 631838,
+          "id": "06-kart",
+          "caption": "Point at the part you need. Each numbered label on the photo of a DSR kart leads to its part of the shop",
+          "route": "/",
+          "bytes": 718563,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/06-history.png",
-          "manualNote": null
+          "filePath": "desktop/06-kart.png"
         },
         {
-          "id": "07-speedometer",
-          "label": "speedometer",
-          "caption": "RPM tachometer stats counter — 500+ Parts, 40 Years, 1000+ Karts with redline bounce",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 4300,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 554441,
+          "id": "08-categories",
+          "caption": "Shop by category. Each tile carries a photo of a part, or an icon where the category has no photo",
+          "route": "/",
+          "bytes": 241141,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/07-speedometer.png",
-          "manualNote": null
+          "filePath": "desktop/08-categories.png"
         },
         {
-          "id": "08-race-animation",
-          "label": "race-animation",
-          "caption": "Scroll-pinned SVG race animation — two detailed top-down karts with exhaust glow",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 5400,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 603778,
+          "id": "09-history",
+          "caption": "History sets DSR’s old racing photos in pairs, with a short caption under each",
+          "route": "/",
+          "bytes": 961392,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/08-race-animation.png",
-          "manualNote": null
+          "filePath": "desktop/09-history.png"
         },
         {
-          "id": "09-latest-products",
-          "label": "latest-products",
-          "caption": "Latest Products carousel with live pricing from Supabase",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 6700,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 539749,
+          "id": "10-results",
+          "caption": "Endurance karting results since 2009, one row for each result with the team and the kart number",
+          "route": "/",
+          "bytes": 109140,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/09-latest-products.png",
-          "manualNote": null
+          "filePath": "desktop/10-results.png"
         },
         {
-          "id": "10-newsletter",
-          "label": "newsletter",
-          "caption": "\"Stay in the Fast Lane\" newsletter signup with chequered background",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 7700,
-            "w": 1440,
-            "h": 600
-          },
-          "bytes": 484412,
+          "id": "11-redline",
+          "caption": "Pushing to the redline puts a tachometer beside the shop’s figures, starting with 8,000+ parts in the catalogue",
+          "route": "/",
+          "bytes": 131407,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/10-newsletter.png",
-          "manualNote": null
+          "filePath": "desktop/11-redline.png"
         },
         {
-          "id": "11-shop",
-          "label": "shop",
-          "caption": "Shop page — over 8,000 products with category sidebar, sort, pagination, and search",
-          "page": "/shop",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1100
-          },
-          "bytes": 112100,
+          "id": "12-reviews",
+          "caption": "What racers say. Reviews show three at a time, with links to leave one on Google or Facebook",
+          "route": "/",
+          "bytes": 108330,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/11-shop.png",
-          "manualNote": null
+          "filePath": "desktop/12-reviews.png"
         },
         {
-          "id": "12-product",
-          "label": "product",
-          "caption": "Product detail page with image gallery, SKU, pricing, stock status, and add-to-cart",
-          "page": "/shop",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 77703,
+          "id": "13-faq",
+          "caption": "Common questions. Each answer opens under its question",
+          "route": "/",
+          "bytes": 109582,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/12-product.png",
-          "manualNote": null
+          "filePath": "desktop/13-faq.png"
         },
         {
-          "id": "13-cart",
-          "label": "cart",
-          "caption": "Shopping cart with quantity controls, GST calculation, and checkout CTA",
-          "page": "/cart",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 36229,
+          "id": "14-email",
+          "caption": "Join the email list to hear about sales. The footer under it has the shop links and the workshop address",
+          "route": "/",
+          "bytes": 101217,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/13-cart.png",
-          "manualNote": "Best with items in cart — may show empty state"
+          "filePath": "desktop/14-email.png"
         },
         {
-          "id": "14-checkout",
-          "label": "checkout",
-          "caption": "Checkout — customer details, shipping address, Square Web Payments card form",
-          "page": "/checkout",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 31685,
+          "id": "07-grand-prix",
+          "caption": "The DSR Grand Prix runs a demo lap on the home page in the game’s own 3D engine, with the CPU driving the player’s kart",
+          "route": "/",
+          "bytes": 300477,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/14-checkout.png",
-          "manualNote": "Best with items in cart and form partially filled"
+          "filePath": "desktop/07-grand-prix.png"
         },
         {
-          "id": "15-confirmation",
-          "label": "confirmation",
-          "caption": "Order confirmation — DSR-XXXXX number with 3-step \"What happens next\" guide",
-          "page": "/checkout/confirmation",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 112100,
+          "id": "15-shop",
+          "caption": "The shop opens on every category as a plain list, under a search that takes a name or a part number",
+          "route": "/shop",
+          "bytes": 96116,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/15-confirmation.png",
-          "manualNote": "Requires completed order — will likely redirect without orderId"
+          "filePath": "desktop/15-shop.png"
         },
         {
-          "id": "16-services",
-          "label": "services",
-          "caption": "Services page — 7 expandable service cards with included-items checklists",
-          "page": "/services",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1100
-          },
-          "bytes": 565455,
+          "id": "16-category",
+          "caption": "Brakes & Components lists its parts in rows, with sorting and an in-stock filter down the side",
+          "route": "/shop/brakes-components",
+          "bytes": 172895,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/16-services.png",
-          "manualNote": null
+          "filePath": "desktop/16-category.png"
         },
         {
-          "id": "17-workshop",
-          "label": "workshop",
-          "caption": "\"Built for Performance\" workshop showcase with cut-corner image",
-          "page": "/services",
-          "crop": {
-            "x": 0,
-            "y": 1100,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 311521,
+          "id": "17-product",
+          "caption": "A product page puts the part number and price above Add to cart, with the stock line under it",
+          "route": "/product/brake-caliper-for-18mm-disc-4-spot-2",
+          "bytes": 285220,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/17-workshop.png",
-          "manualNote": null
+          "filePath": "desktop/17-product.png"
         },
         {
-          "id": "18-racewear",
-          "label": "racewear",
-          "caption": "Custom racewear gallery — 12 product photos in responsive grid",
-          "page": "/services",
-          "crop": {
-            "x": 0,
-            "y": 2100,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 417306,
+          "id": "18-services",
+          "caption": "Our services. Each of the eight services opens in place to show what it covers",
+          "route": "/services",
+          "bytes": 803166,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/18-racewear.png",
-          "manualNote": null
+          "filePath": "desktop/18-services.png"
         },
         {
-          "id": "19-about-founder",
-          "label": "about-founder",
-          "caption": "Dion Scott founder profile with photo, blockquote bio, and career highlights",
-          "page": "/about",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 133605,
+          "id": "19-racewear",
+          "caption": "Custom racewear shows photos of the race suits and team gear DSR has produced",
+          "route": "/services",
+          "bytes": 850811,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/19-about-founder.png",
-          "manualNote": null
+          "filePath": "desktop/19-racewear.png"
         },
         {
-          "id": "20-teams",
-          "label": "teams",
-          "caption": "Racing teams carousel — 9 team profiles with numbers, logos, and accent colours",
-          "page": "/about",
-          "crop": {
-            "x": 0,
-            "y": 1100,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 153823,
+          "id": "20-chassis-repair",
+          "caption": "We straighten and repair bent chassis. Photos from the workshop show a frame on the jig and the laser check",
+          "route": "/services",
+          "bytes": 855838,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/20-teams.png",
-          "manualNote": null
+          "filePath": "desktop/20-chassis-repair.png"
         },
         {
-          "id": "21-results",
-          "label": "results",
-          "caption": "Results timeline — 2024 ERC Podiums, 2023 Endurance Victories, 2021 SEK Wins",
-          "page": "/about",
-          "crop": {
-            "x": 0,
-            "y": 2100,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 116475,
+          "id": "21-racewear-gallery",
+          "caption": "The racewear gallery opens on two drivers in DSR suits beside the suit’s design",
+          "route": "/services/racewear-gallery",
+          "bytes": 968772,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/21-results.png",
-          "manualNote": null
+          "filePath": "desktop/21-racewear-gallery.png"
         },
         {
-          "id": "22-chassis",
-          "label": "chassis",
-          "caption": "\"Know Your Chassis\" — Sprint, Endurance, and DSR Predator technical breakdowns",
-          "page": "/about",
-          "crop": {
-            "x": 0,
-            "y": 3100,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 321800,
+          "id": "22-about",
+          "caption": "About opens on a photo of Dion Scott with a Fastrack Experiences race car. DS Racing Karts has been racing since 1989",
+          "route": "/about",
+          "bytes": 871502,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/22-chassis.png",
-          "manualNote": null
+          "filePath": "desktop/22-about.png"
         },
         {
-          "id": "23-sponsors",
-          "label": "sponsors",
-          "caption": "Sponsor carousel — 19+ logos in infinite CSS scroll with gradient fade edges",
-          "page": "/sponsors",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 73514,
+          "id": "23-founder",
+          "caption": "The founder. Dion Scott’s story starts in Clubman Twins in 1989",
+          "route": "/about",
+          "bytes": 390544,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/23-sponsors.png",
-          "manualNote": null
+          "filePath": "desktop/23-founder.png"
         },
         {
-          "id": "24-contact",
-          "label": "contact",
-          "caption": "Contact page with DSR-branded form, location info, and appointment-only notice",
-          "page": "/contact",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 85108,
+          "id": "24-teams",
+          "caption": "Our racing teams. Each team has a card with its kart number, and the numbers along the top jump to a card",
+          "route": "/about",
+          "bytes": 230722,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/24-contact.png",
-          "manualNote": null
+          "filePath": "desktop/24-teams.png"
         },
         {
-          "id": "25-search",
-          "label": "search",
-          "caption": "Search autocomplete with Ctrl+K hotkey, rich results with images and categories",
-          "page": "/shop",
-          "crop": {
-            "x": 200,
-            "y": 0,
-            "w": 1040,
-            "h": 700
-          },
-          "bytes": 64649,
-          "dimensions": {
-            "width": 1040,
-            "height": 700
-          },
-          "filePath": "desktop/25-search.png",
-          "manualNote": null
-        },
-        {
-          "id": "26-scroll-video",
-          "label": "scroll-video",
-          "caption": "3D perspective video container with scroll-driven rotation and red radial glow",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 400,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 543883,
+          "id": "25-cabinet",
+          "caption": "Decades of winning sits beside a photo of the trophy cabinet",
+          "route": "/about",
+          "bytes": 947079,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/26-scroll-video.png",
-          "manualNote": null
+          "filePath": "desktop/25-cabinet.png"
         },
         {
-          "id": "27-admin-dashboard",
-          "label": "admin-dashboard",
-          "caption": "Admin dashboard — product/order/customer counts, recent orders, low stock alerts",
-          "page": "/admin",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 202987,
+          "id": "26-predator",
+          "caption": "The pre-loved chassis page opens on the DSR Predator and its logo film",
+          "route": "/predator-chassis",
+          "bytes": 247285,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/27-admin-dashboard.png",
-          "manualNote": "Requires admin auth — will capture login redirect or whatever is visible"
+          "filePath": "desktop/26-predator.png"
         },
         {
-          "id": "28-admin-products",
-          "label": "admin-products",
-          "caption": "Admin product management — search, status filter, stock colour coding, pagination",
-          "page": "/admin/products",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 193455,
+          "id": "27-contact",
+          "caption": "Contact puts the phone number first and says the workshop is by appointment only",
+          "route": "/contact",
+          "bytes": 143789,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/28-admin-products.png",
-          "manualNote": "Requires admin auth"
+          "filePath": "desktop/27-contact.png"
         },
         {
-          "id": "29-admin-editor",
-          "label": "admin-editor",
-          "caption": "Admin product editor — images, variations, inventory, categories, SEO fields",
-          "page": "/admin/products",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 1000
-          },
-          "bytes": 485388,
+          "id": "28-sponsors",
+          "caption": "Sponsors and supporters. Two rows of sponsor banners run opposite ways, with a button to pause them",
+          "route": "/sponsors",
+          "bytes": 175179,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/29-admin-editor.png",
-          "manualNote": "Requires admin auth + specific product open"
+          "filePath": "desktop/28-sponsors.png"
         },
         {
-          "id": "30-404",
-          "label": "404",
-          "caption": "Custom 404 page — giant \"404\" with racing-themed CTAs",
-          "page": "/this-page-does-not-exist",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 1440,
-            "h": 900
-          },
-          "bytes": 40458,
+          "id": "29-brands",
+          "caption": "Brands we service. Each brand opens its own page of parts",
+          "route": "/brands",
+          "bytes": 174295,
           "dimensions": {
             "width": 1440,
             "height": 900
           },
-          "filePath": "desktop/30-404.png",
-          "manualNote": null
+          "filePath": "desktop/29-brands.png"
+        },
+        {
+          "id": "30-gift-card",
+          "caption": "The e-gift card page offers four amounts, from $50 to $500",
+          "route": "/gift-card",
+          "bytes": 116484,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/30-gift-card.png"
+        },
+        {
+          "id": "31-404",
+          "caption": "An address that doesn’t exist gets a search and a way back to the shop",
+          "route": "/this-page-is-not-here",
+          "bytes": 59331,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/31-404.png"
         }
       ]
     },
@@ -589,178 +359,117 @@
         "width": 430,
         "height": 932
       },
-      "captureCount": 9,
+      "captureCount": 10,
       "captures": [
         {
           "id": "01-hero",
-          "label": "hero",
-          "caption": "Mobile homepage hero",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 932
-          },
-          "bytes": 1640509,
+          "caption": "The first screen opens on a photo of DSR kart 49 on the grid, under the line Go kart chassis, parts, service & racewear",
+          "route": "/",
+          "bytes": 729078,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/01-hero.png",
-          "manualNote": null
+          "filePath": "mobile/01-hero.png"
         },
         {
-          "id": "02-game",
-          "label": "game",
-          "caption": "Mobile game with touch controls",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 900,
-            "w": 430,
-            "h": 932
-          },
-          "bytes": 182509,
+          "id": "02-find-part",
+          "caption": "Find your part. The search takes a name or a part number, and the main categories sit under it as buttons",
+          "route": "/",
+          "bytes": 165210,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/02-game.png",
-          "manualNote": null
+          "filePath": "mobile/02-find-part.png"
         },
         {
-          "id": "03-shop",
-          "label": "shop",
-          "caption": "Mobile shop with product grid",
-          "page": "/shop",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 1200
-          },
-          "bytes": 268913,
+          "id": "11-redline",
+          "caption": "Pushing to the redline puts a tachometer beside the shop’s figures, starting with 8,000+ parts in the catalogue",
+          "route": "/",
+          "bytes": 143917,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/03-shop.png",
-          "manualNote": null
+          "filePath": "mobile/11-redline.png"
         },
         {
-          "id": "04-product",
-          "label": "product",
-          "caption": "Mobile product detail",
-          "page": "/shop",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 1000
-          },
-          "bytes": 268913,
+          "id": "07-grand-prix",
+          "caption": "The DSR Grand Prix runs a demo lap on the home page in the game’s own 3D engine, with the CPU driving the player’s kart",
+          "route": "/",
+          "bytes": 391210,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/04-product.png",
-          "manualNote": null
+          "filePath": "mobile/07-grand-prix.png"
         },
         {
-          "id": "05-cart",
-          "label": "cart",
-          "caption": "Mobile cart",
-          "page": "/cart",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 932
-          },
-          "bytes": 54298,
+          "id": "15-shop",
+          "caption": "The shop opens on every category as a plain list, under a search that takes a name or a part number",
+          "route": "/shop",
+          "bytes": 112532,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/05-cart.png",
-          "manualNote": null
+          "filePath": "mobile/15-shop.png"
         },
         {
-          "id": "06-checkout",
-          "label": "checkout",
-          "caption": "Mobile checkout",
-          "page": "/checkout",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 932
-          },
-          "bytes": 44129,
+          "id": "17-product",
+          "caption": "A product page puts the part number and price above Add to cart, with the stock line under it",
+          "route": "/product/brake-caliper-for-18mm-disc-4-spot-2",
+          "bytes": 384824,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/06-checkout.png",
-          "manualNote": null
+          "filePath": "mobile/17-product.png"
         },
         {
-          "id": "07-nav",
-          "label": "nav",
-          "caption": "Mobile navigation with cart badge",
-          "page": "/",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 932
-          },
-          "bytes": 928623,
+          "id": "18-services",
+          "caption": "Our services. Each of the eight services opens in place to show what it covers",
+          "route": "/services",
+          "bytes": 337367,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/07-nav.png",
-          "manualNote": null
+          "filePath": "mobile/18-services.png"
         },
         {
-          "id": "08-services",
-          "label": "services",
-          "caption": "Mobile services page",
-          "page": "/services",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 1200
-          },
-          "bytes": 643681,
+          "id": "22-about",
+          "caption": "About opens on a photo of Dion Scott with a Fastrack Experiences race car. DS Racing Karts has been racing since 1989",
+          "route": "/about",
+          "bytes": 1013773,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/08-services.png",
-          "manualNote": null
+          "filePath": "mobile/22-about.png"
         },
         {
-          "id": "09-contact",
-          "label": "contact",
-          "caption": "Mobile contact form",
-          "page": "/contact",
-          "crop": {
-            "x": 0,
-            "y": 0,
-            "w": 430,
-            "h": 1200
-          },
-          "bytes": 137964,
+          "id": "26-predator",
+          "caption": "The pre-loved chassis page opens on the DSR Predator and its logo film",
+          "route": "/predator-chassis",
+          "bytes": 477058,
           "dimensions": {
             "width": 860,
             "height": 1864
           },
-          "filePath": "mobile/09-contact.png",
-          "manualNote": null
+          "filePath": "mobile/26-predator.png"
+        },
+        {
+          "id": "27-contact",
+          "caption": "Contact puts the phone number first and says the workshop is by appointment only",
+          "route": "/contact",
+          "bytes": 157713,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/27-contact.png"
         }
       ]
     }

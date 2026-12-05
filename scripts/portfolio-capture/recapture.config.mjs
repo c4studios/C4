@@ -85,6 +85,15 @@ const twoAm = async (page) => {
   await lift('input[type="range"]', 320)(page);
 };
 
+/* On a wide screen DS Racing's services and pre-loved chassis heads run a
+   little past the first screen, cutting a button in half. Scrolling the
+   announcement strip away (the header stays) brings the whole head into view. */
+const dsrWideTop = async (page) => {
+  if ((page.viewportSize()?.width || 1440) < 800) return;
+  await page.evaluate(() => scrollTo(0, 44));
+  await page.waitForTimeout(900);
+};
+
 const ring = async (page) => {
   for (const zone of ['Bonnet and front bar', 'Off-side front wheel', "Driver's door"]) {
     const btn = page.locator('#condition-report button', { hasText: zone }).first();
@@ -117,12 +126,73 @@ export const CONFIGS = {
     ],
   },
 
-  // ── DS Racing — targeted clean re-captures (cookie banner + honest admin) ─
+  // ── DS Racing — retaken 5 Dec 2026 from the redesign that went live on
+  //    4 Dec 2026 (dsracingkarts repo, master a5779d7 and e4b72d9). It is a
+  //    live shop with a live database, so these are page views only: nothing
+  //    is clicked, typed, added to the cart, checked out, signed into or
+  //    submitted, and no API is called by hand. The old cart, checkout,
+  //    confirmation, search and admin frames are retired for that reason.
+  //    The cookie answer is seeded as "denied", so the banner never shows and
+  //    analytics never load (and are blocked as well). reducedMotion shoots
+  //    the pages at rest: the hero holds its first photo and every section is
+  //    already in place. The Grand Prix frame turns motion back on so the
+  //    game's 3D demo lap runs, which needs the GPU flags; it comes last on
+  //    the home page so the frames before it stay at rest. The sponsors frame
+  //    turns it on too, because at rest the banner rows stop and wrap.
+  //    Captions match caseStudyData.jsx.
   'dsracingkarts-com-au': {
     site: 'https://www.dsracingkarts.com.au',
+    reducedMotion: true,
+    args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'],
+    storage: { 'dsr-cookie-consent': 'denied' },
+    block: [/googletagmanager\.com|google-analytics\.com|\/_vercel\/(insights|speed-insights)\//],
     targets: [
-      { id: '15-confirmation', route: '/checkout/confirmation', desktopOnly: true, caption: 'Order confirmation — DSR-XXXXX number with 3-step "What happens next" guide' },
-      { id: '27-admin-dashboard', route: '/admin', desktopOnly: true, caption: 'Admin portal — secured sign-in gate with role-based access (admin / super_admin)' },
+      { id: '01-hero', route: '/', settle: 3500, caption: 'The first screen opens on a photo of DSR kart 49 on the grid, under the line Go kart chassis, parts, service & racewear' },
+      { id: '02-find-part', route: '/', action: lift('section.hn-search', 65), caption: 'Find your part. The search takes a name or a part number, and the main categories sit under it as buttons' },
+      { id: '03-solutions', route: '/', desktopOnly: true, action: lift('section.hn-sol', 65), caption: 'The home page asks Having problems in karting? and tells racers to direct their attention to DSR' },
+      { id: '04-car-racing', route: '/', desktopOnly: true, action: lift('section.hn-gear', 65), caption: 'We stock gear for car racing too. Each line opens its part of the shop, beside a photo of car 169 at Mount Panorama' },
+      { id: '05-in-stock', route: '/', desktopOnly: true, action: lift('section.hn-shelf', 65), caption: 'In stock now shows six parts that are on the shelf and have a photo of their own' },
+      { id: '06-kart', route: '/', desktopOnly: true, action: lift('section.kp-section', 65), caption: 'Point at the part you need. Each numbered label on the photo of a DSR kart leads to its part of the shop' },
+      { id: '08-categories', route: '/', desktopOnly: true, action: lift('#categories', 65), caption: 'Shop by category. Each tile carries a photo of a part, or an icon where the category has no photo' },
+      { id: '09-history', route: '/', desktopOnly: true, action: lift('section.hy', 65), caption: 'History sets DSR’s old racing photos in pairs, with a short caption under each' },
+      { id: '10-results', route: '/', desktopOnly: true, action: lift('section.rr', 65), caption: 'Endurance karting results since 2009, one row for each result with the team and the kart number' },
+      { id: '11-redline', route: '/', caption: 'Pushing to the redline puts a tachometer beside the shop’s figures, starting with 8,000+ parts in the catalogue', action: async (page) => {
+        // A phone's stack of figures runs past the screen. The section sits a little lower
+        // there, so the frame ends cleanly after the third figure.
+        await lift('section.sp', (page.viewportSize()?.width || 1440) < 800 ? 105 : 65)(page);
+      } },
+      { id: '12-reviews', route: '/', desktopOnly: true, action: lift('#reviews', 65), caption: 'What racers say. Reviews show three at a time, with links to leave one on Google or Facebook' },
+      { id: '13-faq', route: '/', desktopOnly: true, action: lift('section.fq', 65), caption: 'Common questions. Each answer opens under its question' },
+      { id: '14-email', route: '/', desktopOnly: true, action: lift('section.nl', 65), caption: 'Join the email list to hear about sales. The footer under it has the shop links and the workshop address' },
+      { id: '07-grand-prix', route: '/', caption: 'The DSR Grand Prix runs a demo lap on the home page in the game’s own 3D engine, with the CPU driving the player’s kart', action: async (page) => {
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForTimeout(1500);
+        await lift('section.gp-teaser', 65)(page);
+        await page.waitForTimeout(6000);
+      } },
+      { id: '15-shop', route: '/shop', settle: 3500, caption: 'The shop opens on every category as a plain list, under a search that takes a name or a part number' },
+      { id: '16-category', route: '/shop/brakes-components', desktopOnly: true, settle: 3500, caption: 'Brakes & Components lists its parts in rows, with sorting and an in-stock filter down the side' },
+      { id: '17-product', route: '/product/brake-caliper-for-18mm-disc-4-spot-2', settle: 3500, caption: 'A product page puts the part number and price above Add to cart, with the stock line under it' },
+      { id: '18-services', route: '/services', caption: 'Our services. Each of the eight services opens in place to show what it covers', action: dsrWideTop },
+      { id: '19-racewear', route: '/services', desktopOnly: true, action: lift('#custom-racewear', 65), caption: 'Custom racewear shows photos of the race suits and team gear DSR has produced' },
+      { id: '20-chassis-repair', route: '/services', desktopOnly: true, action: lift('#chassis-repair', 65), caption: 'We straighten and repair bent chassis. Photos from the workshop show a frame on the jig and the laser check' },
+      { id: '21-racewear-gallery', route: '/services/racewear-gallery', desktopOnly: true, caption: 'The racewear gallery opens on two drivers in DSR suits beside the suit’s design' },
+      { id: '22-about', route: '/about', caption: 'About opens on a photo of Dion Scott with a Fastrack Experiences race car. DS Racing Karts has been racing since 1989' },
+      { id: '23-founder', route: '/about', desktopOnly: true, action: lift('section.ab-founder', 65), caption: 'The founder. Dion Scott’s story starts in Clubman Twins in 1989' },
+      { id: '24-teams', route: '/about', desktopOnly: true, action: lift('section:has(#teams-title)', 65), caption: 'Our racing teams. Each team has a card with its kart number, and the numbers along the top jump to a card' },
+      { id: '25-cabinet', route: '/about', desktopOnly: true, action: lift('section.ab-cabinet', 65), caption: 'Decades of winning sits beside a photo of the trophy cabinet' },
+      { id: '26-predator', route: '/predator-chassis', caption: 'The pre-loved chassis page opens on the DSR Predator and its logo film', action: dsrWideTop },
+      { id: '27-contact', route: '/contact', caption: 'Contact puts the phone number first and says the workshop is by appointment only' },
+      { id: '28-sponsors', route: '/sponsors', desktopOnly: true, caption: 'Sponsors and supporters. Two rows of sponsor banners run opposite ways, with a button to pause them', action: async (page) => {
+        // At rest the two banner rows stop and wrap into a grid, so motion goes back on here.
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForTimeout(4000);
+      } },
+      { id: '29-brands', route: '/brands', desktopOnly: true, caption: 'Brands we service. Each brand opens its own page of parts' },
+      { id: '30-gift-card', route: '/gift-card', desktopOnly: true, caption: 'The e-gift card page offers four amounts, from $50 to $500' },
+      { id: '31-404', route: '/this-page-is-not-here', desktopOnly: true, caption: 'An address that doesn’t exist gets a search and a way back to the shop' },
     ],
   },
   // ── Aqua-Safe Plumbing — re-shot 19 Aug 2026. The site grew three sections

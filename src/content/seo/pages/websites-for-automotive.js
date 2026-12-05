@@ -14,6 +14,12 @@
  * public page) showed 8,330 products on 15 Oct 2026. It says "over 8,000",
  * which stays true as the catalogue grows. Check the live shop before raising
  * it. The registry description carries the same figure.
+ *
+ * Corrected 5 Dec 2026: the DS Racing card put the racing game "in the
+ * header". Since the redesign live on 4 Dec 2026 (DS Racing repo, PR #12,
+ * master a5779d7) it is a 3D racer in three.js with its own section on the
+ * home page, so the card says "on the home page". The Canvas mini-game named
+ * in the proof line above is the old game.
  */
 export default {
   hero: {
@@ -49,7 +55,7 @@ export default {
       label: 'Proof',
       heading: 'The build we point everyone to',
       cases: [
-        { name: 'DS Racing Karts', summary: 'A full redesign and rebuild for a Sydney-based karting supplier: 499-plus parts imported from their Square catalogue, proper checkout, content managed in-house — and a custom-coded racing mini-game in the header, because motorsport sites should be fun.', href: '/CaseStudy/ds-racing-karts', tag: 'Redesign + store' },
+        { name: 'DS Racing Karts', summary: 'A full redesign and rebuild for a Sydney-based karting supplier: 499-plus parts imported from their Square catalogue, proper checkout, content managed in-house — and a custom-coded racing mini-game on the home page, because motorsport sites should be fun.', href: '/CaseStudy/ds-racing-karts', tag: 'Redesign + store' },
         { name: 'Motorsport content', summary: 'The DSR header film and ongoing motorsport content through C4 Lens — shot to match a brand built around speed, not stock-photo chrome.', href: '/CaseStudy/ds-racing-karts', tag: 'C4 Lens' },
       ],
     },
