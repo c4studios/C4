@@ -357,7 +357,10 @@ function CategoryGroup({ groupKey, studies, showHeader, sort }) {
 export default function Portfolio() {
   const [searchParams] = useSearchParams();
   const rawFilter = searchParams.get('filter') || 'all';
-  const initialFilter = ['all', 'web', 'logo', 'concept'].includes(rawFilter) ? rawFilter : 'all';
+  /* Every tab's key (BROWSE), so /Portfolio?filter=software opens on the
+     Software tab. The list once left software out, and the address fell back
+     to All Work (found 7 Dec 2026). */
+  const initialFilter = BROWSE.some((c) => c.key === rawFilter) ? rawFilter : 'all';
   /* A hydrating page renders what the prerenderer did: every project, no
      skeleton. A ?filter= in the address applies once the app has mounted. */
   const [filter, setFilter] = useState(() => (isHydrating() ? 'all' : initialFilter));

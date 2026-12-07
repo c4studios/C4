@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import { Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Link } from '@/components/c4/SiteLink';
 import { getCaseStudy } from '../components/portfolio/caseStudyData';
 import CaseStudyHero from '../components/portfolio/CaseStudyHero';
 import CaseStudySection from '../components/portfolio/CaseStudySection';
@@ -107,9 +109,44 @@ export default function CaseStudy() {
       title: 'Overview',
       className: 'mt-8',
       content: (
-        <p className="text-[15px] leading-[1.8] max-w-[700px]" style={{ color: 'var(--c4-text-muted)' }}>
-          {study.overview}
-        </p>
+        <>
+          <p className="text-[15px] leading-[1.8] max-w-[700px]" style={{ color: 'var(--c4-text-muted)' }}>
+            {study.overview}
+          </p>
+          {/* A product of C4's own can list the clients' websites it's live
+              on (`inUse`, Quotr since 7 Dec 2026), each with the live page and
+              the client's case study. */}
+          {study.inUse?.length > 0 && (
+            <ul className="mt-6 max-w-[700px] space-y-4">
+              {study.inUse.map((use) => (
+                <li key={use.live} className="text-[15px] leading-[1.8]" style={{ color: 'var(--c4-text-muted)' }}>
+                  {use.text}
+                  <span className="flex flex-wrap gap-x-6">
+                    <a
+                      href={use.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 font-medium underline decoration-[color:var(--c4-border)] underline-offset-4 transition-colors duration-200 hover:decoration-current"
+                      style={{ color: 'var(--c4-text)' }}
+                    >
+                      {use.liveLabel}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                    </a>
+                    <Link
+                      to={`/CaseStudy/${use.caseStudy}`}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 font-medium underline decoration-[color:var(--c4-border)] underline-offset-4 transition-colors duration-200 hover:decoration-current"
+                      style={{ color: 'var(--c4-text)' }}
+                    >
+                      {use.caseStudyLabel}
+                      <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
+                    </Link>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
       ),
     },
     hasDevices && {

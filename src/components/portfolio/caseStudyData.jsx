@@ -2305,8 +2305,12 @@ export const CASE_STUDIES = {
        28 Nov (brain rows 433 and 537; the Tidy repo's DESIGN.md records the
        look). Captures retaken from the live site the same day. Mark's prices
        changed on 4 Dec 2026 (mowing from $50, the rest priced by the job), so
-       every frame, cover and clip that shows a price was retaken on 5 Dec. */
-    timeline: 'First deployed 23 Jun 2026, refurbished 27–28 Nov 2026',
+       every frame, cover and clip that shows a price was retaken on 5 Dec.
+       Mark's Quotr price guide went live under the price list on 6 Dec 2026
+       (brain work_log 2470). Its four frames were shot from the live site on
+       7 Dec, refusing every request that wasn't a GET or a HEAD, and the jobs
+       and prices in them are the guide's own that day. */
+    timeline: 'First deployed 23 Jun 2026, refurbished 27–28 Nov 2026, price guide added 6 Dec 2026',
     budget: '',
     role: 'Solo (design, development, domain recovery & migration, deployment)',
     liveUrl: 'https://tidygardens.com.au',
@@ -2330,7 +2334,7 @@ export const CASE_STUDIES = {
     /* Straight apostrophe: photoCredit is set in B612 Mono. */
     photoCredit: 'The photos in these screenshots are Tidy Gardens Australia\'s own.',
 
-    overview: 'Tidy Gardens Australia is Mark’s reticulation and garden business, based in Applecross and working south of the river and in the South West. C4 built the site in June 2026, and in November 2026 brought every page into the look of Mark’s trailer sign: a white board with brown lettering, and a brown strip along the foot. The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as the page loads. The headline is the tagline on his trailer. Each service page opens the way the sign is laid out, and a price list on the home page shows how every service is priced, with See prices going straight to it. The motion from the first build is still there. A vine grows down the margin of most pages as you scroll. On the reticulation page it’s a poly pipe that fills with water, and on lawn care a mower cuts the grass. The before and after sliders stay too, and so does the quote form, which emails each enquiry to Mark.',
+    overview: 'Tidy Gardens Australia is Mark’s reticulation and garden business, based in Applecross and working south of the river and in the South West. C4 built the site in June 2026, and in November 2026 brought every page into the look of Mark’s trailer sign: a white board with brown lettering, and a brown strip along the foot. The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as the page loads. The headline is the tagline on his trailer. Each service page opens the way the sign is laid out, and a price list on the home page shows how every service is priced, with See prices going straight to it. Since December 2026 a price guide from Quotr, C4’s own product, sits under the price list. A customer picks the job and sees its price straight away, then can send it to Mark with their answers. The guide uses the site’s own fonts and brown. The motion from the first build is still there. A vine grows down the margin of most pages as you scroll. On the reticulation page it’s a poly pipe that fills with water, and on lawn care a mower cuts the grass. The before and after sliders stay too, and so does the quote form, which emails each enquiry to Mark.',
 
     /* Captions match portfolio-capture/recapture.config.mjs. The portfolio
        card shows the cover, which is the first screen, beside the first three
@@ -2338,8 +2342,10 @@ export const CASE_STUDIES = {
        gallery reads desktopScreenshots, in the order of the pages. */
     screenshots: [
       { url: '/captures/tidygardens-com-au/desktop/02-prices.png', caption: 'The price list: one row per service, each with Mark’s photo of the work and how it’s priced. See prices on the first screen comes straight here' },
+      { url: '/captures/tidygardens-com-au/desktop/13-guide-question.png', caption: 'The Quotr price guide under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
       { url: '/captures/tidygardens-com-au/desktop/04-reticulation.png', caption: 'Reticulation. Each service page opens like the sign, with the lettering on a white board and the brown strip underneath, and the poly pipe runs down the margin' },
       { url: '/captures/tidygardens-com-au/desktop/06-lawn-care.png', caption: 'Lawn care. The mower cuts the long grass in the margin as you scroll, beside the before and after of a new lawn' },
+      { url: '/captures/tidygardens-com-au/desktop/14-guide-price.png', caption: 'The guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
       { url: '/captures/tidygardens-com-au/desktop/01-hero.png', caption: 'The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign' },
       { url: '/captures/tidygardens-com-au/desktop/03-install.png', caption: 'The one-stop shop as a ruled list, then one front yard going from the old reticulation to new turf in seven of Mark’s photos, in the order the job happened' },
       { url: '/captures/tidygardens-com-au/desktop/11-quote.png', caption: 'The quote form sits on a white board inside the brown strip. The trailer sign carries Mark’s email and website in the same strip along its foot' },
@@ -2354,6 +2360,8 @@ export const CASE_STUDIES = {
     desktopScreenshots: [
       { url: '/captures/tidygardens-com-au/desktop/01-hero.png', caption: 'The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign' },
       { url: '/captures/tidygardens-com-au/desktop/02-prices.png', caption: 'The price list: one row per service, each with Mark’s photo of the work and how it’s priced. See prices on the first screen comes straight here' },
+      { url: '/captures/tidygardens-com-au/desktop/13-guide-question.png', caption: 'The Quotr price guide under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
+      { url: '/captures/tidygardens-com-au/desktop/14-guide-price.png', caption: 'The guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
       { url: '/captures/tidygardens-com-au/desktop/03-install.png', caption: 'The one-stop shop as a ruled list, then one front yard going from the old reticulation to new turf in seven of Mark’s photos, in the order the job happened' },
       { url: '/captures/tidygardens-com-au/desktop/11-quote.png', caption: 'The quote form sits on a white board inside the brown strip. The trailer sign carries Mark’s email and website in the same strip along its foot' },
       { url: '/captures/tidygardens-com-au/desktop/04-reticulation.png', caption: 'Reticulation. Each service page opens like the sign, with the lettering on a white board and the brown strip underneath, and the poly pipe runs down the margin' },
@@ -2369,6 +2377,8 @@ export const CASE_STUDIES = {
     mobileScreenshots: [
       { url: '/captures/tidygardens-com-au/mobile/01-hero.png', caption: 'On a phone, the before and after sit on top, with the headline under them. Call now and Get a free quote stay along the foot of the screen' },
       { url: '/captures/tidygardens-com-au/mobile/06-prices.png', caption: 'The price list on a phone' },
+      { url: '/captures/tidygardens-com-au/mobile/07-guide-question.png', caption: 'The price guide on a phone, with a job picked' },
+      { url: '/captures/tidygardens-com-au/mobile/08-guide-price.png', caption: 'The price on a phone, before the customer sends it to Mark' },
       { url: '/captures/tidygardens-com-au/mobile/02-reticulation.png', caption: 'Reticulation on a phone: Mark’s photo first, then the lettering' },
       { url: '/captures/tidygardens-com-au/mobile/03-lawn-care.png', caption: 'Lawn care on a phone' },
       { url: '/captures/tidygardens-com-au/mobile/04-gallery.png', caption: 'The gallery on a phone' },
@@ -2385,6 +2395,7 @@ export const CASE_STUDIES = {
       'The website: a home page, four service pages, a gallery, testimonials, why us, contact and a privacy page',
       'A refurbishment in November 2026 that brought every page into the look of Mark’s trailer sign',
       'A price list on the home page, which the See prices button goes to',
+      'A Quotr price guide under the price list, in the site’s own fonts and brown, where a customer picks the job and sees its price before sending it to Mark',
       'Motion in the margin, drawn in SVG and driven by scroll, with its own motif on the reticulation and lawn care pages',
       'Before and after sliders you can drag, or move with the arrow keys',
       'A quote form that emails each enquiry to Mark, with replies going straight to the customer',
@@ -2399,6 +2410,7 @@ export const CASE_STUDIES = {
       'Mark’s photos of one back yard, before and after, on the first screen. The line between them slides across once as the page loads, then rests for the visitor to drag',
       'Service pages that open like the sign, with the lettering on a white board and the brown strip underneath',
       'A price list with a row and a photo for each service',
+      'A price guide under the price list that shows the price as soon as the job is picked, with Change my answers to go back',
       'Ruled lists where the old site had icon cards',
       'Reviews set as lettering under a heavy rule, word for word, with no star ratings',
       'Lime from the sign kept rare: one main button on a screen, and the ring on each slider grip',
@@ -2421,6 +2433,7 @@ export const CASE_STUDIES = {
 
     integrations: [
       'Resend, for the quote form’s emails',
+      'Quotr, C4’s own product, for the price guide, which emails each enquiry to Mark',
       'Vercel, for hosting and DNS',
       'Vercel Web Analytics, which sets no cookies',
       'Google Workspace email, kept running through the DNS move',
@@ -2444,7 +2457,6 @@ export const CASE_STUDIES = {
     ],
 
     improvements: [
-      'A Quotr price guide behind See prices, in place of the price list',
       'A pass with a real screen reader, and checks on a real phone',
       'A way for Mark to add gallery photos himself, if he wants one',
     ],
@@ -3477,13 +3489,24 @@ export const CASE_STUDIES = {
       'Online crime reporting, as a systems project of its own',
     ],
   },
+  /* Quotr, C4's own product, rewritten on 7 Dec 2026 for the product as it is
+     now: a price guide a business makes on cards. Facts come from the Quotr
+     repo at b008287 (CLAUDE.md, docs/business-plan.md, lib/plans.ts,
+     lib/examples.ts, lib/embed.ts, vercel.json) and from quotr.us, read that
+     day. The screens and the motion were retaken from the live site the same
+     day, refusing every request that wasn't a GET or a HEAD, so nothing was
+     signed up for, signed in to or sent. Nothing here says Quotr has paying
+     customers, and nothing mentions AI: Quotr has no AI features. */
   'quotr': {
     slug: 'quotr',
     name: 'Quotr',
-    oneLiner: 'An embeddable instant-quote calculator that turns a service business\'s pricing logic into qualified, budget-attached leads.',
+    oneLiner: 'C4’s own product: a price guide a business makes on its phone and puts on its website, so customers see what their job costs before they get in touch.',
     client: 'C4 Studios (own product)',
     location: 'Perth, WA',
-    timeline: '',
+    /* Relaunched as a price guide on 12 Nov 2026, the day migration 0017 went
+       to quotr-prod. The card builder followed on 15 Nov, the finished product
+       on 29 Nov, and the flat home page on 6 Dec (Quotr repo CLAUDE.md). */
+    timeline: 'First deployed 25 May 2026, relaunched as a price guide 12 Nov 2026',
     budget: '',
     role: 'Solo (concept, design, full-stack development, billing, deployment)',
     liveUrl: 'https://quotr.us',
@@ -3496,66 +3519,137 @@ export const CASE_STUDIES = {
     firstDeployed: '2026-05-25',
     category: 'saas',
     status: 'Live',
-    tags: ['Software', 'SaaS', 'Next.js'],
-    featured: false,
+    tags: ['Software', 'Price guide', 'Next.js', 'Supabase', 'Stripe', 'Perth'],
+    /* The only entry in the Software group, so it takes the full-width card. */
+    featured: true,
     budgetOrder: 0,
-    brandColor: '#2563eb',
-    cover: null,
-    thumbnail: '/captures/quotr-us/desktop/01.png',
-    overview: 'Quotr is a SaaS product C4 Studios built and runs. It lets any service business put a real, instant price estimate on their website. The owner builds a calculator from their own pricing rules in a visual editor, embeds it with a single snippet, and visitors self-qualify by answering a few questions — seeing a transparent range on the spot. Every estimate lands in the owner\'s inbox as a budget-attached lead, so they follow up warm instead of chasing cold enquiries. It is a complete commercial product: a themeable embeddable widget, a no-code calculator builder, Stripe billing with monthly tiers and lifetime plans, and live lead notifications — built, shipped and selling at quotr.us.',
+
+    /* The cover is the live first screen at 1600 x 1000, shot by
+       portfolio-capture/recapture.mjs with the captures. brandColor is Quotr
+       blue, BLUE in the Quotr repo's components/site/logo/outlines.ts. */
+    cover: '/covers/quotr.png',
+    brandColor: '#074de8',
+    thumbnail: '/captures/quotr-us/desktop/01-first-screen.png',
+
+    overview: 'Quotr is C4’s own product, and C4 runs it. It’s a price guide a business puts on its website, so a customer can see what their job costs before they get in touch. The owner makes the guide on cards, tapping each one and typing on it. A guide starts blank, with no designs or styles to pick from, and wears the business’s own colour. It can carry their own pictures, GIFs, videos and files. Each answer can have a price, and the customer sees the price build as they tap. When they send it, the business gets an email with their answers and the price they saw. Every enquiry is also kept on one page of the owner’s account, with a spreadsheet download. A guide goes on a website with one line of code, or the owner sends the link. On a C4 client’s website a guide can also wear that site’s own type and colours, and Tidy Gardens Australia’s guide was the first, in December 2026. C4 first deployed Quotr in May 2026 as a quote calculator. It relaunched as a price guide on 12 November 2026, and the finished product went live on 29 November. Since 6 December the home page opens on a drop that falls from the logo and lands as “How much?”. Quotr costs $79 a month or $790 a year, after 30 free days.',
+
+    /* Where Quotr is live on a client's website. CaseStudy.jsx lists each one
+       under the overview, with the live page and the client's own case study.
+       The Software section on /ServiceWeb shows the same, with `shot`, a frame
+       from the client's own capture set. Tidy's guide went live on 6 Dec 2026
+       (brain work_log 2470). */
+    inUse: [
+      {
+        text: 'Tidy Gardens Australia has a Quotr guide under the price list on its home page, live since 6 December 2026.',
+        live: 'https://tidygardens.com.au/#prices',
+        liveLabel: 'See the guide on tidygardens.com.au',
+        caseStudy: 'tidy-gardens-australia',
+        caseStudyLabel: 'Tidy Gardens Australia’s case study',
+        shot: {
+          src: '/captures/tidygardens-com-au/desktop/13-guide-question.webp',
+          small: '/captures/tidygardens-com-au/desktop/13-guide-question-800.webp',
+          width: 1440,
+          height: 900,
+          alt: 'Tidy Gardens Australia’s home page, with the Quotr price guide under the price list and a job picked.',
+        },
+      },
+    ],
+
+    /* Captions match portfolio-capture/recapture.config.mjs. The portfolio
+       card shows the cover, which is the first screen, beside the first three
+       of `screenshots`, so this list starts past it. The phone frames are shot
+       from the same targets, so they share the captions. */
     screenshots: [
-      { url: '/captures/quotr-us/desktop/01.png', caption: 'Hero — "Instant quotes. Real leads." with a start-free CTA.' },
-      { url: '/captures/quotr-us/desktop/02.png', caption: 'How it works — build your calculator, embed it, get qualified leads.' },
-      { url: '/captures/quotr-us/desktop/03.png', caption: '"Works for any service business" with the live embeddable calculator demo.' },
-      { url: '/captures/quotr-us/desktop/04.png', caption: 'Try it live — interactive calculator returning a transparent price range.' },
-      { url: '/captures/quotr-us/desktop/05.png', caption: 'Simple pricing — a free tier plus Pro and Agency plans.' },
+      { url: '/captures/quotr-us/desktop/02-example.png', caption: 'The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap' },
+      { url: '/captures/quotr-us/desktop/03-enquiry.png', caption: 'Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw' },
+      { url: '/captures/quotr-us/desktop/04-builder.png', caption: 'The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types' },
+      { url: '/captures/quotr-us/desktop/05-install.png', caption: 'Putting it on a website takes one line of code. A business without a website can send the link instead' },
+      { url: '/captures/quotr-us/desktop/06-pricing.png', caption: 'One price for everything: $79 a month or $790 a year, with the first 30 days free and no card needed to start' },
+      { url: '/captures/quotr-us/desktop/01-first-screen.png', caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
     ],
+
     desktopScreenshots: [
-      { url: '/captures/quotr-us/desktop/01.png', caption: 'Hero — "Instant quotes. Real leads."' },
-      { url: '/captures/quotr-us/desktop/02.png', caption: 'How it works — three steps.' },
-      { url: '/captures/quotr-us/desktop/03.png', caption: 'Live embeddable calculator demo.' },
-      { url: '/captures/quotr-us/desktop/04.png', caption: 'Interactive quote with a transparent range.' },
-      { url: '/captures/quotr-us/desktop/05.png', caption: 'Simple pricing tiers.' },
+      { url: '/captures/quotr-us/desktop/01-first-screen.png', caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
+      { url: '/captures/quotr-us/desktop/02-example.png', caption: 'The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap' },
+      { url: '/captures/quotr-us/desktop/03-enquiry.png', caption: 'Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw' },
+      { url: '/captures/quotr-us/desktop/04-builder.png', caption: 'The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types' },
+      { url: '/captures/quotr-us/desktop/05-install.png', caption: 'Putting it on a website takes one line of code. A business without a website can send the link instead' },
+      { url: '/captures/quotr-us/desktop/06-pricing.png', caption: 'One price for everything: $79 a month or $790 a year, with the first 30 days free and no card needed to start' },
     ],
+
     mobileScreenshots: [
-      { url: '/captures/quotr-us/mobile/01.png', caption: 'Mobile — hero and start-free CTA.' },
-      { url: '/captures/quotr-us/mobile/02.png', caption: 'Mobile — how it works.' },
-      { url: '/captures/quotr-us/mobile/03.png', caption: 'Mobile — live calculator.' },
-      { url: '/captures/quotr-us/mobile/04.png', caption: 'Mobile — simple pricing.' },
+      { url: '/captures/quotr-us/mobile/01-first-screen.png', caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
+      { url: '/captures/quotr-us/mobile/02-example.png', caption: 'The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap' },
+      { url: '/captures/quotr-us/mobile/03-enquiry.png', caption: 'Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw' },
+      { url: '/captures/quotr-us/mobile/04-builder.png', caption: 'The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types' },
+      { url: '/captures/quotr-us/mobile/05-install.png', caption: 'Putting it on a website takes one line of code. A business without a website can send the link instead' },
+      { url: '/captures/quotr-us/mobile/06-pricing.png', caption: 'One price for everything: $79 a month or $790 a year, with the first 30 days free and no card needed to start' },
     ],
+
     delivered: [
-      'Complete SaaS product — concept, UX, full-stack build, billing and deployment',
-      'No-code visual calculator builder (services, pricing rules, conditional questions, formula-based pricing)',
-      'Embeddable, fully themeable quote widget installed with a one-line snippet',
-      'Instant transparent price-range output for visitors',
-      'Lead capture with customer details + answers emailed to the business',
-      'Stripe billing — monthly tiers (Starter / Pro / Agency) plus lifetime plans',
-      'Marketing site at quotr.us with a live interactive demo',
+      'The guide a customer taps through, with one question to a card and the price so far on each',
+      'The builder, where the owner taps a card and types on it. Anyone can try it at quotr.us/try without signing up',
+      'Pictures, GIFs, videos and PDFs on a guide, each kept in the owner’s own storage folder',
+      'Prices on answers, by the job or by the unit, and a price page that shows each line of the total',
+      'A line of code or a frame to put a guide on a website, and a link that works on its own',
+      'An email to the business for every enquiry, with the answers and the price the customer saw',
+      'One page in the owner’s account for every enquiry, with a spreadsheet download',
+      'Billing through Stripe at $79 a month or $790 a year, after 30 free days with no card',
+      'A site look C4 can give a guide on a client’s website, first used for Tidy Gardens Australia',
+      'The website at quotr.us, with twelve example guides to play, each saying its prices are made up',
+      'The drop on the home page’s first screen, drawn in SVG',
+      'A page where anyone can report that Quotr isn’t working, which emails C4',
     ],
+
     features: [
-      'Embed on any website in ~5 minutes with a single snippet',
-      'Visual, no-code calculator builder with tiered, conditional and formula pricing',
-      'Transparent instant price range shown to the customer',
-      'Email notification on every lead, with the customer\'s answers attached',
-      'Fully themeable (colours, fonts, wording) to match the host brand',
-      'Stripe billing built in, with a free tier to start',
+      'A guide starts as one blank card, with no designs or styles to pick from',
+      'Four kinds of answer: pick one, pick any, a number, or typed words',
+      'The price so far on every card, and Change my answers on the price page, which goes back with every answer kept',
+      'The business’s own colour on its guide, held at 4.5 to 1 wherever it colours words',
+      'Totals that show their cents when they have them',
+      'No cap on enquiries. The only limit is ten an hour from one sender to one guide, to stop a flood',
+      'On the home page, scrolling melts “How much?” into the Quotr wordmark, and scrolling back runs it in reverse',
+      'Under reduced motion, with scripts off and in print, the first screen shows the question still',
     ],
+
     stack: [
-      'Next.js (App Router)',
-      'React + TypeScript',
-      'Tailwind CSS',
-      'Stripe (subscriptions + one-time lifetime links)',
-      'Embeddable widget (script snippet)',
-      'Vercel (hosting)',
+      'Next.js 16 (App Router) and React 19',
+      'TypeScript',
+      'Supabase in Sydney, for the database and sign-in',
+      'Supabase Storage for each business’s pictures and files',
+      'Stripe Checkout and the Stripe customer portal, taking cards only',
+      'Resend for every email',
+      'Vercel, with the server code in Sydney',
+      'Cloudflare for DNS',
+      'The drop drawn in SVG, with no 3D library',
     ],
+
     integrations: [
-      'Stripe — subscription tiers and lifetime checkout',
-      'Email — lead notifications delivered to the business',
-      'Embed snippet — installs on any website or CMS (WordPress, Wix, etc.)',
+      'Stripe, with each webhook event checked against the subscription Stripe holds at that moment',
+      'Resend, for the enquiry emails and the account emails',
+      'One line of code that puts a guide in a frame on a website, or a frame written by hand',
+      'A separate link for each guide, and one link for all of a business’s guides',
     ],
-    performance: [],
-    challenges: [],
-    improvements: [],
+
+    performance: [
+      'Every guide page sends X-Robots-Tag: noindex, so guides stay out of search results while crawlers can still read them',
+      'An address with no guide behind it answers 404 before anything is sent',
+      'When a card changes, the keyboard moves to what replaced it, so a screen reader announces each new card',
+      'The drop’s clock runs only while something on it moves',
+    ],
+
+    challenges: [
+      'Keeping every older form guide working as it always had while the card builder took over from the form builder',
+      'Saving a live guide so that a failure at any step still leaves a whole guide',
+      'Reading the truth from Stripe on every event, so a late or repeated event can’t put old news back',
+      'Making a builder that an owner who knows nothing about tech can use on a phone',
+    ],
+
+    improvements: [
+      'Moving the public site to an Australian domain, with quotr.us kept running for guides already on websites',
+      'A save that is all or nothing inside the database itself',
+      'More of the flat, liquid look from the first screen across the rest of quotr.us',
+    ],
   },
 
   /* Logo Design, the fourth arm (9 Oct 2026). Caleb asked for this entry on
