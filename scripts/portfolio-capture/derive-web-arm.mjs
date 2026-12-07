@@ -45,7 +45,7 @@ export const DERIVE = {
   'transform-fremantle': 'transformfreo-com/desktop/01-hero.png',
   'transform-hakea': 'transformhakea-com/desktop/01-hero.png',
   'people-power': 'peoplepower-app/desktop/01-intro.png',
-  quotr: 'quotr-us/desktop/01.png',
+  quotr: 'quotr-us/desktop/01-first-screen.png',
   returndesk: 'c4-saas-suite-vercel-app/desktop/01.png',
   'barrys-drink': 'barrys-drink-concept-vercel-app/desktop/01-hero.png',
   'wooster-core': 'wooster-core-vercel-app/desktop/01-lid.png',

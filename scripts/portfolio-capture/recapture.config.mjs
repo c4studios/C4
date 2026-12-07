@@ -149,6 +149,62 @@ const ring = async (page) => {
   }
 };
 
+/* Puts the top of the <section> holding the heading that includes `text` `gap`
+   px down from the top of the screen (quotr.us, whose sections have no ids). */
+const liftSection = (text, gap) => async (page) => {
+  await page.evaluate(([s, g]) => {
+    const h = [...document.querySelectorAll('h1,h2')].find((e) => e.textContent.toLowerCase().includes(s.toLowerCase()) && e.getClientRects().length);
+    const el = h?.closest('section');
+    if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY - g);
+  }, [text, gap]);
+  await page.waitForTimeout(900);
+};
+
+/* Taps through a Quotr guide that sits in a frame on the page. For each
+   question it picks the answer named in `answers` (by the start of its words),
+   then goes on, and it stops on the question `stopAt` names with that answer
+   picked, or else on the price page. It never types, and it never opens the
+   form behind the price page's send button. Both sites that use it are shot
+   with getOnly, so nothing could be sent even if it did. A target that
+   follows another on the same page picks up wherever the guide was left. */
+const playGuide = (frame, answers, stopAt) => async (page) => {
+  const guide = page.frameLocator(frame);
+  for (let i = 0; i < 12; i++) {
+    if (await guide.locator('.qs-price').count()) return;
+    const next = guide.locator('.qs-next');
+    const label = ((await next.textContent({ timeout: 20000 })) || '').trim();
+    if (label.startsWith('Start')) { await next.click(); await page.waitForTimeout(1500); continue; }
+    const asked = ((await guide.locator('#qs-h').textContent()) || '').replace(/^\s*Question \d+ of \d+\.\s*/, '').trim();
+    const pick = Object.entries(answers).find(([q]) => asked.startsWith(q))?.[1];
+    if (pick) {
+      const pill = guide.locator('.qs-pill', { hasText: pick }).first();
+      if ((await pill.getAttribute('aria-pressed')) !== 'true') { await pill.click(); await page.waitForTimeout(1800); }
+    }
+    if (stopAt && asked.startsWith(stopAt)) return;
+    await next.click();
+    await page.waitForTimeout(1800);
+  }
+  throw new Error(`the guide in ${frame} never reached its price page`);
+};
+
+/* Tidy Gardens' guide, live in a frame from quotr.us under the price board
+   since 6 Dec 2026 (brain work_log 2470). Service my reticulation is picked,
+   the suburb is left empty, and the frame is brought back up the screen after
+   each tap. On a phone the frame sits just under the header, so its Powered by
+   Quotr line clears the call bar along the foot of the screen. */
+const TIDY_GUIDE = 'iframe[src*="quotr.us/q/"]';
+const tidyGuide = (stopAt) => async (page) => {
+  const place = byWidth(lift(TIDY_GUIDE, 104), lift(TIDY_GUIDE, 70));
+  await place(page);
+  await playGuide(TIDY_GUIDE, { 'What do you need done?': 'Service my reticulation' }, stopAt)(page);
+  await place(page);
+};
+
+/* quotr.us's home page plays a made-up dog groomer's guide in a phone-sized
+   frame, and the example enquiry under it fills in as the guide is played. */
+const QUOTR_EXAMPLE = 'iframe[title^="Example price guide"]';
+const GROOM = { 'How big is your dog?': 'Medium, like a border collie', 'What are we doing?': 'Full clip', 'Anything extra?': 'Nail clip' };
+
 export const CONFIGS = {
   // ── Transform Fremantle ────────────────────────────────────────────
   'transformfreo-com': {
@@ -681,14 +737,25 @@ export const CONFIGS = {
   // "Priced by the job". The frames that show a price were retaken on 5 Dec with
   //   --only 01-hero,02-prices,03-lawn-care,06-prices,cover
   // and the rest were left as they were.
+  // Mark's Quotr price guide went live under the price board on 6 Dec 2026, and
+  // its four frames were added on 7 Dec with
+  //   --only 13-guide-question,14-guide-price,07-guide-question,08-guide-price
+  // The guide is live and emails Mark, so the whole run is getOnly: anything
+  // that isn't a GET or a HEAD is refused, in the frame as well. Nothing is
+  // typed into the guide and its send form is never opened.
   'tidygardens-com-au': {
     site: 'https://tidygardens.com.au',
+    getOnly: true,
     block: [/\/_vercel\/(insights|speed-insights)\//],
     cover: { file: 'tidy-gardens-australia.png', width: 1600, height: 1000 },
     targets: [
       { id: '01-hero', route: '/', caption: 'The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign' },
       { id: '02-prices', route: '/', selector: '#prices', desktopOnly: true, action: lift('#prices-title', 130), caption: 'The price list: one row per service, each with Mark’s photo of the work and how it’s priced. See prices on the first screen comes straight here' },
       { id: '06-prices', route: '/', selector: '#prices', mobileOnly: true, caption: 'The price list on a phone' },
+      { id: '13-guide-question', route: '/', desktopOnly: true, action: tidyGuide('What do you need done?'), caption: 'The Quotr price guide under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
+      { id: '14-guide-price', route: '/', desktopOnly: true, action: tidyGuide(), caption: 'The guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
+      { id: '07-guide-question', route: '/', mobileOnly: true, action: tidyGuide('What do you need done?'), caption: 'The price guide on a phone, with a job picked' },
+      { id: '08-guide-price', route: '/', mobileOnly: true, action: tidyGuide(), caption: 'The price on a phone, before the customer sends it to Mark' },
       { id: '03-install', route: '/', selector: '#one-stop-title', desktopOnly: true, action: lift('#one-stop-title', 100), caption: 'The one-stop shop as a ruled list, then one front yard going from the old reticulation to new turf in seven of Mark’s photos, in the order the job happened' },
       { id: '11-quote', route: '/', selector: '#quote', desktopOnly: true, caption: 'The quote form sits on a white board inside the brown strip. The trailer sign carries Mark’s email and website in the same strip along its foot' },
       { id: '04-reticulation', route: '/reticulation', desktopOnly: true, caption: 'Reticulation. Each service page opens like the sign, with the lettering on a white board and the brown strip underneath, and the poly pipe runs down the margin' },
@@ -703,6 +770,43 @@ export const CONFIGS = {
       { id: '09-why-choose-us', route: '/why-choose-us', desktopOnly: true, caption: 'Why us, beside a photo of Mark’s trailer, the sign the whole look is taken from' },
       { id: '10-contact', route: '/contact', desktopOnly: true, caption: 'Contact: the quote form, with the phone number and email beside it' },
       { id: '05-contact', route: '/contact', mobileOnly: true, caption: 'Contact on a phone, with the call button above the form' },
+    ],
+  },
+
+  // Quotr, C4's own price guide product, first shot with this script on
+  // 7 Dec 2026, the day after its flat home page went live. Every frame before
+  // this showed the calculator site from before the November relaunch, and
+  // those are retired. quotr.us is production, so the run is getOnly: anything
+  // that isn't a GET or a HEAD is refused, nothing is signed up for or signed
+  // in to, and the example and the builder are only tapped. reducedMotion
+  // shows the first screen's flat question, which is the picture the drop
+  // lands as. Cloudflare's visitor count and Vercel's are blocked so a run
+  // isn't counted as visits. Captions match caseStudyData.jsx.
+  'quotr-us': {
+    site: 'https://quotr.us',
+    getOnly: true,
+    reducedMotion: true,
+    block: [/\/cdn-cgi\/rum|cloudflareinsights\.com|\/_vercel\/(insights|speed-insights)\//],
+    cover: { file: 'quotr.png', width: 1600, height: 1000 },
+    targets: [
+      { id: '01-first-screen', route: '/', settle: 3500, caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
+      { id: '02-example', route: '/', caption: 'The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap', action: async (page) => {
+        const place = byWidth(liftText('h2', 'This is what your customer', 100), lift(QUOTR_EXAMPLE, 76));
+        await place(page);
+        await playGuide(QUOTR_EXAMPLE, GROOM, 'How big is your dog?')(page);
+        await place(page);
+      } },
+      { id: '03-enquiry', route: '/', caption: 'Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw', action: async (page) => {
+        /* On a laptop the foot of the example's frame reaches into this
+           section, so the frame's send button is kept whole above the heading. */
+        const place = byWidth(liftText('h2', 'The enquiry arrives', 150), liftSection('The enquiry arrives', 68));
+        await place(page);
+        await playGuide(QUOTR_EXAMPLE, GROOM)(page);
+        await place(page);
+      } },
+      { id: '04-builder', route: '/try', settle: 3500, caption: 'The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types' },
+      { id: '05-install', route: '/', action: byWidth(liftSection('Put it on your website', 150), liftSection('Put it on your website', 68)), caption: 'Putting it on a website takes one line of code. A business without a website can send the link instead' },
+      { id: '06-pricing', route: '/', action: byWidth(liftSection('one price and everything', 120), liftText('h2', 'one price and everything', 96)), caption: 'One price for everything: $79 a month or $790 a year, with the first 30 days free and no card needed to start' },
     ],
   },
 

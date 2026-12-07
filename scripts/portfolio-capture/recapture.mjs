@@ -34,6 +34,15 @@
  *                      turn motion back on with page.emulateMedia and reload
  *                      to shoot the motion itself.
  *
+ * And (7 Dec 2026):
+ *   getOnly: true      refuses every request that isn't a GET or a HEAD, from
+ *                      the page and from every frame in it, and blocks service
+ *                      workers so none can go round the refusal. For a live
+ *                      form or price guide that emails its owner (Tidy
+ *                      Gardens' Quotr guide, and quotr.us itself): nothing
+ *                      can be sent, whatever a target's action presses. The
+ *                      run ends by listing what it refused.
+ *
  * And one flag (5 Dec 2026):
  *   --only id,id[,cover]
  *                      shoots only the frames with those ids (on whichever
@@ -152,15 +161,29 @@ async function selectorScroll(page, selector) {
   }, selector);
 }
 
+/* What cfg.getOnly refused, listed at the end of the run. */
+const refused = [];
+
 async function openContext(browser, kind, vp) {
   const context = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     deviceScaleFactor: kind === 'mobile' ? 2 : 1,
     isMobile: kind === 'mobile',
     hasTouch: kind === 'mobile',
+    ...(cfg.getOnly ? { serviceWorkers: 'block' } : {}),
   });
   await preConsent(context);
   for (const pattern of cfg.block || []) await context.route(pattern, (route) => route.abort());
+  /* Added after `block`, so Playwright asks it first about every request. A GET
+     or a HEAD goes on to `block` and then the network. Anything else stops here. */
+  if (cfg.getOnly) {
+    await context.route('**/*', (route) => {
+      const method = route.request().method();
+      if (method === 'GET' || method === 'HEAD') return route.fallback();
+      refused.push(`${method} ${route.request().url()}`);
+      return route.abort();
+    });
+  }
   /* cfg.storage seeds the site's own saved answers before its scripts run (e.g. an age
      gate). A target can opt out for one load by setting sessionStorage 'cm-no-seed'. */
   if (cfg.storage) await context.addInitScript((kv) => { try { if (sessionStorage.getItem('cm-no-seed')) return; for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); } catch (_) {} }, cfg.storage);
@@ -283,6 +306,10 @@ async function main() {
   await fs.writeFile(path.join(OUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2));
   await browser.close();
   console.log(`\nDone. Desktop ${manifest.devices.desktop.captureCount}, Mobile ${manifest.devices.mobile.captureCount}`);
+  if (cfg.getOnly) {
+    console.log(`Refused ${refused.length} request(s) that weren't GET or HEAD.`);
+    for (const r of refused) console.log(`  ${r}`);
+  }
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

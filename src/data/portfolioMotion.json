@@ -365,17 +365,17 @@
   },
   "quotr": {
     "liveUrl": "https://quotr.us/",
-    "capturedOn": "2026-10-02",
+    "capturedOn": "2026-12-07",
     "scroll": {
       "desktop": {
         "src": "/captures/quotr-us/motion/scroll-desktop.webp",
         "w": 1440,
-        "h": 3676
+        "h": 5400
       },
       "mobile": {
         "src": "/captures/quotr-us/motion/scroll-mobile.webp",
         "w": 560,
-        "h": 7108
+        "h": 8483
       }
     },
     "play": {

@@ -91,6 +91,10 @@ const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (
  *                           portfolio-capture/recapture.config.mjs)
  *   rewindTo                seconds a finished hero video is rewound to for the clip, where the
  *                           site starts it past 0 (default 0)
+ *   getOnly                 true refuses every request that isn't a GET or a HEAD, from the page
+ *                           and every frame in it, and blocks service workers so none can go round
+ *                           the refusal (as in portfolio-capture/recapture.mjs). For a live site
+ *                           whose forms or guides email their owner (quotr.us, 7 Dec 2026)
  */
 const SITES = {
   'evidence-advisory': {
@@ -166,7 +170,16 @@ const SITES = {
     folder: 'bradyelectrical-com-au',
     before: { ts: '20251111070704', url: 'https://bradyelectrical.com.au/' },
   },
-  quotr: { url: 'https://quotr.us', folder: 'quotr-us' },
+  /* Retaken 7 Dec 2026 from the flat home page that went live on 6 Dec: the clip holds on the
+     drop's "How much?" and then scrolls, which melts the words into the wordmark. quotr.us is
+     production, so nothing is sent from the capture browser, and Cloudflare's visitor count and
+     Vercel's are blocked. */
+  quotr: {
+    url: 'https://quotr.us',
+    folder: 'quotr-us',
+    getOnly: true,
+    block: [/\/cdn-cgi\/rum|cloudflareinsights\.com|\/_vercel\/(insights|speed-insights)\//],
+  },
   iopa: {
     url: 'https://iopa-apparel.vercel.app',
     folder: 'iopa-apparel-vercel-app',
@@ -227,8 +240,9 @@ const CAPTURE_CSS = `
   html[data-cm-hide-top] [data-cm-top] { visibility: hidden !important; opacity: 0 !important; }
 `;
 
-async function newPage(browser, device, { clock = false, storage = null, block = [] } = {}) {
+async function newPage(browser, device, { clock = false, storage = null, block = [], getOnly = false } = {}) {
   const ctx = await browser.newContext({
+    ...(getOnly ? { serviceWorkers: 'block' } : {}),
     viewport: { width: device.width, height: device.height },
     deviceScaleFactor: device.scale,
     isMobile: !!device.mobile,
@@ -249,6 +263,15 @@ async function newPage(browser, device, { clock = false, storage = null, block =
   });
   if (storage) await ctx.addInitScript((kv) => { try { for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); } catch (_) { /* storage blocked */ } }, storage);
   for (const pattern of block) await ctx.route(pattern, (route) => route.abort());
+  /* Added after `block`, so Playwright asks it first about every request. */
+  if (getOnly) {
+    await ctx.route('**/*', (route) => {
+      const method = route.request().method();
+      if (method === 'GET' || method === 'HEAD') return route.fallback();
+      console.log(`refused ${method} ${route.request().url()}`);
+      return route.abort();
+    });
+  }
   if (clock) await ctx.clock.install();
   const page = await ctx.newPage();
   return { ctx, page };
@@ -424,7 +447,7 @@ async function fadedBelowFold(page, limit) {
 
 /* ---------- strips ---------- */
 async function captureStrip(browser, slug, site, device, outFile) {
-  const { ctx, page } = await newPage(browser, device, { clock: !!site.freeze, storage: site.storage, block: site.block });
+  const { ctx, page } = await newPage(browser, device, { clock: !!site.freeze, storage: site.storage, block: site.block, getOnly: site.getOnly });
   try {
     await load(page, site, slug);
     if (site.stripCss) await page.addStyleTag({ content: site.stripCss });
@@ -528,7 +551,7 @@ async function stitch(page, slug, device, H, h, freeze = false) {
 const easeInOutSine = (t) => (1 - Math.cos(Math.PI * t)) / 2;
 
 async function captureClip(browser, slug, site, dir, tmp) {
-  const { ctx, page } = await newPage(browser, CLIP, { clock: true, storage: site.storage, block: site.block });
+  const { ctx, page } = await newPage(browser, CLIP, { clock: true, storage: site.storage, block: site.block, getOnly: site.getOnly });
   const frames = path.join(tmp, 'frames');
   rmSync(frames, { recursive: true, force: true });
   mkdirSync(frames, { recursive: true });
@@ -782,7 +805,7 @@ async function runSite(browser, slug) {
       await captureBefore(browser, slug, site, beforeFile);
       if (!afterPng) {
         /* No strip this run: shoot the live top screen the same way the desktop strip would. */
-        const { ctx, page } = await newPage(browser, DESKTOP, { clock: !!site.freeze, storage: site.storage, block: site.block });
+        const { ctx, page } = await newPage(browser, DESKTOP, { clock: !!site.freeze, storage: site.storage, block: site.block, getOnly: site.getOnly });
         try {
           await load(page, site, slug);
           await declineCookies(page, slug);

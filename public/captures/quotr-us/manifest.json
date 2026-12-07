@@ -1,0 +1,158 @@
+{
+  "version": 3,
+  "sourceUrl": "https://quotr.us",
+  "slug": "quotr-us",
+  "curated": true,
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureCount": 6,
+      "captures": [
+        {
+          "id": "01-first-screen",
+          "caption": "The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark",
+          "route": "/",
+          "bytes": 108167,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/01-first-screen.png"
+        },
+        {
+          "id": "02-example",
+          "caption": "The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap",
+          "route": "/",
+          "bytes": 153009,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/02-example.png"
+        },
+        {
+          "id": "03-enquiry",
+          "caption": "Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw",
+          "route": "/",
+          "bytes": 109205,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/03-enquiry.png"
+        },
+        {
+          "id": "04-builder",
+          "caption": "The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types",
+          "route": "/try",
+          "bytes": 65095,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/04-builder.png"
+        },
+        {
+          "id": "05-install",
+          "caption": "Putting it on a website takes one line of code. A business without a website can send the link instead",
+          "route": "/",
+          "bytes": 96414,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/05-install.png"
+        },
+        {
+          "id": "06-pricing",
+          "caption": "One price for everything: $79 a month or $790 a year, with the first 30 days free and no card needed to start",
+          "route": "/",
+          "bytes": 112072,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/06-pricing.png"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "captureCount": 6,
+      "captures": [
+        {
+          "id": "01-first-screen",
+          "caption": "The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark",
+          "route": "/",
+          "bytes": 135845,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/01-first-screen.png"
+        },
+        {
+          "id": "02-example",
+          "caption": "The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap",
+          "route": "/",
+          "bytes": 174025,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/02-example.png"
+        },
+        {
+          "id": "03-enquiry",
+          "caption": "Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw",
+          "route": "/",
+          "bytes": 154996,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/03-enquiry.png"
+        },
+        {
+          "id": "04-builder",
+          "caption": "The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types",
+          "route": "/try",
+          "bytes": 112974,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/04-builder.png"
+        },
+        {
+          "id": "05-install",
+          "caption": "Putting it on a website takes one line of code. A business without a website can send the link instead",
+          "route": "/",
+          "bytes": 173230,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/05-install.png"
+        },
+        {
+          "id": "06-pricing",
+          "caption": "One price for everything: $79 a month or $790 a year, with the first 30 days free and no card needed to start",
+          "route": "/",
+          "bytes": 144985,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/06-pricing.png"
+        }
+      ]
+    }
+  }
+}

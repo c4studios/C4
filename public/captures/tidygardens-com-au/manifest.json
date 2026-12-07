@@ -9,7 +9,7 @@
         "width": 1440,
         "height": 900
       },
-      "captureCount": 12,
+      "captureCount": 14,
       "captures": [
         {
           "id": "01-hero",
@@ -32,6 +32,28 @@
             "height": 900
           },
           "filePath": "desktop/02-prices.png"
+        },
+        {
+          "id": "13-guide-question",
+          "caption": "The Quotr price guide under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away",
+          "route": "/",
+          "bytes": 138300,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/13-guide-question.png"
+        },
+        {
+          "id": "14-guide-price",
+          "caption": "The guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email",
+          "route": "/",
+          "bytes": 118051,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/14-guide-price.png"
         },
         {
           "id": "03-install",
@@ -150,7 +172,7 @@
         "width": 430,
         "height": 932
       },
-      "captureCount": 6,
+      "captureCount": 8,
       "captures": [
         {
           "id": "01-hero",
@@ -173,6 +195,28 @@
             "height": 1864
           },
           "filePath": "mobile/06-prices.png"
+        },
+        {
+          "id": "07-guide-question",
+          "caption": "The price guide on a phone, with a job picked",
+          "route": "/",
+          "bytes": 180571,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/07-guide-question.png"
+        },
+        {
+          "id": "08-guide-price",
+          "caption": "The price on a phone, before the customer sends it to Mark",
+          "route": "/",
+          "bytes": 134286,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/08-guide-price.png"
         },
         {
           "id": "02-reticulation",
