@@ -40,6 +40,12 @@
  * C4 Lens work from lensStudies.js; the credit says "with C4 Lens"
  * because Caleb doesn't want to take all the credit.
  *
+ * The Software section, 7 Dec 2026 (SoftwareSection.jsx), sits between
+ * the concepts and the rate card. Caleb asked for it with "similar
+ * animations to the quotr landing page", so its stage is Quotr's own
+ * drop, ported from the Quotr repo into web-arm/quotr-drop/. It runs on
+ * its own clock, outside GSAP, and only while the stage is on screen.
+ *
  * Chrome: forced LIGHT page. `.lv-on-stage` (same marker class) pins
  * the page ground, the menu sheet and the footer to the light set for
  * the life of the page (guarded MutationObserver, cleanup restore —
@@ -70,6 +76,7 @@ import {
 import GradientText from '../components/web-arm/GradientText';
 import HeroFusion from '../components/web-arm/HeroFusion';
 import ConceptCarousel from '../components/web-arm/ConceptCarousel';
+import SoftwareSection from '../components/web-arm/SoftwareSection';
 import { reassertStoredTheme } from '../components/c4/ThemeContext';
 import { getCaseStudy } from '../components/portfolio/caseStudyData';
 import { tightFigure } from '@/components/c4/figure';
@@ -582,6 +589,11 @@ export default function ServiceWeb() {
         );
         q('.lv-work-stage').forEach((el) => decodeIO.observe(el));
 
+        /* Software: the heading and the words under the stage rise in.
+           The stage's arrival is the drop itself (SoftwareSection.jsx). */
+        q('.lv-soft-head').forEach((el) => rise(el, { start: 'top 82%' }));
+        q('.lv-soft-block, .lv-soft-shot').forEach((el, i) => rise(el, { start: 'top 92%', delay: (i % 2) * 0.08 }));
+
         /* Rate card rows rise in. */
         q('.lv-line').forEach((row) => rise(row, { start: 'top 92%' }));
 
@@ -815,6 +827,9 @@ export default function ServiceWeb() {
           </p>
         </div>
       </section>
+
+      {/* ══ Software — Quotr, our own product, with its own drop ════ */}
+      <SoftwareSection staticMode={staticMode} />
 
       {/* ══ The rate card ═══════════════════════════════════════════ */}
       <section className="lv-rate" id="lv-pricing">
