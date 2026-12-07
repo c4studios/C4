@@ -2342,10 +2342,10 @@ export const CASE_STUDIES = {
        gallery reads desktopScreenshots, in the order of the pages. */
     screenshots: [
       { url: '/captures/tidygardens-com-au/desktop/02-prices.png', caption: 'The price list: one row per service, each with Mark’s photo of the work and how it’s priced. See prices on the first screen comes straight here' },
-      { url: '/captures/tidygardens-com-au/desktop/13-guide-question.png', caption: 'The Quotr price guide under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
+      { url: '/captures/tidygardens-com-au/desktop/13-guide-question.png', caption: 'The Quotr price guide sits under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
       { url: '/captures/tidygardens-com-au/desktop/04-reticulation.png', caption: 'Reticulation. Each service page opens like the sign, with the lettering on a white board and the brown strip underneath, and the poly pipe runs down the margin' },
       { url: '/captures/tidygardens-com-au/desktop/06-lawn-care.png', caption: 'Lawn care. The mower cuts the long grass in the margin as you scroll, beside the before and after of a new lawn' },
-      { url: '/captures/tidygardens-com-au/desktop/14-guide-price.png', caption: 'The guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
+      { url: '/captures/tidygardens-com-au/desktop/14-guide-price.png', caption: 'This is the guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
       { url: '/captures/tidygardens-com-au/desktop/01-hero.png', caption: 'The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign' },
       { url: '/captures/tidygardens-com-au/desktop/03-install.png', caption: 'The one-stop shop as a ruled list, then one front yard going from the old reticulation to new turf in seven of Mark’s photos, in the order the job happened' },
       { url: '/captures/tidygardens-com-au/desktop/11-quote.png', caption: 'The quote form sits on a white board inside the brown strip. The trailer sign carries Mark’s email and website in the same strip along its foot' },
@@ -2360,8 +2360,8 @@ export const CASE_STUDIES = {
     desktopScreenshots: [
       { url: '/captures/tidygardens-com-au/desktop/01-hero.png', caption: 'The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign' },
       { url: '/captures/tidygardens-com-au/desktop/02-prices.png', caption: 'The price list: one row per service, each with Mark’s photo of the work and how it’s priced. See prices on the first screen comes straight here' },
-      { url: '/captures/tidygardens-com-au/desktop/13-guide-question.png', caption: 'The Quotr price guide under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
-      { url: '/captures/tidygardens-com-au/desktop/14-guide-price.png', caption: 'The guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
+      { url: '/captures/tidygardens-com-au/desktop/13-guide-question.png', caption: 'The Quotr price guide sits under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
+      { url: '/captures/tidygardens-com-au/desktop/14-guide-price.png', caption: 'This is the guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
       { url: '/captures/tidygardens-com-au/desktop/03-install.png', caption: 'The one-stop shop as a ruled list, then one front yard going from the old reticulation to new turf in seven of Mark’s photos, in the order the job happened' },
       { url: '/captures/tidygardens-com-au/desktop/11-quote.png', caption: 'The quote form sits on a white board inside the brown strip. The trailer sign carries Mark’s email and website in the same strip along its foot' },
       { url: '/captures/tidygardens-com-au/desktop/04-reticulation.png', caption: 'Reticulation. Each service page opens like the sign, with the lettering on a white board and the brown strip underneath, and the poly pipe runs down the margin' },
@@ -2377,8 +2377,8 @@ export const CASE_STUDIES = {
     mobileScreenshots: [
       { url: '/captures/tidygardens-com-au/mobile/01-hero.png', caption: 'On a phone, the before and after sit on top, with the headline under them. Call now and Get a free quote stay along the foot of the screen' },
       { url: '/captures/tidygardens-com-au/mobile/06-prices.png', caption: 'The price list on a phone' },
-      { url: '/captures/tidygardens-com-au/mobile/07-guide-question.png', caption: 'The price guide on a phone, with a job picked' },
-      { url: '/captures/tidygardens-com-au/mobile/08-guide-price.png', caption: 'The price on a phone, before the customer sends it to Mark' },
+      { url: '/captures/tidygardens-com-au/mobile/07-guide-question.png', caption: 'This is the price guide on a phone, with a job picked' },
+      { url: '/captures/tidygardens-com-au/mobile/08-guide-price.png', caption: 'This is the price on a phone, before the customer sends it to Mark' },
       { url: '/captures/tidygardens-com-au/mobile/02-reticulation.png', caption: 'Reticulation on a phone: Mark’s photo first, then the lettering' },
       { url: '/captures/tidygardens-com-au/mobile/03-lawn-care.png', caption: 'Lawn care on a phone' },
       { url: '/captures/tidygardens-com-au/mobile/04-gallery.png', caption: 'The gallery on a phone' },
@@ -3531,7 +3531,7 @@ export const CASE_STUDIES = {
     brandColor: '#074de8',
     thumbnail: '/captures/quotr-us/desktop/01-first-screen.png',
 
-    overview: 'Quotr is C4’s own product, and C4 runs it. It’s a price guide a business puts on its website, so a customer can see what their job costs before they get in touch. The owner makes the guide on cards, tapping each one and typing on it. A guide starts blank, with no designs or styles to pick from, and wears the business’s own colour. It can carry their own pictures, GIFs, videos and files. Each answer can have a price, and the customer sees the price build as they tap. When they send it, the business gets an email with their answers and the price they saw. Every enquiry is also kept on one page of the owner’s account, with a spreadsheet download. A guide goes on a website with one line of code, or the owner sends the link. On a C4 client’s website a guide can also wear that site’s own type and colours, and Tidy Gardens Australia’s guide was the first, in December 2026. C4 first deployed Quotr in May 2026 as a quote calculator. It relaunched as a price guide on 12 November 2026, and the finished product went live on 29 November. Since 6 December the home page opens on a drop that falls from the logo and lands as “How much?”. Quotr costs $79 a month or $790 a year, after 30 free days.',
+    overview: 'Quotr is C4’s own product, and C4 runs it. It’s a price guide a business puts on its website, so a customer can see what their job costs before they get in touch. The owner makes the guide on cards, tapping each one and typing on it. A guide starts blank, with no designs or styles to pick from, and uses the business’s own colour. It can carry their own pictures, GIFs, videos and files. Each answer can have a price, and the customer sees the price build as they tap. When they send it, the business gets an email with their answers and the price they saw. Every enquiry is also kept on one page of the owner’s account, with a spreadsheet download. A guide goes on a website with one line of code, or the owner sends the link. On a C4 client’s website a guide can also use that site’s own type and colours. C4 first deployed Quotr in May 2026 as a quote calculator. It relaunched as a price guide on 12 November 2026, and the finished product went live on 29 November. Since 6 December the home page opens on a drop that falls from the logo and lands as “How much?”. Quotr costs $79 a month or $790 a year, after 30 free days.',
 
     /* Where Quotr is live on a client's website. CaseStudy.jsx lists each one
        under the overview, with the live page and the client's own case study.
@@ -3565,11 +3565,11 @@ export const CASE_STUDIES = {
       { url: '/captures/quotr-us/desktop/04-builder.png', caption: 'The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types' },
       { url: '/captures/quotr-us/desktop/05-install.png', caption: 'Putting it on a website takes one line of code. A business without a website can send the link instead' },
       { url: '/captures/quotr-us/desktop/06-pricing.png', caption: 'One price for everything: $79 a month or $790 a year, with the first 30 days free and no card needed to start' },
-      { url: '/captures/quotr-us/desktop/01-first-screen.png', caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
+      { url: '/captures/quotr-us/desktop/01-first-screen.png', caption: 'On the first screen a drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
     ],
 
     desktopScreenshots: [
-      { url: '/captures/quotr-us/desktop/01-first-screen.png', caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
+      { url: '/captures/quotr-us/desktop/01-first-screen.png', caption: 'On the first screen a drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
       { url: '/captures/quotr-us/desktop/02-example.png', caption: 'The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap' },
       { url: '/captures/quotr-us/desktop/03-enquiry.png', caption: 'Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw' },
       { url: '/captures/quotr-us/desktop/04-builder.png', caption: 'The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types' },
@@ -3578,7 +3578,7 @@ export const CASE_STUDIES = {
     ],
 
     mobileScreenshots: [
-      { url: '/captures/quotr-us/mobile/01-first-screen.png', caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
+      { url: '/captures/quotr-us/mobile/01-first-screen.png', caption: 'On the first screen a drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
       { url: '/captures/quotr-us/mobile/02-example.png', caption: 'The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap' },
       { url: '/captures/quotr-us/mobile/03-enquiry.png', caption: 'Under it, the example enquiry fills in as the guide is played, with every answer and the price the customer saw' },
       { url: '/captures/quotr-us/mobile/04-builder.png', caption: 'The builder at quotr.us/try, which anyone can open without signing up. A new guide is one blank card, and the owner taps it and types' },
@@ -3609,7 +3609,7 @@ export const CASE_STUDIES = {
       'Totals that show their cents when they have them',
       'No cap on enquiries. The only limit is ten an hour from one sender to one guide, to stop a flood',
       'On the home page, scrolling melts “How much?” into the Quotr wordmark, and scrolling back runs it in reverse',
-      'Under reduced motion, with scripts off and in print, the first screen shows the question still',
+      'With reduced motion or scripts off, the first screen shows the question as a still picture',
     ],
 
     stack: [
@@ -3641,12 +3641,11 @@ export const CASE_STUDIES = {
     challenges: [
       'Keeping every older form guide working as it always had while the card builder took over from the form builder',
       'Saving a live guide so that a failure at any step still leaves a whole guide',
-      'Reading the truth from Stripe on every event, so a late or repeated event can’t put old news back',
+      'Asking Stripe for the subscription’s current state on every event, so a late or repeated event can’t undo a newer one',
       'Making a builder that an owner who knows nothing about tech can use on a phone',
     ],
 
     improvements: [
-      'Moving the public site to an Australian domain, with quotr.us kept running for guides already on websites',
       'A save that is all or nothing inside the database itself',
       'More of the flat, liquid look from the first screen across the rest of quotr.us',
     ],

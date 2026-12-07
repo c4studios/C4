@@ -11,8 +11,8 @@
  *   - The build times match how-long-does-a-website-take.js.
  *   - Each proof card comes from its case study in caseStudyData.jsx:
  *     DS Racing (499+ products from Square, Square checkout, the Canvas racing
- *     game), Quotr (no-code calculator builder, one-snippet widget, Stripe
- *     monthly and lifetime plans), Aqua-Safe (eighteen service pages and
+ *     game), Quotr (a price guide made on a phone, one line of code, Stripe
+ *     subscriptions, each enquiry emailed), Aqua-Safe (eighteen service pages and
  *     thirty-seven service-area pages from one content model, ServiceM8
  *     booking), Groverz (refund estimator on the 2025-26 ATO resident rates,
  *     a rate-limited contact backend), The Rocks (a streaming-style interface,
@@ -39,7 +39,7 @@ export default {
     title: ['Web development in Perth', 'for jobs a template can’t do.'],
     intro: [
       'C4 Studios is a Perth web development studio for the builds that outgrow a brochure site: online stores, booking systems, customer portals, dashboards and custom web apps. Ecommerce starts at $3,500, web app starters at $4,500, and everything is scoped at a fixed price before we write a line of code.',
-      'We’re not an agency reselling page builders. Everything below is custom code, and the same React and Next.js stack runs Quotr, the quoting software we built and run at quotr.us.',
+      'We’re not an agency reselling page builders. Everything below is custom code, and the same React and Next.js stack runs Quotr, the price guide we built and run at quotr.us.',
     ],
   },
   sections: [

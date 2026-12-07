@@ -1,5 +1,5 @@
 // Ported from c4studios/quotr, components/site/logo/outlines.ts at commit
-// b008287 (7 Dec 2026), for the Software section on /ServiceWeb
+// b008287 (6 Dec 2026), for the Software section on /ServiceWeb
 // (../SoftwareSection.jsx). Only the TypeScript types were taken out. The
 // code and its numbers are Quotr's, so the wordmark and the question drawn
 // here match quotr.us. The paths named below are in the Quotr repo.

@@ -8,8 +8,9 @@
  * Quotr is the only one so far, and it gets the stage: the drop from Quotr's
  * own home page (./quotr-drop/drop.js, ported from the Quotr repo). A drop
  * falls from the section's own Quotr wordmark and splashes into “How much?”.
- * Scrolling melts the question into the wordmark, which rises back into the
- * small one, and scrolling back runs it backwards. Nothing is pinned.
+ * Scrolling melts the question into a big wordmark, which stays while the
+ * small one fades out, and scrolling back runs it backwards. Nothing is
+ * pinned.
  *
  * The prerender, a page still hydrating, reduced motion, scripts off and
  * print get the flat question and the wordmark, with every word. The drop
@@ -110,9 +111,11 @@ export default function SoftwareSection({ staticMode }) {
     };
     (document.fonts?.ready ?? Promise.resolve()).then(begin, begin);
 
-    // Asking for less motion part way through stops it where it is.
+    // Asking for less motion part way through stops it where it is, and
+    // asking for motion again starts it.
     const onCalm = () => {
       if (calm.matches) still();
+      else begin();
     };
     calm.addEventListener('change', onCalm);
     return () => {

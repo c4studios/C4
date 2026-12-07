@@ -752,10 +752,10 @@ export const CONFIGS = {
       { id: '01-hero', route: '/', caption: 'The home page opens on Mark’s photos of one back yard, before and after, and the line between the two slides across once as it loads. The headline is the tagline on his trailer sign' },
       { id: '02-prices', route: '/', selector: '#prices', desktopOnly: true, action: lift('#prices-title', 130), caption: 'The price list: one row per service, each with Mark’s photo of the work and how it’s priced. See prices on the first screen comes straight here' },
       { id: '06-prices', route: '/', selector: '#prices', mobileOnly: true, caption: 'The price list on a phone' },
-      { id: '13-guide-question', route: '/', desktopOnly: true, action: tidyGuide('What do you need done?'), caption: 'The Quotr price guide under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
-      { id: '14-guide-price', route: '/', desktopOnly: true, action: tidyGuide(), caption: 'The guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
-      { id: '07-guide-question', route: '/', mobileOnly: true, action: tidyGuide('What do you need done?'), caption: 'The price guide on a phone, with a job picked' },
-      { id: '08-guide-price', route: '/', mobileOnly: true, action: tidyGuide(), caption: 'The price on a phone, before the customer sends it to Mark' },
+      { id: '13-guide-question', route: '/', desktopOnly: true, action: tidyGuide('What do you need done?'), caption: 'The Quotr price guide sits under the price list, in the site’s own type and brown. The customer picks the job and the price shows straight away' },
+      { id: '14-guide-price', route: '/', desktopOnly: true, action: tidyGuide(), caption: 'This is the guide’s price page. Send this to them opens a short form, and Mark gets the customer’s answers and this price by email' },
+      { id: '07-guide-question', route: '/', mobileOnly: true, action: tidyGuide('What do you need done?'), caption: 'This is the price guide on a phone, with a job picked' },
+      { id: '08-guide-price', route: '/', mobileOnly: true, action: tidyGuide(), caption: 'This is the price on a phone, before the customer sends it to Mark' },
       { id: '03-install', route: '/', selector: '#one-stop-title', desktopOnly: true, action: lift('#one-stop-title', 100), caption: 'The one-stop shop as a ruled list, then one front yard going from the old reticulation to new turf in seven of Mark’s photos, in the order the job happened' },
       { id: '11-quote', route: '/', selector: '#quote', desktopOnly: true, caption: 'The quote form sits on a white board inside the brown strip. The trailer sign carries Mark’s email and website in the same strip along its foot' },
       { id: '04-reticulation', route: '/reticulation', desktopOnly: true, caption: 'Reticulation. Each service page opens like the sign, with the lettering on a white board and the brown strip underneath, and the poly pipe runs down the margin' },
@@ -789,7 +789,7 @@ export const CONFIGS = {
     block: [/\/cdn-cgi\/rum|cloudflareinsights\.com|\/_vercel\/(insights|speed-insights)\//],
     cover: { file: 'quotr.png', width: 1600, height: 1000 },
     targets: [
-      { id: '01-first-screen', route: '/', settle: 3500, caption: 'The first screen. A drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
+      { id: '01-first-screen', route: '/', settle: 3500, caption: 'On the first screen a drop falls from the logo and its splash lands as “How much?”. Scrolling melts the words into the Quotr wordmark' },
       { id: '02-example', route: '/', caption: 'The home page plays an example guide for a made-up dog groomer. Each answer carries its own price, and the price so far shows as you tap', action: async (page) => {
         const place = byWidth(liftText('h2', 'This is what your customer', 100), lift(QUOTR_EXAMPLE, 76));
         await place(page);

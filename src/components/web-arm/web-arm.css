@@ -2509,7 +2509,7 @@
 }
 @media print {
   .lv-soft-art { display: none; }
-  /* The small wordmark steps aside while the big one rises on the stage,
+  /* The small wordmark fades out while the big one forms on the stage,
      which print leaves out. */
   .lv-soft-mark { opacity: 1 !important; transform: none !important; }
 }

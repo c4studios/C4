@@ -1,8 +1,9 @@
 // Ported from c4studios/quotr, components/site/hero/drop.ts at commit
-// b008287 (7 Dec 2026), for the Software section on /ServiceWeb
+// b008287 (6 Dec 2026), for the Software section on /ServiceWeb
 // (../SoftwareSection.jsx). It draws from ./outlines.js, which is
 // components/site/logo/outlines.ts from the same commit. The timings, the
-// splash, the melt and the rise are Quotr's.
+// splash and the melt are Quotr's. Quotr's rise is kept but switched off
+// here (RISES, below).
 //
 // On quotr.us the drop falls from the logo in the page's header, and the
 // question is on the first screen, so the page's scroll from the top drives
@@ -21,6 +22,12 @@
 //   - The clock runs only while the stage is on screen and something moves.
 //   - Once the question has set, it holds a little longer before scrolling
 //     can melt it, because a visitor is usually still scrolling when it lands.
+//   - The wordmark the question melts into stays big, and the small one fades
+//     out as it forms, so there is only ever one. On quotr.us the big one
+//     rises into the logo in the header, which stays on screen. Here the
+//     small one is at the top of the stage and scrolls away with it, so the
+//     rise left the stage empty while a reader was on the words under it
+//     (found in review on 7 Dec 2026). RISES turns Quotr's rise back on.
 //   - A pointer brushing a letter makes it jump only where there's a mouse.
 //     A tap (a touch that lifts where it went down) still makes a letter
 //     jump, once. A swipe to scroll doesn't.
@@ -108,6 +115,12 @@ const START_AT = 0.92;
 const LEAD = 0.62;
 /** The change ends with the wordmark home this many pixels under the site's bar. */
 const END_GAP = 24;
+/**
+ * Whether the big wordmark rises into the small one, as it does into the
+ * header's logo on quotr.us. Off: the big one stays, and the small one fades
+ * out while the big one forms (see the top of this file).
+ */
+const RISES = false;
 
 // ── Small helpers ──────────────────────────────────────────────────────────
 
@@ -393,7 +406,8 @@ export function createSectionDrop({ art, slot, logo, intro }) {
     // wordmark sitting END_GAP under the site's bar. The question rests for
     // the first part, about two fifths, so it can be read in the middle of
     // the window. Then it melts into the wordmark, which rises into the
-    // small one.
+    // small one when RISES is on. With it off the melt keeps the same place
+    // on the scroll, so the question rests for as long either way.
     // The bar's own height, read past the slide that hides it on phones, so
     // the bar coming and going never moves the change.
     const bar = document.querySelector('header.fixed');
@@ -506,7 +520,7 @@ export function createSectionDrop({ art, slot, logo, intro }) {
     } else {
       const ready = clamp((t - setAt - HOLD) / LET_GO);
       const mS = clamp(sc / morphLen);
-      const fS = clamp((sc - morphLen) / flyLen);
+      const fS = RISES ? clamp((sc - morphLen) / flyLen) : 0;
       if (snap || away) {
         // Straight to where the scroll says.
         pmS = fS > 0 ? 1 : Math.min(mS, ready);
@@ -772,7 +786,9 @@ export function createSectionDrop({ art, slot, logo, intro }) {
     } else {
       markG.style.display = '';
       riser.style.display = 'none';
-      logo.style.opacity = '';
+      // Without the rise, the small wordmark fades out as the big one forms,
+      // and back in as it melts back into the question.
+      logo.style.opacity = RISES || pm <= 0 ? '' : String(1 - smooth(0.5, 0.92, pm));
     }
     if (home && !landed) landT = t;
     landed = home;
@@ -885,8 +901,11 @@ export function createSectionDrop({ art, slot, logo, intro }) {
   const onCancel = () => {
     downAt = null;
   };
-  const onLeave = () => {
-    px = py = -1e5;
+  // Only a mouse leaving the page takes the pointer away. A finger "leaves"
+  // as soon as it lifts, before the tap's frame has run, and a tap clears
+  // itself once that frame has used it (tapped).
+  const onLeave = (e) => {
+    if (e.pointerType === 'mouse') px = py = -1e5;
   };
   const sizes = new ResizeObserver(onResize);
   const seen = new IntersectionObserver((entries) => {
