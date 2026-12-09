@@ -176,16 +176,18 @@ export const EA = {
   site: { href: 'https://evidenceadvisory.com.au', label: 'evidenceadvisory.com.au' },
   caseStudy: '/CaseStudy/evidence-advisory',
   /* Retaken 9 Dec 2026 from the redesign live since 7 Dec (scripts/lens-work.mjs,
-     job ea-phone). The 9 Oct take showed the earlier design. */
-  made: 'The animation at the top of their home page. The phone starts in pieces among numbered evidence markers, and scrolling puts it back together.',
+     job ea-phone). The 9 Oct take showed the earlier design. The page shows an
+     outline of a whole phone until the 3D scene is ready, so the lines speak of
+     the animation, and phones are one part of the firm's four services. */
+  made: 'The animation at the top of their home page. The phone hangs in pieces among numbered evidence markers, and scrolling puts it back together.',
   runs: 'On the home page at {site}.',
-  fits: 'Phones are what this firm examines for court, and the first thing you see is one in pieces.',
+  fits: 'Phones are among the devices this firm examines for court, and the animation opens on one in pieces.',
   label: [
     { k: 'Item', v: 'Home page animation' },
     { k: 'Found at', v: 'evidenceadvisory.com.au' },
     { k: 'Recorded', v: '9 Dec 2026, live site' },
   ],
-  clip: clip('ea-phone', 'the Evidence Advisory home page animation', 1.2, 12, [1280, 800], [640, 800]),
+  clip: clip('ea-phone', 'the Evidence Advisory home page animation', 1.2, 10.3, [1280, 800], [640, 800]),
 };
 
 export const TIDY = {

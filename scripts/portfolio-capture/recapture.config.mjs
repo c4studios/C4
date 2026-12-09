@@ -139,6 +139,13 @@ const eaRebuilt = async (page) => {
   await page.waitForTimeout(5000);
   await eaCheck(page);
 };
+/* The services and casework frames are shot on the page the frame before them
+   left, so they check it too (found by review, 9 Dec 2026). The error screen
+   replaces the whole page, so lift would find nothing to scroll to. */
+const eaLift = (selector) => async (page) => {
+  await lift(selector, 0)(page);
+  await eaCheck(page);
+};
 
 /* …as He leads…'s masthead sits in the page and shrinks to one row once you are
    past it (three rows down to one on a phone), which moves everything up after
@@ -935,8 +942,8 @@ export const CONFIGS = {
     targets: [
       { id: '01-hero', route: '/', settle: 4000, action: eaArrival, desktopOnly: true, caption: 'The home page opens on a smashed phone, its pieces hanging in the dark among numbered evidence markers' },
       { id: '02-hero-rebuilt', route: '/', action: eaRebuilt, desktopOnly: true, caption: 'Scrolling down puts the phone back together, and the lock screen shows the case file marked verified' },
-      { id: '03-services', route: '/', action: lift('#services', 0), desktopOnly: true, caption: 'The home page sets out the four services, and each one links to a page of its own' },
-      { id: '04-casework', route: '/', action: lift('#casework', 0), desktopOnly: true, caption: 'Three anonymised matters show the kind of casework the firm takes on' },
+      { id: '03-services', route: '/', action: eaLift('#services'), desktopOnly: true, caption: 'The home page sets out the four services, and each one links to a page of its own' },
+      { id: '04-casework', route: '/', action: eaLift('#casework'), desktopOnly: true, caption: 'Three anonymised matters show the kind of casework the firm takes on' },
       { id: '05-digital-forensics', route: '/services/digital-forensics/', desktopOnly: true, caption: 'Each service has its own page, with a list of what the firm delivers beside how the work is done' },
       { id: '06-expertise-perth', route: '/expertise/digital-forensics-perth/', desktopOnly: true, caption: 'Digital Forensics in Perth is one of five pages written for clients in Perth and Joondalup, where the firm has its offices' },
       /* At the top of the page the laptop's bottom edge cuts the fourth article
@@ -944,7 +951,7 @@ export const CONFIGS = {
          falls in the gap under the list (measured on the live page). */
       { id: '07-insights', route: '/insights/', desktopOnly: true, action: scrollToY(100), caption: 'The insights page lists four articles, each with its topic and reading time' },
       { id: '08-insight-article', route: '/insights/chain-of-custody-phone-evidence/', desktopOnly: true, caption: 'An article on phone evidence opens with its date and reading time, then the title and a short summary' },
-      { id: '01-hero', route: '/', mobileOnly: true, caption: 'On a phone the home page shows a still picture of the phone in place of the 3D scene' },
+      { id: '01-hero', route: '/', action: eaCheck, mobileOnly: true, caption: 'On a phone the home page shows a still picture of the phone in place of the 3D scene' },
       { id: '02-digital-forensics', route: '/services/digital-forensics/', mobileOnly: true, caption: 'On a phone a bar to call or discuss a matter stays along the foot of the screen' },
       { id: '03-insights', route: '/insights/', mobileOnly: true, caption: 'On a phone the insights page stacks each article’s title above its summary' },
       { id: '04-insight-article', route: '/insights/chain-of-custody-phone-evidence/', mobileOnly: true, caption: 'On a phone an article reads in one column under its title and summary' },

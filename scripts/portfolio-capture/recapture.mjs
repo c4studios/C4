@@ -194,7 +194,9 @@ async function openContext(browser, kind, vp) {
       refused.push(`${method} ${route.request().url()}`);
       return route.abort();
     });
-    /* A WebSocket doesn't pass through context.route, so it is closed before it reaches the server. */
+    /* A WebSocket doesn't pass through context.route, so it is closed before it reaches the server.
+       This catches sockets a page opens. Playwright does it with an init script, which web workers
+       don't run, so a socket a worker opens would get through (read in its source, untested). */
     await context.routeWebSocket(/.*/, (ws) => {
       refused.push(`WebSocket ${ws.url()}`);
       ws.close();
@@ -287,6 +289,8 @@ async function runDevice(browser, kind, vp) {
       console.log(`     ok ${t.id} ${v.width}x${v.height} ${Math.round(v.size / 1024)}KB`);
     } catch (err) {
       console.error(`     FAIL ${t.id}: ${err.message}`);
+      /* A failed frame may have left the page broken or changed, so the next frame loads it again. */
+      lastUrl = null;
     }
   }
 
@@ -306,9 +310,11 @@ async function main() {
 
   manifest.devices.desktop = await runDevice(browser, 'desktop', { width: 1440, height: 900 });
   manifest.devices.mobile = await runDevice(browser, 'mobile', { width: 430, height: 932 });
-  if (ONLY) {
-    /* Keep the frames this run didn't shoot, in the order the config lists them. */
-    const prev = JSON.parse(await fs.readFile(path.join(OUT_ROOT, 'manifest.json'), 'utf8'));
+  /* Keep the earlier entry for every frame this run didn't shoot (--only) or that failed, since
+     its picture is still on disk, in the order the config lists them. Until 9 Dec 2026 a full run
+     dropped a failed frame's entry, and eaCheck now fails frames on purpose. */
+  const prev = await fs.readFile(path.join(OUT_ROOT, 'manifest.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (prev) {
     for (const kind of ['desktop', 'mobile']) {
       const byId = new Map((prev.devices?.[kind]?.captures || []).map((c) => [c.id, c]));
       for (const c of manifest.devices[kind].captures) byId.set(c.id, c);

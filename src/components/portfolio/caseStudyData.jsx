@@ -42,7 +42,8 @@ export const CASE_STUDIES = {
 
     cover: '/covers/evidence-advisory.png',
     /* The cover is the home page's first screen, so it doesn't take the
-       default "logo" alt text (Portfolio.jsx, CaseStudyHero.jsx). */
+       default "logo" alt text (Portfolio.jsx, CaseStudyHero.jsx and the home
+       page's TestimonialReel.jsx). */
     coverAlt: 'The Evidence Advisory home page, with a smashed phone hanging among numbered evidence markers',
     brandColor: '#0B1320',
     thumbnail: '/covers/evidence-advisory.png',
@@ -269,7 +270,7 @@ export const CASE_STUDIES = {
     ],
 
     challenges: [
-      'Two sister businesses competing for the same searches, where the older domain kept outranking the firm that does the investigation work',
+      'Two sister businesses competing for the same searches, where the older domain was outranking the firm that does the investigation work',
       'Keeping the old pages’ search history working after the rebuild',
       'Moving a live domain, site and mailboxes onto another account without interrupting mail',
       'Rewriting the training and credential claims carefully, given CIA’s founder is also a principal of Evidence Advisory, which handles the expert witness work',
