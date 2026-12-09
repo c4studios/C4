@@ -2,6 +2,24 @@ import { useEffect, useRef } from 'react';
 
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
+/* Cloudflare's script loads here, only when a form that uses the widget is on
+   screen and a site key is set. Until 9 Dec 2026 index.html loaded it on every
+   page, so every visitor's browser fetched it from Cloudflare even though
+   production has no site key and the widget never rendered (site issue 91).
+   The privacy page's cookies section describes this behaviour; change both
+   together. */
+const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+
+function loadTurnstileScript() {
+  if (window.turnstile || document.querySelector('script[data-turnstile-api]')) return;
+  const script = document.createElement('script');
+  script.src = SCRIPT_SRC;
+  script.async = true;
+  script.defer = true;
+  script.dataset.turnstileApi = '';
+  document.head.appendChild(script);
+}
+
 /* theme: Turnstile's own light/dark/auto. Pages that sit the widget on paper
    inside a dark page (the C4Site enquiry slip) pass light. */
 export default function TurnstileWidget({ onToken, onExpire, theme = 'auto' }) {
@@ -12,6 +30,8 @@ export default function TurnstileWidget({ onToken, onExpire, theme = 'auto' }) {
 
   useEffect(() => {
     if (!SITE_KEY || !containerRef.current) return;
+
+    loadTurnstileScript();
 
     let cancelled = false;
     let timerId;

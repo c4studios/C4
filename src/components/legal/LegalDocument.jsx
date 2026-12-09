@@ -128,7 +128,7 @@ export default function LegalDocument({ label = 'Legal', title, intro, effective
             </p>
           )}
           {effectiveDate && (
-            <p className="mt-2 text-[11px]" style={{ color: 'var(--c4-text-faint)' }}>
+            <p className="mt-2 text-[11px]" style={{ color: 'var(--c4-text-muted)' }}>
               Effective date: {effectiveDate}
             </p>
           )}
