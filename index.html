@@ -32,8 +32,9 @@
     <!-- Sitemap -->
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
 
-    <!-- Preconnects -->
-    <link rel="preconnect" href="https://challenges.cloudflare.com" crossorigin />
+    <!-- No preconnect to Turnstile's host: its script now loads only with a
+         form that uses it (TurnstileWidget.jsx), so a preconnect here would open
+         a connection to Cloudflare on every page for nothing. -->
 
     <!-- The theme class, before first paint. ThemeProvider sets the same
          class once React mounts; setting it here means a dark-theme visitor
@@ -431,6 +432,5 @@
     <div id="root"></div>
     <!--/email_off-->
     <script type="module" src="/src/main.jsx"></script>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   </body>
 </html>
