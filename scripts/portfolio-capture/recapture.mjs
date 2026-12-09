@@ -37,11 +37,14 @@
  * And (7 Dec 2026):
  *   getOnly: true      refuses every request that isn't a GET or a HEAD, from
  *                      the page and from every frame in it, and blocks service
- *                      workers so none can go round the refusal. For a live
+ *                      workers so none can go round the refusal. Since 9 Dec
+ *                      2026 it also closes every WebSocket. For a live
  *                      form or price guide that emails its owner (Tidy
- *                      Gardens' Quotr guide, and quotr.us itself): nothing
- *                      can be sent, whatever a target's action presses. The
- *                      run ends by listing what it refused.
+ *                      Gardens' Quotr guide, and quotr.us itself): a form
+ *                      that posts can't be sent, whatever a target's action
+ *                      presses. A GET still goes through with whatever is in
+ *                      its address, so a form that submits by GET isn't
+ *                      covered. The run ends by listing what it refused.
  *
  * And one flag (5 Dec 2026):
  *   --only id,id[,cover]
@@ -50,6 +53,14 @@
  *                      the list. Every other frame and its manifest entry stay
  *                      as they were. For a change that touched a few screens,
  *                      such as Tidy Gardens' prices on 4 Dec 2026.
+ *
+ * And (9 Dec 2026):
+ *   cover: { ..., action }
+ *                      runs before the cover is shot, as a target's action does
+ *                      before its frame. Evidence Advisory's 3D phone arrives
+ *                      in pieces and goes back together as the page is
+ *                      scrolled, so the run to the foot of the page leaves it
+ *                      whole. Its cover reloads the page and waits instead.
  */
 import path from 'node:path';
 import fs from 'node:fs/promises';
@@ -183,6 +194,13 @@ async function openContext(browser, kind, vp) {
       refused.push(`${method} ${route.request().url()}`);
       return route.abort();
     });
+    /* A WebSocket doesn't pass through context.route, so it is closed before it reaches the server.
+       This catches sockets a page opens. Playwright does it with an init script, which web workers
+       don't run, so a socket a worker opens would get through (read in its source, untested). */
+    await context.routeWebSocket(/.*/, (ws) => {
+      refused.push(`WebSocket ${ws.url()}`);
+      ws.close();
+    });
   }
   /* cfg.storage seeds the site's own saved answers before its scripts run (e.g. an age
      gate). A target can opt out for one load by setting sessionStorage 'cm-no-seed'. */
@@ -205,7 +223,7 @@ async function loadPage(page, url, settle) {
 
 /** The first screen at the cover's own size, into public/covers/. */
 async function runCover(browser) {
-  const { file, width, height, route = '/', settle } = cfg.cover;
+  const { file, width, height, route = '/', settle, action } = cfg.cover;
   console.log(`\n=== COVER (${width}x${height}) ===`);
   const context = await openContext(browser, 'desktop', { width, height });
   const page = await context.newPage();
@@ -214,6 +232,8 @@ async function runCover(browser) {
     await loadPage(page, `${cfg.site}${route}`, settle);
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(900);
+    /* An action that throws with discardFrame set (eaCheck) fails the cover, so the last good one stays on disk. */
+    if (action) await action(page).catch((e) => { if (e.discardFrame) throw e; console.warn(`    cover action: ${e.message}`); });
     await dismissOverlays(page);
     await page.screenshot({ path: filePath, type: 'png' });
     const v = await validatePng(filePath);
@@ -258,7 +278,8 @@ async function runDevice(browser, kind, vp) {
       }
       await page.waitForTimeout(900);
 
-      if (t.action) await t.action(page).catch((e) => console.warn(`    action: ${e.message}`));
+      /* An action that throws with discardFrame set (eaCheck) fails the frame: no picture is written, so the last good one stays. */
+      if (t.action) await t.action(page).catch((e) => { if (e.discardFrame) throw e; console.warn(`    action: ${e.message}`); });
       await dismissOverlays(page);
 
       const filePath = path.join(deviceDir, `${t.id}.png`);
@@ -268,6 +289,8 @@ async function runDevice(browser, kind, vp) {
       console.log(`     ok ${t.id} ${v.width}x${v.height} ${Math.round(v.size / 1024)}KB`);
     } catch (err) {
       console.error(`     FAIL ${t.id}: ${err.message}`);
+      /* A failed frame may have left the page broken or changed, so the next frame loads it again. */
+      lastUrl = null;
     }
   }
 
@@ -287,9 +310,11 @@ async function main() {
 
   manifest.devices.desktop = await runDevice(browser, 'desktop', { width: 1440, height: 900 });
   manifest.devices.mobile = await runDevice(browser, 'mobile', { width: 430, height: 932 });
-  if (ONLY) {
-    /* Keep the frames this run didn't shoot, in the order the config lists them. */
-    const prev = JSON.parse(await fs.readFile(path.join(OUT_ROOT, 'manifest.json'), 'utf8'));
+  /* Keep the earlier entry for every frame this run didn't shoot (--only) or that failed, since
+     its picture is still on disk, in the order the config lists them. Until 9 Dec 2026 a full run
+     dropped a failed frame's entry, and eaCheck now fails frames on purpose. */
+  const prev = await fs.readFile(path.join(OUT_ROOT, 'manifest.json'), 'utf8').then(JSON.parse).catch(() => null);
+  if (prev) {
     for (const kind of ['desktop', 'mobile']) {
       const byId = new Map((prev.devices?.[kind]?.captures || []).map((c) => [c.id, c]));
       for (const c of manifest.devices[kind].captures) byId.set(c.id, c);

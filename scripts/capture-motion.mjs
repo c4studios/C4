@@ -92,9 +92,18 @@ const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (
  *   rewindTo                seconds a finished hero video is rewound to for the clip, where the
  *                           site starts it past 0 (default 0)
  *   getOnly                 true refuses every request that isn't a GET or a HEAD, from the page
- *                           and every frame in it, and blocks service workers so none can go round
- *                           the refusal (as in portfolio-capture/recapture.mjs). For a live site
- *                           whose forms or guides email their owner (quotr.us, 7 Dec 2026)
+ *                           and every frame in it, blocks service workers so none can go round
+ *                           the refusal, and closes every WebSocket a page opens (as in
+ *                           portfolio-capture/recapture.mjs). For a live site whose forms or
+ *                           guides email their owner (quotr.us, 7 Dec 2026)
+ *   clipFresh               ms. After the priming scroll, the clip loads the page again and waits
+ *                           this long before its first frame, for a hero the priming scroll leaves
+ *                           changed. Playwright turns the browser cache off once any route is set
+ *                           (getOnly, block), so the second load fetches everything again. Only
+ *                           the floating widgets showing at the top of the page are hidden again.
+ *   errorText               a pattern for the site's own error screen. Each strip, the clip and
+ *                           the after shot check the page for it, and nothing is written if it
+ *                           shows (Evidence Advisory, 9 Dec 2026)
  */
 const SITES = {
   'evidence-advisory': {
@@ -102,11 +111,30 @@ const SITES = {
     folder: 'evidenceadvisory-com-au',
     /* The WebGL phone in the hero turntables after 2.5 s idle, by a fixed step per frame. */
     freeze: true,
+    /* 9 Dec 2026, the redesign live since 7 Dec: the pinned hero keeps an empty
+       screen of runway under it for the scroll that rebuilds the phone. The
+       strips hide it, so they run straight from the hero to the services. The
+       clip still plays it. The home page's contact form posts to a PHP mail
+       handler, so getOnly refuses anything that could send it.
+       Once a scroll has put the phone back together it stays whole, so after
+       the priming scroll the clip opened on a whole phone and never showed the
+       pieces (found by review, 9 Dec 2026). clipFresh loads the page again and
+       waits for the pieces to settle where they first hang, as the cover does
+       (eaArrival in portfolio-capture/recapture.config.mjs).
+       If the 3D scene fails, the site replaces the whole page with "This page
+       couldn't load", so errorText stops a run from keeping that. */
+    stripCss: '#hero-pin-space { display: none !important; }',
+    getOnly: true,
+    clipFresh: 8000,
+    errorText: /this page couldn.t load/i,
     before: { ts: '20260610215446', url: 'https://evidenceadvisory.com.au/' }, /* the old WordPress site, last capture before C4 */
   },
   'cia-solutions': {
     url: 'https://ciasolutions.com.au',
     folder: 'ciasolutions-com-au',
+    /* 9 Dec 2026: the contact form posts to a PHP mail handler, so getOnly
+       refuses anything that could send it. */
+    getOnly: true,
     before: { ts: '20251130080838', url: 'http://ciasolutions.com.au/' },
   },
   /* No before for Fremantle, Hakea, Sharp or HVN: the archive holds no 200 captures of those domains. */
@@ -161,8 +189,15 @@ const SITES = {
     folder: 'tidygardens-com-au',
     /* The vine in the left gutter is fixed to the screen and grows with scroll progress, so the strip
        shows only its first sprig. Stitching was tried: it invents a page-long vine, with breaks.
-       Re-shot 28 Nov 2026 from the refurbished site; Mark's Vercel Web Analytics is blocked. */
+       Re-shot 28 Nov 2026 from the refurbished site; Mark's Vercel Web Analytics is blocked.
+       Mark's Quotr price guide went in under the price board on 6 Dec 2026 (Tidy repo b238a82),
+       after these strips were shot on 5 Dec. A re-shoot on 9 Dec showed the guide as a blank box,
+       because a full-page shot doesn't paint its cross-origin frame. So the 5 Dec strips stay until
+       the guide's custom look goes live (brain row 956), and the re-shoot then needs the guide
+       painted, for example with site isolation off. The guide emails Mark, so getOnly refuses
+       anything that could send it. */
     block: [/\/_vercel\/(insights|speed-insights)\//],
+    getOnly: true,
     before: { ts: '20251105164937', url: 'http://tidygardens.com.au/' },
   },
   'brady-electrical': {
@@ -270,6 +305,11 @@ async function newPage(browser, device, { clock = false, storage = null, block =
       if (method === 'GET' || method === 'HEAD') return route.fallback();
       console.log(`refused ${method} ${route.request().url()}`);
       return route.abort();
+    });
+    /* A WebSocket doesn't pass through ctx.route, so it is closed before it reaches the server. */
+    await ctx.routeWebSocket(/.*/, (ws) => {
+      console.log(`refused WebSocket ${ws.url()}`);
+      ws.close();
     });
   }
   if (clock) await ctx.clock.install();
@@ -445,6 +485,15 @@ async function fadedBelowFold(page, limit) {
   }, limit).catch(() => []);
 }
 
+/* site.errorText: throws if the page shows the site's own error screen, so the caller writes nothing
+   and the files from the last good run stay. A page that can't be read counts as failed too. */
+async function assertNoErrorScreen(page, site, slug, where) {
+  if (!site.errorText) return;
+  const { source, flags } = site.errorText;
+  const shown = await page.evaluate(([src, fl]) => new RegExp(src, fl).test(document.body?.innerText || ''), [source, flags]).catch(() => true);
+  if (shown) throw new Error(`${slug}: the site showed its error screen ${where}, so nothing was written`);
+}
+
 /* ---------- strips ---------- */
 async function captureStrip(browser, slug, site, device, outFile) {
   const { ctx, page } = await newPage(browser, device, { clock: !!site.freeze, storage: site.storage, block: site.block, getOnly: site.getOnly });
@@ -482,6 +531,7 @@ async function captureStrip(browser, slug, site, device, outFile) {
     } else {
       ({ png, after } = await stitch(page, slug, device, H, h, !!site.freeze));
     }
+    await assertNoErrorScreen(page, site, slug, `in the ${device.name} strip`);
     let img = sharp(png, { limitInputPixels: false });
     if (device.outWidth) img = sharp(await img.resize({ width: device.outWidth, kernel: 'lanczos3' }).png().toBuffer(), { limitInputPixels: false });
     const meta = await img.metadata();
@@ -561,9 +611,17 @@ async function captureClip(browser, slug, site, dir, tmp) {
     const travelMax = Math.round(CLIP.height * CLIP.travel);
     await primePage(page, slug, site, travelMax + CLIP.height, { keep: site.keepInClip || [] });
     await declineCookies(page, slug);
+    if (site.clipFresh) {
+      /* site.clipFresh: start from a fresh load, for a hero the priming scroll leaves changed. */
+      await load(page, { ...site, settle: site.clipFresh }, slug);
+      await declineCookies(page, slug);
+      const floating = await markFloating(page, site.keepInClip || []);
+      log(slug, `clip: loaded again and waited ${site.clipFresh} ms${floating.length ? `, hid floating: ${floating.join(' | ')}` : ''}`);
+    }
     const H = await docHeight(page);
     const travel = Math.min(travelMax, H - CLIP.height);
     await page.waitForTimeout(800);
+    await assertNoErrorScreen(page, site, slug, 'before the clip');
 
     /* From here page time only moves when we move it. */
     await pauseClock(page);
@@ -669,6 +727,8 @@ async function captureClip(browser, slug, site, dir, tmp) {
     }
     const nudgeNote = nudges.length ? `, page moved itself on ${nudges.length} frame(s) (${nudges.slice(0, 6).join(', ')} px)${nudges.length > 8 ? ' WARNING: check the clip for judder' : ''}` : '';
     log(slug, `clip: ${total} frames, travel ${travel}px of ${H}px${nudgeNote}`);
+    /* The frames are only in the temp folder so far; encodeClip is what writes the clip. */
+    await assertNoErrorScreen(page, site, slug, 'during the clip');
   } finally {
     await ctx.close();
   }
@@ -815,6 +875,7 @@ async function runSite(browser, slug) {
           await scrollTo(page, 0);
           await settleView(page, 900);
           afterPng = await page.screenshot({ type: 'png' });
+          await assertNoErrorScreen(page, site, slug, 'in the after shot');
         } finally { await ctx.close(); }
       }
       await sharp(afterPng).webp({ quality: HERO_Q, effort: 6 }).toFile(afterFile);

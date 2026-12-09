@@ -164,9 +164,17 @@ const JOBS = [
   { id: 'dsr-tacho', root: 'captures', src: 'ds-racing-karts/raw/tacho-desktop-master.mp4', range: [8.2, 10.7], pingpong: true, poster: 1.9, crf: 28, tune: 'animation',
     cuts: [{ suffix: '', vf: 'crop=720:700:360:200' }] },
 
-  /* Evidence Advisory: the phone that breaks apart and comes back together. */
-  { id: 'ea-phone', root: 'captures', src: 'evidence-advisory/raw/desktop-master.mp4', range: [6, 15.5], poster: 1.2, crf: 29, tune: 'animation',
-    cuts: [{ suffix: '-desktop', vf: 'scale=1280:-2:flags=lanczos' }, { suffix: '-phone', vf: 'crop=640:800:780:60' }] },
+  /* Evidence Advisory: the phone in pieces that the scroll puts back together.
+     Retaken 9 Dec 2026 from the redesign live since 7 Dec (_tools/rec-ea-2026-12.mjs).
+     The first take's master ran about a fifth slow, so it was recorded again
+     at 23:54 that night, which is the time the phone's lock screen shows.
+     The cut starts 1.7 s before the scroll moves the picture, and ends 1.5 s
+     after the lock screen settles on the verified case file. The phone crop
+     starts at y 90, under the site header's gold line (y 84 to 85), and keeps
+     the three questions under the phone whole. At x 792 the marker on the
+     left and the questions on the right sit about the same distance in. */
+  { id: 'ea-phone', root: 'captures', src: 'evidence-advisory/raw/desktop-master.mp4', range: [8.7, 19], poster: 1.2, crf: 29, tune: 'animation',
+    cuts: [{ suffix: '-desktop', vf: 'scale=1280:-2:flags=lanczos' }, { suffix: '-phone', vf: 'crop=640:800:792:90' }] },
 
   /* Tidy Gardens: the margin of three pages, where the motion lives. */
   { id: 'tidy-vine', root: 'captures', src: 'tidy-gardens/raw/vine-desktop-master.mp4', range: [2.5, 29.4], poster: 19, crf: 28, tune: 'animation',

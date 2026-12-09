@@ -67,7 +67,7 @@ export default {
       heading: 'Our own cooking',
       cases: [
         { name: 'GoCC — Coaching & Counselling', summary: 'Performance and SEO consultancy for a counselling practice: faster load times, smoother interactions, wider reach through technical optimisation.', href: '/CaseStudy/gocc', tag: 'Consultancy' },
-        { name: 'CIA Solutions', summary: 'One owner, two sites, the same searches — and the older one was winning. We rebuilt it around what only it does and redirected the overlapping pages to the sister firm, so thirty years of search history stopped competing with itself.', href: '/CaseStudy/cia-solutions', tag: 'Consolidation' },
+        { name: 'CIA Solutions', summary: 'Two sister firms had two sites chasing the same searches, and the older site was usually winning. We rebuilt CIA Solutions around its own training and lab builds, and redirected its old investigation pages to the sister firm’s matching pages.', href: '/CaseStudy/cia-solutions', tag: 'Consolidation' },
         { name: 'This page you’re reading', summary: 'It’s part of an SEO build we ran on our own site — structured data, prerendered HTML, honest content. We’re our own case study, and the rankings are the report card.', tag: 'Live experiment' },
       ],
     },

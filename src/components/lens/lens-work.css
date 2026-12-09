@@ -376,6 +376,12 @@
 
 /* ════ Evidence Advisory: an exhibit label, filled in by hand ════ */
 .lw-ea { --ea: #0b1320; --marker: #f6c21c; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 40px; column-gap: clamp(36px, 5vw, 80px); }
+/* The site's own replay and pause buttons and its three questions sit in the
+   recording's bottom-right corner (retaken 9 Dec 2026), so the clip's pause
+   button moves to the top-right. Checked frame by frame in both cuts:
+   nothing passes under it there but the site header's gold rule, which
+   slides away in the first two and a half seconds of the laptop cut. */
+.lw-ea .lw-toggle { top: 10px; bottom: auto; }
 .lw-exhibit {
   width: min(100%, 340px); margin: 0 0 40px; padding-bottom: 8px;
   background: #f3efe5; color: #1a1a1a; border-radius: 2px;

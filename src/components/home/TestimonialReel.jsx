@@ -62,6 +62,8 @@ function useReelMedia(testimonial) {
   return {
     centerSrc: study?.cover || study?.thumbnail || shots[0] || '',
     centerIsLogo: Boolean(study?.cover),
+    /* A cover that is a screenshot of the home page carries coverAlt (caseStudyData.jsx). */
+    coverAlt: study?.coverAlt,
     centerBg: study?.brandColor || 'var(--c4-proof-surface)',
     shots,
     name: study?.name || testimonial?.role,
@@ -242,7 +244,7 @@ export default function TestimonialReel({ testimonials = [] }) {
                        the PNG (the Transform Fremantle cover was 1.2 MB). */
                     <WebpImg
                       src={media.centerSrc}
-                      alt={`${media.name} logo`}
+                      alt={media.coverAlt || `${media.name} logo`}
                       sizes="108px"
                       className="max-h-[62%] max-w-[68%] select-none object-contain"
                       draggable={false}

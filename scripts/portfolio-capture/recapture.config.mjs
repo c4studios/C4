@@ -107,6 +107,46 @@ const scrollToY = (y) => async (page) => {
   await page.waitForTimeout(900);
 };
 
+/* Evidence Advisory's home page opens on a 3D phone in pieces, which go back
+   together as the reader scrolls through the pinned first screen. If the 3D
+   scene fails, the site shows "This page couldn't load" instead. eaCheck then
+   fails the frame: the run logs FAIL and writes no picture, so the last good
+   one stays (discardFrame in recapture.mjs). */
+const eaCheck = async (page) => {
+  const failed = await page.evaluate(() => /this page couldn.t load/i.test(document.body.innerText));
+  if (failed) throw Object.assign(new Error('Evidence Advisory showed "This page couldn\'t load"'), { discardFrame: true });
+};
+/* The capture's run to the foot of the page leaves the phone whole, so the
+   arrival frame reloads the page and waits, without scrolling, for the pieces
+   to settle where they first hang. */
+const eaArrival = async (page) => {
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForTimeout(8000);
+  await eaCheck(page);
+};
+/* The phone back together: a fresh load, scrolled down in steps the way a
+   reader would to where the first screen stops being pinned, then a wait for
+   the last pieces to land. */
+const eaRebuilt = async (page) => {
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForTimeout(4000);
+  const end = await page.evaluate(() => document.getElementById('hero-pin-space')?.offsetHeight || 0);
+  for (let y = 0; y < end; y += 90) {
+    await page.evaluate((yy) => scrollTo(0, yy), y);
+    await page.waitForTimeout(120);
+  }
+  await page.evaluate((yy) => scrollTo(0, yy), end);
+  await page.waitForTimeout(5000);
+  await eaCheck(page);
+};
+/* The services and casework frames are shot on the page the frame before them
+   left, so they check it too (found by review, 9 Dec 2026). The error screen
+   replaces the whole page, so lift would find nothing to scroll to. */
+const eaLift = (selector) => async (page) => {
+  await lift(selector, 0)(page);
+  await eaCheck(page);
+};
+
 /* …as He leads…'s masthead sits in the page and shrinks to one row once you are
    past it (three rows down to one on a phone), which moves everything up after
    a scroll. Its sections also start lowered and rise in as they arrive. So this
@@ -877,6 +917,78 @@ export const CONFIGS = {
       { id: '15-articles', route: '/articles/', desktopOnly: true, caption: 'Site Notes lists the articles, newest first, with a line on each' },
       { id: '16-article', route: '/articles/brick-front-wall-approvals/', desktopOnly: true, caption: 'One article asks whether a brick front wall in Perth needs approval' },
       { id: '17-affiliates', route: '/partners/', desktopOnly: true, caption: 'The brands Luke works with, each with its logo and a link to its own site' },
+    ],
+  },
+
+  // Evidence Advisory, first shot with this script on 9 Dec 2026, two days after
+  // the redesign went live (7 Dec 2026: new type and buttons around the same 3D
+  // phone, the firm's three questions where a percentage readout used to be,
+  // and a still picture of the phone on phones). Every frame before this was a
+  // July 2026 capture of the earlier design (commit be0a8065). They are all
+  // replaced, and the five ids that no longer fit are retired. A C4 note from
+  // October 2026 says the 3D phone crashed under headless Chromium. It renders
+  // on installed Chrome (channel 'chrome') with the GPU flags, so this runs
+  // that way. The home page's contact form posts to a PHP mail handler, so
+  // getOnly refuses anything that could send it, and nothing is typed into it. The site loads no analytics on 9 Dec
+  // 2026, and the block list is there in case it ever does. Captions match
+  // caseStudyData.jsx.
+  'evidenceadvisory-com-au': {
+    site: 'https://evidenceadvisory.com.au',
+    channel: 'chrome',
+    args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'],
+    getOnly: true,
+    block: [/google-analytics\.com|googletagmanager\.com|\/cdn-cgi\/rum|cloudflareinsights\.com/],
+    cover: { file: 'evidence-advisory.png', width: 1200, height: 630, action: eaArrival },
+    targets: [
+      { id: '01-hero', route: '/', settle: 4000, action: eaArrival, desktopOnly: true, caption: 'The home page opens on a smashed phone, its pieces hanging in the dark among numbered evidence markers' },
+      { id: '02-hero-rebuilt', route: '/', action: eaRebuilt, desktopOnly: true, caption: 'Scrolling down puts the phone back together, and the lock screen shows the case file marked verified' },
+      { id: '03-services', route: '/', action: eaLift('#services'), desktopOnly: true, caption: 'The home page sets out the four services, and each one links to a page of its own' },
+      { id: '04-casework', route: '/', action: eaLift('#casework'), desktopOnly: true, caption: 'Three anonymised matters show the kind of casework the firm takes on' },
+      { id: '05-digital-forensics', route: '/services/digital-forensics/', desktopOnly: true, caption: 'Each service has its own page, with a list of what the firm delivers beside how the work is done' },
+      { id: '06-expertise-perth', route: '/expertise/digital-forensics-perth/', desktopOnly: true, caption: 'Digital Forensics in Perth is one of five pages written for clients in Perth and Joondalup, where the firm has its offices' },
+      /* At the top of the page the laptop's bottom edge cuts the fourth article
+         in half. 100px down, the header has gone over white space and the edge
+         falls in the gap under the list (measured on the live page). */
+      { id: '07-insights', route: '/insights/', desktopOnly: true, action: scrollToY(100), caption: 'The insights page lists four articles, each with its topic and reading time' },
+      { id: '08-insight-article', route: '/insights/chain-of-custody-phone-evidence/', desktopOnly: true, caption: 'An article on phone evidence opens with its date and reading time, then the title and a short summary' },
+      { id: '01-hero', route: '/', action: eaCheck, mobileOnly: true, caption: 'On a phone the home page shows a still picture of the phone in place of the 3D scene' },
+      { id: '02-digital-forensics', route: '/services/digital-forensics/', mobileOnly: true, caption: 'On a phone a bar to call or discuss a matter stays along the foot of the screen' },
+      { id: '03-insights', route: '/insights/', mobileOnly: true, caption: 'On a phone the insights page stacks each article’s title above its summary' },
+      { id: '04-insight-article', route: '/insights/chain-of-custody-phone-evidence/', mobileOnly: true, caption: 'On a phone an article reads in one column under its title and summary' },
+    ],
+  },
+
+  // CIA Solutions, first shot with this script on 9 Dec 2026, two days after
+  // its redesign went live (7 Dec 2026: the menu bar is navy now, and the home
+  // page opens on a photo of a course in progress, with the doors set out as
+  // rows below it). Every frame before this was a September 2026 capture of
+  // the old design (commit 6c956080), and each one is replaced. The contact
+  // form posts to a PHP mail handler, so getOnly refuses anything that could
+  // send it, and nothing is typed into it. The site loads no analytics on
+  // 9 Dec 2026, and the block list is there in case it ever does. Captions
+  // match caseStudyData.jsx.
+  'ciasolutions-com-au': {
+    site: 'https://ciasolutions.com.au',
+    getOnly: true,
+    block: [/google-analytics\.com|googletagmanager\.com|\/cdn-cgi\/rum|cloudflareinsights\.com/],
+    cover: { file: 'cia-solutions.png', width: 1200, height: 630 },
+    targets: [
+      { id: '01-hero', route: '/', desktopOnly: true, caption: 'The home page opens with the year the practice began and a photo of a course in progress' },
+      /* At the top of the page the laptop's bottom edge cuts through What we
+         teach. Scrolling 24px takes only white space off the top and puts the
+         edge in the gap under that heading (measured on the live page). */
+      { id: '02-training', route: '/training/', desktopOnly: true, action: scrollToY(24), caption: 'The training page says who teaches the courses and where they run' },
+      { id: '03-lab-builds', route: '/lab-builds/', desktopOnly: true, caption: 'The lab builds page counts seven laboratories delivered across three continents' },
+      { id: '04-contact', route: '/contact/', desktopOnly: true, caption: 'The contact page sets the enquiry form beside the phone number and email address' },
+      { id: '01-hero', route: '/', mobileOnly: true, caption: 'On a phone the course photo sits under the opening lines' },
+      { id: '02-training', route: '/training/', mobileOnly: true, caption: 'On a phone the training page opens with where courses run and how many can join remotely' },
+      /* At the top of the page the phone's bottom edge cuts the 7 in half.
+         56px down the edge falls in the gap under Laboratories delivered
+         (measured on the live page), and the logo row above the menu bar has
+         gone off the top. No scroll keeps both the logo and the 7 whole, and
+         the other two phone frames show the logo. Those two end on a photo
+         with no words cut, so they stay at the top of the page. */
+      { id: '03-lab-builds', route: '/lab-builds/', mobileOnly: true, action: scrollToY(56), caption: 'On a phone the lab builds page opens on a photo of a forensic laboratory’s sign' },
     ],
   },
 };

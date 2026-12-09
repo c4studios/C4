@@ -78,7 +78,7 @@ function FeaturedCard({ study, index }) {
             {study.cover ? (
               <WebpImg
                 src={study.cover}
-                alt={`${study.name} logo`}
+                alt={study.coverAlt || `${study.name} logo`}
                 className={study.backdropStyle
                   ? "max-h-[60%] max-w-[60%] object-contain transition-transform duration-700 group-hover:scale-[1.05]"
                   : "w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
@@ -177,7 +177,7 @@ function ProjectCard({ study, index }) {
           {study.cover ? (
             <WebpImg
               src={study.cover}
-              alt={`${study.name} logo`}
+              alt={study.coverAlt || `${study.name} logo`}
               className={study.backdropStyle
                 ? "max-h-[55%] max-w-[55%] object-contain transition-transform duration-700 group-hover:scale-[1.05]"
                 : "w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"

@@ -1,0 +1,103 @@
+{
+  "version": 3,
+  "sourceUrl": "https://ciasolutions.com.au",
+  "slug": "ciasolutions-com-au",
+  "curated": true,
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureCount": 4,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "The home page opens with the year the practice began and a photo of a course in progress",
+          "route": "/",
+          "bytes": 420805,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/01-hero.png"
+        },
+        {
+          "id": "02-training",
+          "caption": "The training page says who teaches the courses and where they run",
+          "route": "/training/",
+          "bytes": 316897,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/02-training.png"
+        },
+        {
+          "id": "03-lab-builds",
+          "caption": "The lab builds page counts seven laboratories delivered across three continents",
+          "route": "/lab-builds/",
+          "bytes": 172306,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/03-lab-builds.png"
+        },
+        {
+          "id": "04-contact",
+          "caption": "The contact page sets the enquiry form beside the phone number and email address",
+          "route": "/contact/",
+          "bytes": 84777,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/04-contact.png"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "captureCount": 3,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "On a phone the course photo sits under the opening lines",
+          "route": "/",
+          "bytes": 686577,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/01-hero.png"
+        },
+        {
+          "id": "02-training",
+          "caption": "On a phone the training page opens with where courses run and how many can join remotely",
+          "route": "/training/",
+          "bytes": 457950,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/02-training.png"
+        },
+        {
+          "id": "03-lab-builds",
+          "caption": "On a phone the lab builds page opens on a photo of a forensic laboratory’s sign",
+          "route": "/lab-builds/",
+          "bytes": 347444,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/03-lab-builds.png"
+        }
+      ]
+    }
+  }
+}
