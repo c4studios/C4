@@ -3,7 +3,35 @@ import useDocumentHead from '@/hooks/useDocumentHead';
 import { breadcrumbSchema } from '@/lib/schema';
 import LegalDocument from '@/components/legal/LegalDocument';
 
-const EFFECTIVE_DATE = '3 July 2026';
+const EFFECTIVE_DATE = '9 December 2026';
+/* The day section 4 was last checked against the live site. After a release
+   that changes section 4, move it and EFFECTIVE_DATE to the day of that check. */
+const CHECKED_ON = '9 December 2026';
+
+/* Section 4 lists what the live site was measured to set and load on
+   9 Dec 2026, in a fresh Chrome profile, plus three items read from the code
+   because the runs didn't open them: the Lens eye, the Lens reel note and the
+   welcome page's way back (C4-Internal/cookies/FINDINGS.md has the lists and
+   the method). If the Site starts storing something new in the browser, or
+   loads something from another company, this section changes in the same
+   commit, and so does EFFECTIVE_DATE. */
+function SourceLink({ href, children }) {
+  return (
+    <a
+      href={href}
+      className="underline underline-offset-2 transition-colors duration-300"
+      style={{ color: 'var(--c4-text)', textDecorationColor: 'var(--c4-border)' }}
+    >
+      {children}
+    </a>
+  );
+}
+
+/* A storage name stays on one line. At 375 px "c4-lens-eye" broke at its
+   hyphen and read as two words. */
+function Key({ children }) {
+  return <span style={{ whiteSpace: 'nowrap' }}>{children}</span>;
+}
 
 const sections = [
   {
@@ -41,18 +69,81 @@ const sections = [
     outro: 'We do not sell your personal information.',
   },
   {
-    title: '4. Cookies and similar technologies',
-    content: [
-      'The Site uses a small number of cookies and similar technologies. Some are strictly necessary to keep the Site secure and working, including the anti-spam challenge on our forms. Others help us understand aggregate usage so we can improve the Site.',
-      'You can control or delete cookies through your browser settings. Blocking strictly necessary cookies may stop parts of the Site, such as form submission, from working properly.',
+    title: '4. Cookies and what the Site keeps in your browser',
+    intro: `We last checked this on ${CHECKED_ON}. The Site sets no cookies of its own, so there’s no cookie banner to accept. It shows no ads and uses no advertising or tracking cookies.`,
+    items: [
+      {
+        term: 'Your light or dark setting',
+        def: <>Your browser keeps the Site’s light or dark setting for your next visit. It starts by following your device, and changes when you switch it. It’s stored as <Key>c4-theme-pref</Key>.</>,
+      },
+      {
+        term: 'Your look for the eye on the C4 Lens page',
+        def: <>If you switch the eye at the top of the Lens page between its colour and engraved looks, your browser remembers which one you chose. It’s stored as <Key>c4-lens-eye</Key>.</>,
+      },
+      {
+        term: 'Notes that clear when you close the tab',
+        def: <>These notes record whether the opening animation has played, the pattern behind the home page’s first screen, whether to start the Lens reel after you reload to try it again, and the way back to our business card’s welcome page if you came from there. They’re stored as <Key>c4_boot_seen</Key>, <Key>c4_heatmap_seed</Key>, <Key>c4-lens-reel-again</Key> and <Key>c4:welcomeReturn</Key>.</>,
+      },
+      {
+        term: 'Our own visit counter',
+        def: <>When you open a page, our server records its address, the website that sent you (if your browser shares it), your country and your browser’s user-agent string, which is the line your browser sends to name itself and your operating system. Our host works out your country from your IP address. The counter also records a few clicks on the home page and in the menu. A random number, stored as <Key>c4_sid</Key>, links the pages you open in one tab. Your browser deletes it when you close the tab, and we keep it with the counts. We don’t keep your IP address with any of this. When someone scans one of our business cards, we record which card it was, the browser’s user-agent string, the country and the time. We use these counts to see which pages people read and how they found us.</>,
+      },
+      {
+        term: 'Cloudflare Web Analytics',
+        def: (
+          <>
+            Cloudflare, which hosts the Site, also counts visits to each page. It notes the website that sent you, your country and the kind of device, browser and operating system you use, and it measures how quickly each page loads for you. Cloudflare says it does this without cookies or anything stored in your browser, that it doesn’t fingerprint you, and that it doesn’t follow individual visitors from one website to another. Its{' '}
+            <SourceLink href="https://www.cloudflare.com/web-analytics/">Web Analytics page</SourceLink>{' '}
+            and its{' '}
+            <SourceLink href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">notes on what it collects</SourceLink>{' '}
+            say more.
+          </>
+        ),
+      },
+      {
+        term: 'Spam checks on our forms',
+        def: (
+          <>
+            Our forms check for spam on our own server, from how the form was filled in and how many messages come from one IP address in a short time. They can also use Cloudflare Turnstile, which tells people from bots using your IP address and details about your browser. Turnstile loads only when a page or panel with one of our forms opens. When it runs, it keeps one item in your browser under Cloudflare’s own web address. Cloudflare’s{' '}
+            <SourceLink href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</SourceLink>{' '}
+            explains what it collects.
+          </>
+        ),
+      },
+      {
+        term: 'Cloudflare’s security cookies',
+        def: (
+          <>
+            If Cloudflare’s security checks ever need to test your browser, Cloudflare may set a cookie of its own, such as <Key>cf_clearance</Key>, to remember that you passed. None was set when we checked an ordinary visit. Cloudflare lists these cookies on its{' '}
+            <SourceLink href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">cookies page</SourceLink>.
+          </>
+        ),
+      },
+      {
+        term: 'Booking a call',
+        def: (
+          <>
+            Our business card’s page has a Book a call option. Choosing it loads Cal.com’s booking calendar inside the page, and what you type into it goes to Cal.com, which runs our bookings. When we opened the calendar without booking, it set one cookie under Cal.com’s web address: <Key>__cf_bm</Key>, a Cloudflare security cookie that expires after 30 minutes without use. It’s marked so that your browser keeps it apart from Cal.com calendars on other websites. Cal.com’s{' '}
+            <SourceLink href="https://cal.com/privacy">privacy policy</SourceLink>{' '}
+            covers what it collects.
+          </>
+        ),
+      },
+      {
+        term: 'Try it live',
+        def: 'Some of our case studies have a Try it live on the phone button, which shows a working website inside our page. It’s either the client’s own website or a concept site we made. The concept sites run on Vercel. Nothing loads from the website until you press the button, and none of them set a cookie when we checked. A client’s website is covered by the client’s own privacy policy.',
+      },
     ],
+    outro: 'Your browser’s settings let you clear anything the Site keeps there. The Site works the same without it, apart from forgetting your light or dark setting and your choice of eye on the Lens page.',
   },
   {
     title: '5. Who we share it with',
     intro: 'We do not sell or trade personal information. We share it only where needed to run the studio, with trusted providers who process it on our behalf, including:',
     list: [
-      'our hosting and infrastructure provider (Cloudflare), which serves the Site and provides spam protection;',
+      'our hosting and infrastructure provider (Cloudflare), which also counts visits and can check our forms for spam;',
       'our payment processor (Stripe), where you buy a product or service;',
+      'our booking provider (Cal.com), when you book a call;',
+      'the host of our concept sites (Vercel), when you open one with Try it live;',
       'our database, file storage and email providers, used to receive and manage your enquiries and files; and',
       'professional advisers or authorities where we are required or permitted by law.',
     ],
