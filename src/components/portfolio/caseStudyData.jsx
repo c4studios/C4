@@ -22,7 +22,7 @@ export const CASE_STUDIES = {
   'evidence-advisory': {
     slug: 'evidence-advisory',
     name: 'Evidence Advisory',
-    oneLiner: 'A brand-defining site for one of WA\'s leading digital-forensics firms — anchored by an interactive 3D "crime-scene reconstruction" the visitor solves by scrolling.',
+    oneLiner: 'A Perth digital-forensics firm’s site, where a smashed phone hangs among numbered evidence markers and goes back together as you scroll.',
     client: 'Evidence Advisory — Digital Forensic Experts',
     location: 'Perth, WA',
     timeline: '',
@@ -44,45 +44,63 @@ export const CASE_STUDIES = {
     brandColor: '#0B1320',
     thumbnail: '/covers/evidence-advisory.png',
 
-    overview: 'Evidence Advisory are court-trusted digital forensic investigators — they deal in admissible evidence, not assumptions. C4 Studios designed and built their new website around a single, unforgettable idea: a shattered smartphone, suspended like crime-scene evidence and tagged with yellow forensic markers, that the visitor reassembles as they scroll. As you move down the page the glass shards fly back into place, the cracks knit shut, and the screen powers on — a literal reconstruction of evidence that mirrors exactly what the firm does. It is built in WebGL with a hand-tuned, scroll-scrubbed animation, real-time lighting and a bespoke studio environment, and it is fully grabbable in 3D. Around that hero sits a complete, conversion-focused platform: founder profiles, four service lines with dedicated landing pages, an anonymised casework portfolio, an insights/articles engine and an animated FAQ — every page a statically-rendered, individually-indexable URL with structured data, per-page metadata, a sitemap and a working contact form. It is engineered on Next.js (App Router) and shipped as a static export for fast, resilient hosting; the 3D scene is performance-budgeted — a single instanced mesh for the shards, no transmissive materials and a capped device-pixel-ratio — and it degrades gracefully, so a device that cannot run WebGL gets a clean fallback hero with zero impact on the rest of the page. The result is a site that makes a forensics firm feel as precise and modern as the work it does: distinctive enough to be remembered, disciplined enough to be trusted. Its sister site, CIA Solutions, was rebuilt in the same engagement and now hands investigation enquiries straight through to it.',
+    /* Captures retaken from the live site on 9 Dec 2026 with
+       portfolio-capture/recapture.mjs, two days after the redesign went live
+       (evidence-advisory-site, tag live-2026-12-07, 332362f). The July 2026
+       frames of the earlier design are replaced, and the five ids that no
+       longer fit are retired. Words below changed only where the live site
+       or its source no longer matched them. The scene draws one instanced
+       mesh per shard shape (shard-cloud.tsx). Lenis runs only on the hero
+       lab page, which the live build leaves out. The FAQ is plain details
+       elements with no animation. */
+    overview: 'Evidence Advisory is a digital forensics practice in Perth and Joondalup, led by two senior investigators. C4 Studios designed and built its website around one idea: a smashed phone, hanging in the dark among numbered evidence markers, that the visitor puts back together by scrolling. The glass flies back into place, and the lock screen comes on with the line “Every contact leaves a trace.” It runs in WebGL with real-time lighting, and the visitor can grab the phone and turn it. In November 2026 C4 redesigned the site around that scene, and the redesign went live on 7 December 2026. The firm’s three questions now stand beside the phone where a percentage readout used to be. Phones and upright tablets show a still picture of the phone in place of the 3D scene. Around the hero sits the rest of the site: the two principals’ backgrounds, four services with a page each, five pages for clients in Perth and Joondalup, three anonymised matters, four articles, answers to common questions and a contact form. The site is built on Next.js and shipped as a static export, and every page carries its own metadata and structured data. The 3D scene keeps to a budget. It draws each of the six shard shapes as one instanced mesh and steps its resolution down when frames run slow. If a device can’t run WebGL, a faint outline of the phone stays in the hero and the rest of the page works normally. Its sister site, CIA Solutions, was rebuilt in the same engagement and hands investigation enquiries straight to it.',
 
+    /* Captions match portfolio-capture/recapture.config.mjs. The portfolio
+       card shows the cover, which is the first screen as it opens, beside
+       the first three of `screenshots`. So this list starts on the rebuilt
+       phone and doesn't show the first screen twice. The case study's own
+       gallery reads desktopScreenshots, which runs in the order of the
+       pages. */
     screenshots: [
-      { url: '/captures/evidenceadvisory-com-au/desktop/01-hero.png', caption: 'Hero — the shattered, evidence-tagged smartphone suspended in zero gravity with yellow forensic markers' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/02-hero-reconstruct.png', caption: 'Reconstructed — scrolling reassembles the phone and powers it on: "Every contact leaves a trace" (evidence integrity 100%, verified)' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/03-digital-forensics.png', caption: 'Digital Forensics — one of four individually-indexable service landing pages' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/04-ediscovery.png', caption: 'eDiscovery — dedicated service landing page' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/05-expert-witness.png', caption: 'Expert Witness — dedicated service landing page' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/06-mobile-cloud.png', caption: 'Mobile & Cloud Forensics — dedicated service landing page' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/07-insights.png', caption: 'Insights — the articles index, "Commentary from the evidence coalface"' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/08-insight-article.png', caption: 'Insight — a full long-form article page' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/02-hero-rebuilt.png', caption: 'Scrolling down puts the phone back together, and the lock screen shows the case file marked verified' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/03-services.png', caption: 'The home page sets out the four services, and each one links to a page of its own' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/05-digital-forensics.png', caption: 'Each service has its own page, with a list of what the firm delivers beside how the work is done' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/01-hero.png', caption: 'The home page opens on a smashed phone, its pieces hanging in the dark among numbered evidence markers' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/04-casework.png', caption: 'Three anonymised matters show the kind of casework the firm takes on' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/06-expertise-perth.png', caption: 'Digital Forensics in Perth is one of five pages written for clients in Perth and Joondalup, where the firm has its offices' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/07-insights.png', caption: 'The insights page lists four articles, each with its topic and reading time' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/08-insight-article.png', caption: 'An article on phone evidence opens with its date and reading time, then the title and a short summary' },
     ],
 
     desktopScreenshots: [
-      { url: '/captures/evidenceadvisory-com-au/desktop/01-hero.png', caption: 'Hero — the shattered, evidence-tagged smartphone suspended in zero gravity with yellow forensic markers' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/02-hero-reconstruct.png', caption: 'Reconstructed — scrolling reassembles the phone and powers it on: "Every contact leaves a trace" (evidence integrity 100%, verified)' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/03-digital-forensics.png', caption: 'Digital Forensics — one of four individually-indexable service landing pages' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/04-ediscovery.png', caption: 'eDiscovery — dedicated service landing page' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/05-expert-witness.png', caption: 'Expert Witness — dedicated service landing page' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/06-mobile-cloud.png', caption: 'Mobile & Cloud Forensics — dedicated service landing page' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/07-insights.png', caption: 'Insights — the articles index, "Commentary from the evidence coalface"' },
-      { url: '/captures/evidenceadvisory-com-au/desktop/08-insight-article.png', caption: 'Insight — a full long-form article page' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/01-hero.png', caption: 'The home page opens on a smashed phone, its pieces hanging in the dark among numbered evidence markers' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/02-hero-rebuilt.png', caption: 'Scrolling down puts the phone back together, and the lock screen shows the case file marked verified' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/03-services.png', caption: 'The home page sets out the four services, and each one links to a page of its own' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/04-casework.png', caption: 'Three anonymised matters show the kind of casework the firm takes on' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/05-digital-forensics.png', caption: 'Each service has its own page, with a list of what the firm delivers beside how the work is done' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/06-expertise-perth.png', caption: 'Digital Forensics in Perth is one of five pages written for clients in Perth and Joondalup, where the firm has its offices' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/07-insights.png', caption: 'The insights page lists four articles, each with its topic and reading time' },
+      { url: '/captures/evidenceadvisory-com-au/desktop/08-insight-article.png', caption: 'An article on phone evidence opens with its date and reading time, then the title and a short summary' },
     ],
 
     mobileScreenshots: [
-      { url: '/captures/evidenceadvisory-com-au/mobile/01-hero.png', caption: 'Mobile — hero with the evidence-reconstruction scene' },
-      { url: '/captures/evidenceadvisory-com-au/mobile/02-digital-forensics.png', caption: 'Mobile — a service landing page (Digital Forensics)' },
-      { url: '/captures/evidenceadvisory-com-au/mobile/03-insights.png', caption: 'Mobile — the insights index' },
-      { url: '/captures/evidenceadvisory-com-au/mobile/04-insight-article.png', caption: 'Mobile — a long-form article' },
+      { url: '/captures/evidenceadvisory-com-au/mobile/01-hero.png', caption: 'On a phone the home page shows a still picture of the phone in place of the 3D scene' },
+      { url: '/captures/evidenceadvisory-com-au/mobile/02-digital-forensics.png', caption: 'On a phone a bar to call or discuss a matter stays along the foot of the screen' },
+      { url: '/captures/evidenceadvisory-com-au/mobile/03-insights.png', caption: 'On a phone the insights page stacks each article’s title above its summary' },
+      { url: '/captures/evidenceadvisory-com-au/mobile/04-insight-article.png', caption: 'On a phone an article reads in one column under its title and summary' },
     ],
 
     delivered: [
-      'Brand-led website — design, full-stack development and deployment',
+      'Website design, development and deployment',
       'Signature interactive 3D hero — a scroll-scrubbed "evidence reconstruction" of a shattered, evidence-tagged smartphone, built in WebGL',
       'Bespoke 3D studio environment with real-time lighting and full grab-to-rotate interaction',
-      'Multi-page platform — home, experts/founders, four service landing pages, casework portfolio, insights/articles and contact',
+      'A redesign of the pages around the 3D phone in November 2026, live since 7 December 2026',
+      'A still picture of the phone for phones and upright tablets, in place of the 3D scene',
+      'A page for each of the four services',
+      'Five pages written for clients in Perth and Joondalup',
       'Anonymised casework portfolio',
       'Insights / articles engine for ongoing content and SEO',
-      'Animated FAQ',
+      'Answers to common questions on the home page, marked up as an FAQ for search engines',
       'Working contact form',
       'Full SEO foundation — per-page metadata, JSON-LD structured data, XML sitemap and individually-indexable static URLs',
       'Branded Open Graph / social share card',
@@ -90,16 +108,21 @@ export const CASE_STUDIES = {
     ],
 
     features: [
-      'Interactive 3D hero: a shattered, evidence-tagged smartphone that reassembles as you scroll — shards fly back into place, cracks knit shut and the screen powers on',
+      'Interactive 3D hero: a smashed phone among numbered evidence markers goes back together as you scroll, and its lock screen comes on',
       'Scroll-scrubbed WebGL animation with real-time lighting and a bespoke studio environment, fully grabbable in 3D',
-      'Performance-budgeted 3D scene — a single instanced mesh for all shards, no transmissive materials and a capped device-pixel-ratio',
-      'Graceful degradation — a clean fallback hero when WebGL is unavailable, with zero impact on the rest of the page',
+      'The firm’s three questions stand beside the phone, where a percentage readout used to be',
+      'On phones and upright tablets, a still picture of the phone in place of the 3D scene',
+      'Visitors who ask for less motion see the phone whole, with no scroll to rebuild it',
+      'A 3D scene kept to a budget, with one instanced mesh for each of the six shard shapes and no transmissive materials',
+      'Without WebGL, a faint outline of the phone stays in the hero and the rest of the page works as normal',
       'Four service lines, each on its own dedicated, individually-indexable landing page',
+      'Five pages written for clients in Perth and Joondalup, where the firm has its offices',
       'Founder / expert profiles for the firm\'s principals',
       'Anonymised casework portfolio',
       'Insights / articles engine to build topical authority',
-      'Animated FAQ',
+      'Answers to common questions, with FAQPage structured data',
       'Statically-rendered pages with structured data, per-page metadata and an XML sitemap',
+      'On phones, a bar to call or discuss a matter stays along the foot of the screen',
     ],
 
     stack: [
@@ -108,7 +131,6 @@ export const CASE_STUDIES = {
       'TypeScript',
       'React Three Fiber / Three.js',
       'GSAP + ScrollTrigger',
-      'Lenis (smooth scroll)',
       'Tailwind CSS',
     ],
 
@@ -119,8 +141,11 @@ export const CASE_STUDIES = {
     ],
 
     performance: [
-      'Shipped as a static export — no server runtime, for fast and resilient hosting',
-      'Performance-budgeted 3D: a single instanced mesh for all shards, no transmissive materials and a capped device-pixel-ratio',
+      'Shipped as a static export, so every page is a plain file on the host with no Node server behind it',
+      'The 3D scene draws each of the six shard shapes as one instanced mesh and uses no transmissive materials',
+      'Resolution follows a pixel budget and steps down when frames run slow',
+      'The 3D scene is its own download, fetched once the page is usable and only in windows wide enough to show it',
+      'The scene stops drawing while the hero is off screen or the tab is hidden',
       'WebGL hero degrades gracefully to a clean fallback on unsupported devices',
       'Every page statically rendered and individually indexable',
       'Scroll animation tuned for smooth frame pacing',
@@ -131,6 +156,7 @@ export const CASE_STUDIES = {
       'Turning the firm\'s craft (reconstructing evidence) into a literal, scroll-driven 3D interaction that reads instantly',
       'Keeping a heavy WebGL hero fast and resilient — performance-budgeting the scene and making it degrade cleanly when WebGL is unavailable',
       'Building a genuine SEO platform rather than a brochure — individually-indexable URLs, structured data, metadata and a sitemap around a showpiece hero',
+      'Redesigning the pages around the 3D phone while keeping the scene as it was, apart from the windows it switches on in',
     ],
 
     improvements: [

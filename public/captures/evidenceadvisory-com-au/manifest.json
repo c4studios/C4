@@ -1,0 +1,158 @@
+{
+  "version": 3,
+  "sourceUrl": "https://evidenceadvisory.com.au",
+  "slug": "evidenceadvisory-com-au",
+  "curated": true,
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "captureCount": 8,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "The home page opens on a smashed phone, its pieces hanging in the dark among numbered evidence markers",
+          "route": "/",
+          "bytes": 729518,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/01-hero.png"
+        },
+        {
+          "id": "02-hero-rebuilt",
+          "caption": "Scrolling down puts the phone back together, and the lock screen shows the case file marked verified",
+          "route": "/",
+          "bytes": 588183,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/02-hero-rebuilt.png"
+        },
+        {
+          "id": "03-services",
+          "caption": "The home page sets out the four services, and each one links to a page of its own",
+          "route": "/",
+          "bytes": 109672,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/03-services.png"
+        },
+        {
+          "id": "04-casework",
+          "caption": "Three anonymised matters show the kind of casework the firm takes on",
+          "route": "/",
+          "bytes": 109077,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/04-casework.png"
+        },
+        {
+          "id": "05-digital-forensics",
+          "caption": "Each service has its own page, with a list of what the firm delivers beside how the work is done",
+          "route": "/services/digital-forensics/",
+          "bytes": 157315,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/05-digital-forensics.png"
+        },
+        {
+          "id": "06-expertise-perth",
+          "caption": "Digital Forensics in Perth is one of five pages written for clients in Perth and Joondalup, where the firm has its offices",
+          "route": "/expertise/digital-forensics-perth/",
+          "bytes": 167465,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/06-expertise-perth.png"
+        },
+        {
+          "id": "07-insights",
+          "caption": "The insights page lists four articles, each with its topic and reading time",
+          "route": "/insights/",
+          "bytes": 146998,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/07-insights.png"
+        },
+        {
+          "id": "08-insight-article",
+          "caption": "An article on phone evidence opens with its date and reading time above a short summary",
+          "route": "/insights/chain-of-custody-phone-evidence/",
+          "bytes": 140204,
+          "dimensions": {
+            "width": 1440,
+            "height": 900
+          },
+          "filePath": "desktop/08-insight-article.png"
+        }
+      ]
+    },
+    "mobile": {
+      "viewport": {
+        "width": 430,
+        "height": 932
+      },
+      "captureCount": 4,
+      "captures": [
+        {
+          "id": "01-hero",
+          "caption": "On a phone the home page shows a still picture of the phone in place of the 3D scene",
+          "route": "/",
+          "bytes": 597821,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/01-hero.png"
+        },
+        {
+          "id": "02-digital-forensics",
+          "caption": "On a phone a bar to call or discuss a matter stays along the foot of the screen",
+          "route": "/services/digital-forensics/",
+          "bytes": 212995,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/02-digital-forensics.png"
+        },
+        {
+          "id": "03-insights",
+          "caption": "On a phone the insights page stacks each article’s title above its summary",
+          "route": "/insights/",
+          "bytes": 186352,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/03-insights.png"
+        },
+        {
+          "id": "04-insight-article",
+          "caption": "On a phone an article reads in one column under its title and summary",
+          "route": "/insights/chain-of-custody-phone-evidence/",
+          "bytes": 223993,
+          "dimensions": {
+            "width": 860,
+            "height": 1864
+          },
+          "filePath": "mobile/04-insight-article.png"
+        }
+      ]
+    }
+  }
+}

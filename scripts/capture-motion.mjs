@@ -102,6 +102,13 @@ const SITES = {
     folder: 'evidenceadvisory-com-au',
     /* The WebGL phone in the hero turntables after 2.5 s idle, by a fixed step per frame. */
     freeze: true,
+    /* 9 Dec 2026, the redesign live since 7 Dec: the pinned hero keeps an empty
+       screen of runway under it for the scroll that rebuilds the phone. The
+       strips hide it, so they run straight from the hero to the services. The
+       clip still plays it. The home page's contact form posts to a PHP mail
+       handler, so getOnly refuses anything that could send it. */
+    stripCss: '#hero-pin-space { display: none !important; }',
+    getOnly: true,
     before: { ts: '20260610215446', url: 'https://evidenceadvisory.com.au/' }, /* the old WordPress site, last capture before C4 */
   },
   'cia-solutions': {

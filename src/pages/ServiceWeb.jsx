@@ -87,7 +87,9 @@ import '../components/web-arm/web-arm.css';
    banners declined, floating widgets hidden; DS Racing stitched so its
    history photos stay in), then reduced for the screens: desktop 1440 ->
    960 wide (six screens of the page), phone 390 @2x -> 400 wide (seven
-   screens). AVIF first, WebP behind it. */
+   screens). AVIF first, WebP behind it. DS Racing's and Sharp's were shot
+   again on 5 Dec 2026, and Evidence Advisory's on 9 Dec 2026, two days
+   after its redesign went live. */
 import dsrDAvif from '../components/web-arm/assets/wk-dsr-d.avif';
 import dsrD from '../components/web-arm/assets/wk-dsr-d.webp';
 import dsrMAvif from '../components/web-arm/assets/wk-dsr-m.avif';

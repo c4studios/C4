@@ -50,6 +50,14 @@
  *                      the list. Every other frame and its manifest entry stay
  *                      as they were. For a change that touched a few screens,
  *                      such as Tidy Gardens' prices on 4 Dec 2026.
+ *
+ * And (9 Dec 2026):
+ *   cover: { ..., action }
+ *                      runs before the cover is shot, as a target's action does
+ *                      before its frame. Evidence Advisory's 3D phone arrives
+ *                      in pieces and goes back together as the page is
+ *                      scrolled, so the run to the foot of the page leaves it
+ *                      whole. Its cover reloads the page and waits instead.
  */
 import path from 'node:path';
 import fs from 'node:fs/promises';
@@ -205,7 +213,7 @@ async function loadPage(page, url, settle) {
 
 /** The first screen at the cover's own size, into public/covers/. */
 async function runCover(browser) {
-  const { file, width, height, route = '/', settle } = cfg.cover;
+  const { file, width, height, route = '/', settle, action } = cfg.cover;
   console.log(`\n=== COVER (${width}x${height}) ===`);
   const context = await openContext(browser, 'desktop', { width, height });
   const page = await context.newPage();
@@ -214,6 +222,7 @@ async function runCover(browser) {
     await loadPage(page, `${cfg.site}${route}`, settle);
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(900);
+    if (action) await action(page).catch((e) => console.warn(`    cover action: ${e.message}`));
     await dismissOverlays(page);
     await page.screenshot({ path: filePath, type: 'png' });
     const v = await validatePng(filePath);
