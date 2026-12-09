@@ -46,7 +46,7 @@
         },
         {
           "id": "04-contact",
-          "caption": "The contact page sets the enquiry form beside the phone numbers and email address",
+          "caption": "The contact page sets the enquiry form beside the phone number and email address",
           "route": "/contact/",
           "bytes": 84777,
           "dimensions": {

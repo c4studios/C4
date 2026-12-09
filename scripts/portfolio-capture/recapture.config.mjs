@@ -109,11 +109,12 @@ const scrollToY = (y) => async (page) => {
 
 /* Evidence Advisory's home page opens on a 3D phone in pieces, which go back
    together as the reader scrolls through the pinned first screen. If the 3D
-   scene fails, the site shows "This page couldn't load" instead: eaCheck
-   stops the frame with a warning in the log, and that frame is not kept. */
+   scene fails, the site shows "This page couldn't load" instead. eaCheck then
+   fails the frame: the run logs FAIL and writes no picture, so the last good
+   one stays (discardFrame in recapture.mjs). */
 const eaCheck = async (page) => {
   const failed = await page.evaluate(() => /this page couldn.t load/i.test(document.body.innerText));
-  if (failed) throw new Error('Evidence Advisory showed "This page couldn\'t load"');
+  if (failed) throw Object.assign(new Error('Evidence Advisory showed "This page couldn\'t load"'), { discardFrame: true });
 };
 /* The capture's run to the foot of the page leaves the phone whole, so the
    arrival frame reloads the page and waits, without scrolling, for the pieces
@@ -971,14 +972,15 @@ export const CONFIGS = {
          edge in the gap under that heading (measured on the live page). */
       { id: '02-training', route: '/training/', desktopOnly: true, action: scrollToY(24), caption: 'The training page says who teaches the courses and where they run' },
       { id: '03-lab-builds', route: '/lab-builds/', desktopOnly: true, caption: 'The lab builds page counts seven laboratories delivered across three continents' },
-      { id: '04-contact', route: '/contact/', desktopOnly: true, caption: 'The contact page sets the enquiry form beside the phone numbers and email address' },
+      { id: '04-contact', route: '/contact/', desktopOnly: true, caption: 'The contact page sets the enquiry form beside the phone number and email address' },
       { id: '01-hero', route: '/', mobileOnly: true, caption: 'On a phone the course photo sits under the opening lines' },
       { id: '02-training', route: '/training/', mobileOnly: true, caption: 'On a phone the training page opens with where courses run and how many can join remotely' },
       /* At the top of the page the phone's bottom edge cuts the 7 in half.
-         56px down, only white space above the menu bar has gone and the edge
-         falls in the gap under Laboratories delivered (measured on the live
-         page). The two phone frames above end on a photo with no words cut,
-         as no scroll keeps both their top and their bottom whole. */
+         56px down the edge falls in the gap under Laboratories delivered
+         (measured on the live page), and the logo row above the menu bar has
+         gone off the top. No scroll keeps both the logo and the 7 whole, and
+         the other two phone frames show the logo. Those two end on a photo
+         with no words cut, so they stay at the top of the page. */
       { id: '03-lab-builds', route: '/lab-builds/', mobileOnly: true, action: scrollToY(56), caption: 'On a phone the lab builds page opens on a photo of a forensic laboratory’s sign' },
     ],
   },

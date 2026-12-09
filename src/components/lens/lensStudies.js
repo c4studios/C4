@@ -175,15 +175,17 @@ export const EA = {
   place: 'Perth, WA',
   site: { href: 'https://evidenceadvisory.com.au', label: 'evidenceadvisory.com.au' },
   caseStudy: '/CaseStudy/evidence-advisory',
-  made: 'The animation at the top of their home page. As you scroll, a phone breaks apart and the pieces come back together.',
+  /* Retaken 9 Dec 2026 from the redesign live since 7 Dec (scripts/lens-work.mjs,
+     job ea-phone). The 9 Oct take showed the earlier design. */
+  made: 'The animation at the top of their home page. The phone starts in pieces among numbered evidence markers, and scrolling puts it back together.',
   runs: 'On the home page at {site}.',
-  fits: 'Phones are what this firm examines for court, and the first thing you see is one coming back together.',
+  fits: 'Phones are what this firm examines for court, and the first thing you see is one in pieces.',
   label: [
     { k: 'Item', v: 'Home page animation' },
     { k: 'Found at', v: 'evidenceadvisory.com.au' },
-    { k: 'Recorded', v: '9 Oct 2026, live site' },
+    { k: 'Recorded', v: '9 Dec 2026, live site' },
   ],
-  clip: clip('ea-phone', 'the Evidence Advisory home page animation', 1.2, 9.5, [1280, 800], [640, 800]),
+  clip: clip('ea-phone', 'the Evidence Advisory home page animation', 1.2, 12, [1280, 800], [640, 800]),
 };
 
 export const TIDY = {
@@ -259,12 +261,13 @@ export const WORK_SITE = [EA, TIDY, BRADY, GROVERZ, ROCKS];
    cut and its poster. */
 const iso = (s) => `PT${Math.round(s)}S`;
 const lead = (c) => c.cuts[0];
-const video = (c, name, description) => ({
+/* uploadDate: the day the clip was recorded and cut. A clip retaken later passes its own. */
+const video = (c, name, description, uploadDate = '2026-10-09') => ({
   name,
   description,
   thumbnailUrl: lead(c).poster,
   contentUrl: lead(c).src,
-  uploadDate: '2026-10-09',
+  uploadDate,
   duration: iso(c.duration),
 });
 
@@ -288,7 +291,8 @@ export const WORK_VIDEOS = [
   video(DSR.tacho.clip, 'DS Racing Karts tachometer',
     'A recording of the tachometer on the DS Racing Karts home page, which revs as the visitor scrolls. Built by C4 Studios.'),
   video(EA.clip, 'Evidence Advisory home page animation',
-    'A recording of the scroll animation C4 Studios built for the Evidence Advisory home page, where a phone breaks apart and comes back together.'),
+    'A recording of the scroll animation C4 Studios built for the Evidence Advisory home page, where a phone in pieces comes back together as the visitor scrolls.',
+    '2026-12-09'),
   video(TIDY.stakes[0].clip, 'Tidy Gardens: the vine',
     'A recording of the vine that grows down the margin of the Tidy Gardens home page as the visitor scrolls. Built by C4 Studios.'),
   video(TIDY.stakes[1].clip, 'Tidy Gardens: the poly pipe',

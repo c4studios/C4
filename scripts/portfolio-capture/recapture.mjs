@@ -37,11 +37,14 @@
  * And (7 Dec 2026):
  *   getOnly: true      refuses every request that isn't a GET or a HEAD, from
  *                      the page and from every frame in it, and blocks service
- *                      workers so none can go round the refusal. For a live
+ *                      workers so none can go round the refusal. Since 9 Dec
+ *                      2026 it also closes every WebSocket. For a live
  *                      form or price guide that emails its owner (Tidy
- *                      Gardens' Quotr guide, and quotr.us itself): nothing
- *                      can be sent, whatever a target's action presses. The
- *                      run ends by listing what it refused.
+ *                      Gardens' Quotr guide, and quotr.us itself): a form
+ *                      that posts can't be sent, whatever a target's action
+ *                      presses. A GET still goes through with whatever is in
+ *                      its address, so a form that submits by GET isn't
+ *                      covered. The run ends by listing what it refused.
  *
  * And one flag (5 Dec 2026):
  *   --only id,id[,cover]
@@ -191,6 +194,11 @@ async function openContext(browser, kind, vp) {
       refused.push(`${method} ${route.request().url()}`);
       return route.abort();
     });
+    /* A WebSocket doesn't pass through context.route, so it is closed before it reaches the server. */
+    await context.routeWebSocket(/.*/, (ws) => {
+      refused.push(`WebSocket ${ws.url()}`);
+      ws.close();
+    });
   }
   /* cfg.storage seeds the site's own saved answers before its scripts run (e.g. an age
      gate). A target can opt out for one load by setting sessionStorage 'cm-no-seed'. */
@@ -222,7 +230,8 @@ async function runCover(browser) {
     await loadPage(page, `${cfg.site}${route}`, settle);
     await page.evaluate(() => scrollTo(0, 0));
     await page.waitForTimeout(900);
-    if (action) await action(page).catch((e) => console.warn(`    cover action: ${e.message}`));
+    /* An action that throws with discardFrame set (eaCheck) fails the cover, so the last good one stays on disk. */
+    if (action) await action(page).catch((e) => { if (e.discardFrame) throw e; console.warn(`    cover action: ${e.message}`); });
     await dismissOverlays(page);
     await page.screenshot({ path: filePath, type: 'png' });
     const v = await validatePng(filePath);
@@ -267,7 +276,8 @@ async function runDevice(browser, kind, vp) {
       }
       await page.waitForTimeout(900);
 
-      if (t.action) await t.action(page).catch((e) => console.warn(`    action: ${e.message}`));
+      /* An action that throws with discardFrame set (eaCheck) fails the frame: no picture is written, so the last good one stays. */
+      if (t.action) await t.action(page).catch((e) => { if (e.discardFrame) throw e; console.warn(`    action: ${e.message}`); });
       await dismissOverlays(page);
 
       const filePath = path.join(deviceDir, `${t.id}.png`);

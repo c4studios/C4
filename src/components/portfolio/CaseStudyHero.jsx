@@ -150,7 +150,7 @@ export default function CaseStudyHero({ study }) {
           >
             <WebpImg
               src={study.cover}
-              alt={`${study.name} logo`}
+              alt={study.coverAlt || `${study.name} logo`}
               sizes={coverSizes(study.cover)}
               priority
               className="max-h-[50%] max-w-[50%] object-contain"

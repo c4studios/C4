@@ -41,6 +41,9 @@ export const CASE_STUDIES = {
     budgetOrder: 7,
 
     cover: '/covers/evidence-advisory.png',
+    /* The cover is the home page's first screen, so it doesn't take the
+       default "logo" alt text (Portfolio.jsx, CaseStudyHero.jsx). */
+    coverAlt: 'The Evidence Advisory home page, with a smashed phone hanging among numbered evidence markers',
     brandColor: '#0B1320',
     thumbnail: '/covers/evidence-advisory.png',
 
@@ -91,7 +94,7 @@ export const CASE_STUDIES = {
     ],
 
     delivered: [
-      'Website design, development and deployment',
+      'Design and build of the website',
       'Signature interactive 3D hero — a scroll-scrubbed "evidence reconstruction" of a shattered, evidence-tagged smartphone, built in WebGL',
       'Bespoke 3D studio environment with real-time lighting and full grab-to-rotate interaction',
       'A redesign of the pages around the 3D phone in November 2026, live since 7 December 2026',
@@ -188,6 +191,7 @@ export const CASE_STUDIES = {
     budgetOrder: 1,
 
     cover: '/covers/cia-solutions.png',
+    coverAlt: 'The CIA Solutions home page, with a photo of a course in progress',
     brandColor: '#0B1A33',
     thumbnail: '/captures/ciasolutions-com-au/desktop/01-hero.png',
 
@@ -199,7 +203,7 @@ export const CASE_STUDIES = {
        witness addresses now redirect to Evidence Advisory's expert witness
        page (curl -sI, 9 Dec 2026), so that improvement came out. The live
        pages are 6,651 to 10,398 bytes. */
-    overview: 'CIA Solutions has taught digital forensics since 1996 and builds working forensic laboratories for agencies around the world. Its website had grown to six pages, and four of them covered the same services as Evidence Advisory, the sister firm C4 was already being paid to promote. The two sites were competing for one set of searches, and the older domain usually won them. C4 rebuilt CIA Solutions around three doors on the home page. Two lead to its own training and lab builds, and the third hands investigation work straight over to Evidence Advisory. The old service URLs now redirect to the matching Evidence Advisory pages, so anyone who finds an old address lands on the firm that does that work. The site is four pages of hand-written HTML and one stylesheet, with a PHP handler for the contact form. There is no framework or build step, and no CMS to keep patched. C4 redesigned the pages in November 2026, and the new design went live on 7 December 2026. The domain and mailboxes moved with the site onto Evidence Advisory’s hosting account, so the second hosting plan was no longer needed.',
+    overview: 'CIA Solutions has taught digital forensics since 1996 and builds working forensic laboratories for agencies around the world. Its old website had several pages covering the same services as Evidence Advisory, the sister firm C4 was already being paid to promote. The two sites were competing for one set of searches, and the older domain usually won them. C4 rebuilt CIA Solutions around three doors on the home page. Two lead to its own training and lab builds, and the third hands investigation work straight over to Evidence Advisory. The old service URLs now redirect to the matching Evidence Advisory pages, so anyone who finds an old address lands on the firm that does that work. The site is four pages of hand-written HTML and one stylesheet, with a PHP handler for the contact form. There is no framework or build step, and no CMS to keep patched. C4 redesigned the pages in November 2026, and the new design went live on 7 December 2026. The domain and mailboxes moved with the site onto Evidence Advisory’s hosting account, so the second hosting plan was no longer needed.',
 
     /* Captions match portfolio-capture/recapture.config.mjs. The portfolio
        card shows the cover, which is the home page's first screen, beside
@@ -209,7 +213,7 @@ export const CASE_STUDIES = {
     screenshots: [
       { url: '/captures/ciasolutions-com-au/desktop/02-training.png', caption: 'The training page says who teaches the courses and where they run' },
       { url: '/captures/ciasolutions-com-au/desktop/03-lab-builds.png', caption: 'The lab builds page counts seven laboratories delivered across three continents' },
-      { url: '/captures/ciasolutions-com-au/desktop/04-contact.png', caption: 'The contact page sets the enquiry form beside the phone numbers and email address' },
+      { url: '/captures/ciasolutions-com-au/desktop/04-contact.png', caption: 'The contact page sets the enquiry form beside the phone number and email address' },
       { url: '/captures/ciasolutions-com-au/desktop/01-hero.png', caption: 'The home page opens with the year the practice began and a photo of a course in progress' },
     ],
 
@@ -217,7 +221,7 @@ export const CASE_STUDIES = {
       { url: '/captures/ciasolutions-com-au/desktop/01-hero.png', caption: 'The home page opens with the year the practice began and a photo of a course in progress' },
       { url: '/captures/ciasolutions-com-au/desktop/02-training.png', caption: 'The training page says who teaches the courses and where they run' },
       { url: '/captures/ciasolutions-com-au/desktop/03-lab-builds.png', caption: 'The lab builds page counts seven laboratories delivered across three continents' },
-      { url: '/captures/ciasolutions-com-au/desktop/04-contact.png', caption: 'The contact page sets the enquiry form beside the phone numbers and email address' },
+      { url: '/captures/ciasolutions-com-au/desktop/04-contact.png', caption: 'The contact page sets the enquiry form beside the phone number and email address' },
     ],
 
     mobileScreenshots: [
@@ -242,7 +246,7 @@ export const CASE_STUDIES = {
       'Investigation enquiries handed straight to Evidence Advisory',
       'Old service URLs 301 to the matching Evidence Advisory service pages',
       'Hand-written HTML and CSS — no framework, no build step, no CMS',
-      'Each page is between 6.7 and 10.4 KB of HTML',
+      'Each of the four pages is between 6.7 and 10.4 KB of HTML',
       'Structured data and metadata on every page',
     ],
 
@@ -259,14 +263,14 @@ export const CASE_STUDIES = {
     ],
 
     performance: [
-      'No framework and no build step. Each page is a single hand-written HTML file of 6.7 to 10.4 KB',
+      'No framework and no build step. Each of the four pages is a single hand-written HTML file of 6.7 to 10.4 KB',
       'Two fonts and one stylesheet, with no client-side rendering to wait on',
       'Runs on the sister firm\'s existing hosting rather than a second plan',
     ],
 
     challenges: [
-      'Two sister businesses competing for the same searches, where the older, stronger domain was the one being cannibalised',
-      'Keeping the old pages’ search history working after a rebuild, rather than resetting it',
+      'Two sister businesses competing for the same searches, where the older domain kept outranking the firm that does the investigation work',
+      'Keeping the old pages’ search history working after the rebuild',
       'Moving a live domain, site and mailboxes onto another account without interrupting mail',
       'Rewriting the training and credential claims carefully, given CIA’s founder is also a principal of Evidence Advisory, which handles the expert witness work',
     ],
@@ -2371,6 +2375,7 @@ export const CASE_STUDIES = {
        portfolio-capture/recapture.mjs with the captures. brandColor is the
        sign's brown strip (brown-strip in the Tidy repo's lib/theme.ts). */
     cover: '/covers/tidy-gardens-australia.png',
+    coverAlt: 'The Tidy Gardens Australia home page, with a before and after photo of a back garden',
     brandColor: '#5F4330',
     thumbnail: '/captures/tidygardens-com-au/desktop/01-hero.png',
     /* Straight apostrophe: photoCredit is set in B612 Mono. */

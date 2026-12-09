@@ -92,9 +92,13 @@ const MOBILE_UA = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (
  *   rewindTo                seconds a finished hero video is rewound to for the clip, where the
  *                           site starts it past 0 (default 0)
  *   getOnly                 true refuses every request that isn't a GET or a HEAD, from the page
- *                           and every frame in it, and blocks service workers so none can go round
- *                           the refusal (as in portfolio-capture/recapture.mjs). For a live site
- *                           whose forms or guides email their owner (quotr.us, 7 Dec 2026)
+ *                           and every frame in it, blocks service workers so none can go round
+ *                           the refusal, and closes every WebSocket (as in
+ *                           portfolio-capture/recapture.mjs). For a live site whose forms or
+ *                           guides email their owner (quotr.us, 7 Dec 2026)
+ *   clipFresh               ms. After the priming scroll, the clip loads the page again and waits
+ *                           this long before its first frame, for a hero the priming scroll leaves
+ *                           changed. The images the clip passes are cached by then.
  */
 const SITES = {
   'evidence-advisory': {
@@ -106,9 +110,15 @@ const SITES = {
        screen of runway under it for the scroll that rebuilds the phone. The
        strips hide it, so they run straight from the hero to the services. The
        clip still plays it. The home page's contact form posts to a PHP mail
-       handler, so getOnly refuses anything that could send it. */
+       handler, so getOnly refuses anything that could send it.
+       Once a scroll has put the phone back together it stays whole, so after
+       the priming scroll the clip opened on a whole phone and never showed the
+       pieces (found by review, 9 Dec 2026). clipFresh loads the page again and
+       waits for the pieces to settle where they first hang, as the cover does
+       (eaArrival in portfolio-capture/recapture.config.mjs). */
     stripCss: '#hero-pin-space { display: none !important; }',
     getOnly: true,
+    clipFresh: 8000,
     before: { ts: '20260610215446', url: 'https://evidenceadvisory.com.au/' }, /* the old WordPress site, last capture before C4 */
   },
   'cia-solutions': {
@@ -287,6 +297,11 @@ async function newPage(browser, device, { clock = false, storage = null, block =
       if (method === 'GET' || method === 'HEAD') return route.fallback();
       console.log(`refused ${method} ${route.request().url()}`);
       return route.abort();
+    });
+    /* A WebSocket doesn't pass through ctx.route, so it is closed before it reaches the server. */
+    await ctx.routeWebSocket(/.*/, (ws) => {
+      console.log(`refused WebSocket ${ws.url()}`);
+      ws.close();
     });
   }
   if (clock) await ctx.clock.install();
@@ -578,6 +593,13 @@ async function captureClip(browser, slug, site, dir, tmp) {
     const travelMax = Math.round(CLIP.height * CLIP.travel);
     await primePage(page, slug, site, travelMax + CLIP.height, { keep: site.keepInClip || [] });
     await declineCookies(page, slug);
+    if (site.clipFresh) {
+      /* site.clipFresh: start from a fresh load, for a hero the priming scroll leaves changed. */
+      await load(page, { ...site, settle: site.clipFresh }, slug);
+      await declineCookies(page, slug);
+      const floating = await markFloating(page, site.keepInClip || []);
+      log(slug, `clip: loaded again and waited ${site.clipFresh} ms${floating.length ? `, hid floating: ${floating.join(' | ')}` : ''}`);
+    }
     const H = await docHeight(page);
     const travel = Math.min(travelMax, H - CLIP.height);
     await page.waitForTimeout(800);
