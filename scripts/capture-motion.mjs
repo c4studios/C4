@@ -171,8 +171,15 @@ const SITES = {
     folder: 'tidygardens-com-au',
     /* The vine in the left gutter is fixed to the screen and grows with scroll progress, so the strip
        shows only its first sprig. Stitching was tried: it invents a page-long vine, with breaks.
-       Re-shot 28 Nov 2026 from the refurbished site; Mark's Vercel Web Analytics is blocked. */
+       Re-shot 28 Nov 2026 from the refurbished site; Mark's Vercel Web Analytics is blocked.
+       Mark's Quotr price guide went in under the price board on 6 Dec 2026 (Tidy repo b238a82),
+       after these strips were shot on 5 Dec. A re-shoot on 9 Dec showed the guide as a blank box,
+       because a full-page shot doesn't paint its cross-origin frame. So the 5 Dec strips stay until
+       the guide's custom look goes live (brain row 956), and the re-shoot then needs the guide
+       painted, for example with site isolation off. The guide emails Mark, so getOnly refuses
+       anything that could send it. */
     block: [/\/_vercel\/(insights|speed-insights)\//],
+    getOnly: true,
     before: { ts: '20251105164937', url: 'http://tidygardens.com.au/' },
   },
   'brady-electrical': {

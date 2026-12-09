@@ -1355,7 +1355,7 @@ export const CASE_STUDIES = {
       'Appointment-only modal system — triggered from Footer address click, "private residential property" warning, Contact Us / Got It action buttons, backdrop blur dismiss',
       '"Shop by category" homepage tiles, each with a photo of a part or an SVG icon where the category has no photo, linking to that category',
       'In stock now on the homepage — six parts that are on the shelf and have a photo of their own',
-      'History section — 10 photos with their captions set as large prints in pairs, a red line down the side that draws with the scroll, and each print opening larger',
+      'History section — 10 captioned entries along a red line that draws as you scroll, nine of them with a photo you can open larger',
       'Mobile-responsive hamburger navigation with slide-down overlay, body scroll lock, and cart icon with product count badge',
       'C4 Studios animated credit badge — the C4 mark animated with GSAP, in the footer',
       'Facebook social integration link',
@@ -2464,8 +2464,8 @@ export const CASE_STUDIES = {
     ],
 
     stack: [
-      'Next.js 14 (App Router)',
-      'React 18',
+      'Next.js 16 (App Router)',
+      'React 19',
       'TypeScript',
       'Tailwind CSS 3, with the sign’s colours as the only palette',
       'GSAP 3 and ScrollTrigger for the margin motifs',
