@@ -21,7 +21,13 @@
  * screenshot, whose caption describes the page as it was shot. On 15 Oct 2026
  * the HVN, DS Racing, Sharp, Aqua-Safe, Evidence Advisory and Groverz tiles
  * were refreshed this way from 1440x900 captures taken with installed Chrome,
- * cookie banners declined and floating widgets hidden.
+ * cookie banners declined and floating widgets hidden. On 10 Dec 2026 the
+ * Brady Electrical, Transform Fremantle, GoCC and People Power tiles were
+ * refreshed the same way. Brady's and Fremantle's sites had changed since
+ * their tiles were made. People Power's intro now shows its new logo. GoCC's
+ * tile had been cut 1200x467 from a frame without the header, so the 5:4 card
+ * blew up its middle.
+ * The captures are kept in C4-Internal/ops/design-proof/2026-12-10/serviceweb-tiles/captures.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, statSync } from 'node:fs';
