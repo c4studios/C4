@@ -36,17 +36,17 @@
   },
   "cia-solutions": {
     "liveUrl": "https://ciasolutions.com.au/",
-    "capturedOn": "2026-10-02",
+    "capturedOn": "2026-12-09",
     "scroll": {
       "desktop": {
         "src": "/captures/ciasolutions-com-au/motion/scroll-desktop.webp",
         "w": 1440,
-        "h": 2003
+        "h": 2231
       },
       "mobile": {
         "src": "/captures/ciasolutions-com-au/motion/scroll-mobile.webp",
         "w": 560,
-        "h": 4832
+        "h": 5610
       }
     },
     "play": {

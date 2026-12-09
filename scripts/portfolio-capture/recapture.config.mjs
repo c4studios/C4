@@ -949,4 +949,37 @@ export const CONFIGS = {
       { id: '04-insight-article', route: '/insights/chain-of-custody-phone-evidence/', mobileOnly: true, caption: 'On a phone an article reads in one column under its title and summary' },
     ],
   },
+
+  // CIA Solutions, first shot with this script on 9 Dec 2026, two days after
+  // its redesign went live (7 Dec 2026: the menu bar is navy now, and the home
+  // page opens on a photo of a course in progress, with the doors set out as
+  // rows below it). Every frame before this was a September 2026 capture of
+  // the old design (commit 6c956080), and each one is replaced. The contact
+  // form posts to a PHP mail handler, so getOnly refuses anything that could
+  // send it, and nothing is typed into it. The site loads no analytics on
+  // 9 Dec 2026, and the block list is there in case it ever does. Captions
+  // match caseStudyData.jsx.
+  'ciasolutions-com-au': {
+    site: 'https://ciasolutions.com.au',
+    getOnly: true,
+    block: [/google-analytics\.com|googletagmanager\.com|\/cdn-cgi\/rum|cloudflareinsights\.com/],
+    cover: { file: 'cia-solutions.png', width: 1200, height: 630 },
+    targets: [
+      { id: '01-hero', route: '/', desktopOnly: true, caption: 'The home page opens with the year the practice began and a photo of a course in progress' },
+      /* At the top of the page the laptop's bottom edge cuts through What we
+         teach. Scrolling 24px takes only white space off the top and puts the
+         edge in the gap under that heading (measured on the live page). */
+      { id: '02-training', route: '/training/', desktopOnly: true, action: scrollToY(24), caption: 'The training page says who teaches the courses and where they run' },
+      { id: '03-lab-builds', route: '/lab-builds/', desktopOnly: true, caption: 'The lab builds page counts seven laboratories delivered across three continents' },
+      { id: '04-contact', route: '/contact/', desktopOnly: true, caption: 'The contact page sets the enquiry form beside the phone numbers and email address' },
+      { id: '01-hero', route: '/', mobileOnly: true, caption: 'On a phone the course photo sits under the opening lines' },
+      { id: '02-training', route: '/training/', mobileOnly: true, caption: 'On a phone the training page opens with where courses run and how many can join remotely' },
+      /* At the top of the page the phone's bottom edge cuts the 7 in half.
+         56px down, only white space above the menu bar has gone and the edge
+         falls in the gap under Laboratories delivered (measured on the live
+         page). The two phone frames above end on a photo with no words cut,
+         as no scroll keeps both their top and their bottom whole. */
+      { id: '03-lab-builds', route: '/lab-builds/', mobileOnly: true, action: scrollToY(56), caption: 'On a phone the lab builds page opens on a photo of a forensic laboratory’s sign' },
+    ],
+  },
 };

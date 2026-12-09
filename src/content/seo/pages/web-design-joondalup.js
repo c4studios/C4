@@ -45,7 +45,7 @@ export default {
       heading: 'Sites we’ve built in Joondalup and Neerabup',
       cases: [
         { name: 'Brady Electrical', tag: 'Neerabup', summary: 'An electrician working out of Neerabup. The home page opens on a diagram of the Perth metro, with feeders running out from the depot to each suburb Brady covers, so it doubles as the service-area map.', href: '/CaseStudy/brady-electrical' },
-        { name: 'CIA Solutions', tag: 'Joondalup', summary: 'A Joondalup practice that has taught digital forensics since 1996 and builds forensic labs. We rebuilt the site as three doors, with investigation enquiries handed to its sister firm, and kept each page to about 8 KB of hand-written HTML, so it opens quickly on a phone in a classroom.', href: '/CaseStudy/cia-solutions' },
+        { name: 'CIA Solutions', tag: 'Joondalup', summary: 'A Joondalup practice that has taught digital forensics since 1996 and builds forensic labs. We rebuilt the site as three doors, with investigation enquiries handed to its sister firm, and kept each page under 11 KB of hand-written HTML.', href: '/CaseStudy/cia-solutions' },
       ],
     },
     {

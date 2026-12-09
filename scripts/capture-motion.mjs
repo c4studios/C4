@@ -114,6 +114,9 @@ const SITES = {
   'cia-solutions': {
     url: 'https://ciasolutions.com.au',
     folder: 'ciasolutions-com-au',
+    /* 9 Dec 2026: the contact form posts to a PHP mail handler, so getOnly
+       refuses anything that could send it. */
+    getOnly: true,
     before: { ts: '20251130080838', url: 'http://ciasolutions.com.au/' },
   },
   /* No before for Fremantle, Hakea, Sharp or HVN: the archive holds no 200 captures of those domains. */
