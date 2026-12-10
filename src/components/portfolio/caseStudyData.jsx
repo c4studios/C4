@@ -3849,7 +3849,7 @@ export const CASE_STUDIES = {
     location: '',
     timeline: 'Final files in October 2026',
     budget: '',
-    role: 'Solo (redraw, files, guide)',
+    role: 'Solo (redraw, compact and embroidery cuts, files, guide)',
     liveUrl: '',
     year: '2026',
     category: 'logo_design',
@@ -3863,9 +3863,9 @@ export const CASE_STUDIES = {
     backdropStyle: { backgroundColor: '#17191C' },
     shareImage: '/covers/next-gen-water-systems-logo-share.jpg',
     thumbnail: '/captures/next-gen-water-systems-logo/versions/01-full-charcoal.png',
-    sectionTitles: { screenshots: 'Every version we handed over', features: 'The colours the files use' },
+    sectionTitles: { screenshots: 'The three main versions in each colour', features: 'The colours the files use' },
 
-    overview: 'Next Gen Water Systems sells a whole-house water filter system. The business already had a logo, and the job was to redraw it as vector so it stays sharp at any size. NEXT GEN is custom lettering rather than a font. WATER SYSTEMS and the tagline are set in Hanken Grotesk and turned into shapes, so nobody needs the font to use the files. There are three versions. The full logo has the rule and the tagline, for signs and anywhere with room. The compact logo keeps NEXT GEN and WATER SYSTEMS for small spaces like a website header. The embroidery version is the compact layout with a heavier second line, for shirts and caps. Each one comes in charcoal, black and white. The final files went over in October 2026 as SVG, PDF and PNG, with a two-page guide.',
+    overview: 'Next Gen Water Systems sells a whole-house water filter system. The business already had a logo, and the job was to redraw it as vector so it stays sharp at any size. NEXT GEN is custom lettering. WATER SYSTEMS and the tagline are set in Hanken Grotesk and turned into shapes, so nobody needs the font to use the files. There are three versions. The full logo has the rule and the tagline, for signs and anywhere with room. The compact logo keeps NEXT GEN and WATER SYSTEMS for small spaces like a website header. The embroidery version is the compact layout with a heavier second line, for shirts and caps. Each one comes in charcoal, black and white. The final files went over in October 2026 as SVG, PDF and PNG, with a two-page guide.',
 
     screenshots: [
       { url: '/captures/next-gen-water-systems-logo/versions/01-full-charcoal.png', caption: 'The full logo in charcoal, on white' },
@@ -3988,8 +3988,8 @@ export const CASE_STUDIES = {
   /* TDazzzle Collective: the go-ahead was 21 Oct 2026 and the final files
      went over in November 2026 (the read-me: "Final artwork, November
      2026"). The pack holds 122 files and the read-me. The gift box and
-     pouch files hadn't been made when it went, so they aren't claimed. The
-     wording on how the marks were drawn matches the ring on /logo-design. */
+     pouch files hadn't been made when it went, so they aren't claimed.
+     Neither this study nor the ring on /logo-design says who drew the marks. */
   'tdazzzle-collective': {
     slug: 'tdazzzle-collective',
     name: 'TDazzzle Collective',
@@ -3998,7 +3998,7 @@ export const CASE_STUDIES = {
     location: '',
     timeline: 'Go-ahead 21 Oct 2026, final files in November 2026',
     budget: '',
-    role: 'Final files and plates, built from the drawing of both marks',
+    role: 'Final artwork and print plates for both marks',
     liveUrl: '',
     year: '2026',
     category: 'logo_design',
