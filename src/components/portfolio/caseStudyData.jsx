@@ -2729,31 +2729,35 @@ export const CASE_STUDIES = {
     cover: null,
     brandColor: '#547C2A',
     thumbnail: '/captures/bradyelectrical-com-au/desktop/01-hero.png',
+    /* Straight apostrophe: photoCredit is set in B612 Mono. The shoot is
+       Tom's own (work_log 1695 and 1716), so the photos are credited as
+       Brady's, the same way Tidy Gardens' are. */
+    photoCredit: 'The photos in these screenshots are Brady Electrical\'s own.',
 
-    overview: 'Brady Electrical Services is a licensed electrical contractor (EC15752) working out of Neerabup and covering the Perth metro: domestic and commercial work, split-system air conditioning, property maintenance for landlords and agents, and heavy industrial work. The firm positions itself on "15+ years on the tools" and a "mining-grade standard", and that range — an underground control panel and a living-room split system on the same page — is the thing the site had to carry. The build replaced an ageing WordPress presence on the same domain, so the old URL set was mapped to permanent redirects before the cutover rather than left to 404. A redesign that went live on 10 December 2026 rebuilt the site around photos from Brady\'s own branding shoot, in the charcoal of the Brady polo and the lime of its sleeve trim, which is also the logo green. Each page opens on its headline above a run of those photos. They start in black and white and turn to colour as a lime band runs beneath them. The hand-built single-line diagram of the Perth metro now sits beside the FAQ: real coastline, river and lake geometry projected from OpenStreetMap data, with feeders running from the Neerabup depot out to each suburb Brady services. When it scrolls into view the feeders energise and each suburb label turns green as the current reaches it. It doubles as the service-area map, beside the question "Do you cover my suburb?". Around the photos sits a conventional, conversion-focused local-trade site done carefully: four service lines, each with its own photo, the business\'s four values on a charcoal panel, a ten-photo gallery of recent work, a four-step process, reviews, an FAQ marked up for search, a dedicated air-conditioning page, a careers page, and a quote form that delivers straight to the business inbox. Every page is statically rendered with its own metadata and structured data.',
+    overview: 'Brady Electrical Services is a licensed electrical contractor (EC15752) working out of Neerabup and covering the Perth metro: domestic and commercial work, split-system air conditioning, property maintenance for landlords and agents, and heavy industrial work. The firm positions itself on "15+ years on the tools" and a "mining-grade standard". That range is the thing the site had to carry: an underground control panel and a living-room split system on the same page. The build replaced an ageing WordPress presence on the same domain, so the old URL set was mapped to permanent redirects before the cutover and old links still land on a page. A redesign that went live on 10 December 2026 rebuilt the site around photos from Brady\'s own branding shoot, in the charcoal of the Brady polo and the lime of its sleeve trim, which is also the logo green. Each of its three pages opens on its headline above a run of those photos. They start in black and white and turn to colour as a lime band runs beneath them. The single-line diagram of the Perth metro now sits beside the FAQ: real coastline, river and lake geometry projected from OpenStreetMap data, with feeders running from the Neerabup depot out to the eight areas Brady lists as its service area. When it scrolls into view the feeders energise and each area\'s label turns green as the current reaches it. It doubles as the service-area map, beside the question "Do you cover my suburb?". Around the photos sits a conventional, conversion-focused local-trade site done carefully: four service lines, each with its own photo, the business\'s four values on a charcoal panel, a ten-photo gallery of recent work, a four-step process, reviews, an FAQ marked up for search, a dedicated air-conditioning page, a careers page, and a quote form that delivers straight to the business inbox. Every page is statically rendered with its own metadata and structured data.',
 
     /* Retaken 10 Dec 2026 from the live redesign (brady-electrical PR #4,
        109c713) by recapture.mjs bradyelectrical-com-au. The first set was shot
        on 9 Aug 2026. Captions match recapture.config.mjs. */
     screenshots: [
-      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with the trust line on a charcoal strip underneath' },
-      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — each line of work has its own photo and a list of the jobs it covers' },
+      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with Brady’s years on the tools and its warranty on a charcoal strip underneath' },
+      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — the first two of four service cards, each opening on its own photo' },
       { url: '/captures/bradyelectrical-com-au/desktop/03-four-words.png', caption: 'Built on four words — an underground control panel beside a wall-mounted head unit, above the line “Same standard, same care.”' },
-      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — all ten gallery photos are on show, each labelled with the job and its type' },
+      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — the gallery opens on three of its ten photos, each labelled with the job and its type' },
       { url: '/captures/bradyelectrical-com-au/desktop/05-coverage.png', caption: 'Questions — the Perth feeder map sits beside the FAQ, which starts with “Do you cover my suburb?”' },
       { url: '/captures/bradyelectrical-com-au/desktop/06-contact.png', caption: 'Contact — the quote form sits beside a photo of the phone number printed on a Brady work shirt' },
-      { url: '/captures/bradyelectrical-com-au/desktop/07-air-conditioning.png', caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the Call Tom button' },
+      { url: '/captures/bradyelectrical-com-au/desktop/07-air-conditioning.png', caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the call button' },
       { url: '/captures/bradyelectrical-com-au/desktop/08-careers.png', caption: 'Careers — “Good sparks, wanted.” sits above four portraits of the crew' },
     ],
 
     desktopScreenshots: [
-      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with the trust line on a charcoal strip underneath' },
-      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — each line of work has its own photo and a list of the jobs it covers' },
+      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with Brady’s years on the tools and its warranty on a charcoal strip underneath' },
+      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — the first two of four service cards, each opening on its own photo' },
       { url: '/captures/bradyelectrical-com-au/desktop/03-four-words.png', caption: 'Built on four words — an underground control panel beside a wall-mounted head unit, above the line “Same standard, same care.”' },
-      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — all ten gallery photos are on show, each labelled with the job and its type' },
+      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — the gallery opens on three of its ten photos, each labelled with the job and its type' },
       { url: '/captures/bradyelectrical-com-au/desktop/05-coverage.png', caption: 'Questions — the Perth feeder map sits beside the FAQ, which starts with “Do you cover my suburb?”' },
       { url: '/captures/bradyelectrical-com-au/desktop/06-contact.png', caption: 'Contact — the quote form sits beside a photo of the phone number printed on a Brady work shirt' },
-      { url: '/captures/bradyelectrical-com-au/desktop/07-air-conditioning.png', caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the Call Tom button' },
+      { url: '/captures/bradyelectrical-com-au/desktop/07-air-conditioning.png', caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the call button' },
       { url: '/captures/bradyelectrical-com-au/desktop/08-careers.png', caption: 'Careers — “Good sparks, wanted.” sits above four portraits of the crew' },
     ],
 
@@ -2770,12 +2774,11 @@ export const CASE_STUDIES = {
     delivered: [
       'Complete website — design, build, content structuring and deployment',
       'Animated single-line diagram of the Perth metro, energising outward from the Neerabup depot, doubling as the service-area map',
+      'A December 2026 redesign around the photos from Brady\'s own branding shoot',
       'Four service lines, each with its own capability list and enquiry path',
-      'Workmanship standard presented as a signed commissioning certificate',
-      'Job-photography gallery in a uniform grid, tagged by job type',
+      'Job-photography gallery of ten photos, each labelled with the job and its type',
       'Four-step process explainer from first call to final test',
-      'Dedicated air-conditioning landing page with brand line-up and specials',
-      'Room-size calculator returning a capacity and indicative install price',
+      'Dedicated air-conditioning landing page with the brand line-up',
       'Careers page with vacancies and an application path',
       'Quote form with field-level validation and server-side delivery',
       'FAQ marked up as FAQPage structured data',
@@ -2783,10 +2786,10 @@ export const CASE_STUDIES = {
     ],
 
     features: [
-      'Each page opens on branding-shoot photos that turn from black and white to colour as a lime band runs beneath them',
-      'Animated single-line diagram of the Perth metro — feeders energise outward from the Neerabup depot when the map scrolls into view, and each suburb label turns green as the current reaches it',
+      'Each page opens on its headline above a run of branding-shoot photos that turn from black and white to colour as a lime band runs beneath them',
+      'Animated single-line diagram of the Perth metro — feeders energise outward from the Neerabup depot when the map scrolls into view, and each area\'s label turns green as the current reaches it',
       'The map doubles as the service-area map: every node is a suburb the business actually covers, with a spur out to the Goldfields for mine work',
-      'Four service lines, each with its own capability list and enquiry link',
+      'Four service lines, each with its own capability list and a link to enquire or read more',
       'The four values set in lime on a charcoal panel, each with a line on what it means',
       'Ten-photo gallery of recent work, each photo labelled with the job and its type',
       'Four-step "first call to final test" process explainer',
@@ -2812,32 +2815,31 @@ export const CASE_STUDIES = {
 
     integrations: [
       'Resend for transactional email — quote enquiries post to a server-side route and land in the business inbox',
-      'OpenStreetMap coastline, river and lake geometry, projected and simplified to draw the hero map (credited on the map itself)',
+      'OpenStreetMap coastline, river and lake geometry, projected and simplified to draw the service-area map (credited on the map itself)',
       'Electrician / LocalBusiness and FAQPage JSON-LD, plus an XML sitemap and robots.txt',
       'Click-to-call and mailto links wired through the header, mobile bar and footer',
       'Permanent redirects from the previous WordPress URL set to their new equivalents',
     ],
 
     performance: [
-      'Measured on the live site from Perth (headless Chromium, desktop 1440x900, Vercel syd1 edge): 47 ms time to first byte, largest contentful paint around 0.55 s, DOM content loaded around 0.5 s',
-      'Homepage loads in roughly 30 requests for about 540 kB total',
+      'Measured on the August 2026 build from Perth (headless Chromium, desktop 1440x900, Vercel syd1 edge): 47 ms time to first byte, largest contentful paint around 0.55 s, DOM content loaded around 0.5 s',
+      'That build\'s home page loaded in roughly 30 requests for about 540 kB total',
       'Job photography served as AVIF through the Next.js image pipeline and sized per breakpoint',
       'Fonts self-hosted and subset at build time — no third-party font requests',
       'All three pages statically rendered with their own metadata and structured data',
-      'The hero map is inline SVG rather than an image, so it stays sharp at any size and costs no extra request',
+      'The map is inline SVG, so it stays sharp at any size and costs no extra request',
     ],
 
     challenges: [
       'Replacing a live WordPress site on the same domain without losing its search footprint — the old URL set was mapped to permanent redirects before the cutover',
       'Finding a device that makes a trade site memorable without tipping into gimmick: the single-line diagram is drawn from real geography and earns its place by doubling as the service-area map',
-      'Drawing a recognisable Perth metro at hero scale — coastline, river and lakes had to be simplified enough to stay legible beside feeder lines and suburb labels',
-      'Making the load-time animation read as "power arriving" rather than decoration, and having it resolve instantly for anyone who has asked for reduced motion',
-      'Turning a mixed set of on-site phone photographs, mostly portrait, into a gallery that reads as a considered set rather than a camera roll',
-      'Structuring the air-conditioning specials so pricing can be withheld and reinstated from content alone, so the page never shows figures that have aged out',
+      'Drawing a recognisable Perth metro as a diagram — coastline, river and lakes had to be simplified enough to stay legible beside feeder lines and suburb labels',
+      'Making the animation read as "power arriving", and having it resolve instantly for anyone who has asked for reduced motion',
+      'Turning a mixed set of on-site phone photographs, mostly portrait, into a gallery that reads as a considered set',
+      'Structuring the air-conditioning price table so it can be switched off and back on from content alone',
     ],
 
     improvements: [
-      'Reinstate air-conditioning pricing once a current list is supplied; the table already supports it behind a single content flag',
       'Pull live Google Business Profile reviews in place of hand-entered testimonials',
       'Give the client an admin or CMS for the job gallery, reviews and vacancies',
       'Extend the map into a per-suburb view surfacing recent jobs in each area',

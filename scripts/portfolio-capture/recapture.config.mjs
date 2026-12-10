@@ -1028,17 +1028,17 @@ export const CONFIGS = {
     reducedMotion: true,
     block: [/\/_vercel\/(insights|speed-insights)\/|google-analytics\.com|googletagmanager\.com/],
     targets: [
-      { id: '01-hero', route: '/', desktopOnly: true, caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with the trust line on a charcoal strip underneath' },
-      { id: '02-services', route: '/', desktopOnly: true, action: atHeader('#services'), caption: 'Services — each line of work has its own photo and a list of the jobs it covers' },
+      { id: '01-hero', route: '/', desktopOnly: true, caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with Brady’s years on the tools and its warranty on a charcoal strip underneath' },
+      { id: '02-services', route: '/', desktopOnly: true, action: atHeader('#services'), caption: 'Services — the first two of four service cards, each opening on its own photo' },
       /* The section starts on two tall photos and is taller than the screen.
          Climbing from the heading lands on the section's own top, so the frame
          holds both photos and the start of the charcoal panel under them. */
       { id: '03-four-words', route: '/', desktopOnly: true, action: atHeader('#why-heading', { panel: true }), caption: 'Built on four words — an underground control panel beside a wall-mounted head unit, above the line “Same standard, same care.”' },
-      { id: '04-recent-work', route: '/', desktopOnly: true, selector: '#recent-work', caption: 'Recent work — all ten gallery photos are on show, each labelled with the job and its type' },
+      { id: '04-recent-work', route: '/', desktopOnly: true, selector: '#recent-work', caption: 'Recent work — the gallery opens on three of its ten photos, each labelled with the job and its type' },
       /* Desktop only: on a phone the map comes after the seven questions. */
       { id: '05-coverage', route: '/', desktopOnly: true, selector: '#faq', caption: 'Questions — the Perth feeder map sits beside the FAQ, which starts with “Do you cover my suburb?”' },
       { id: '06-contact', route: '/', desktopOnly: true, selector: '#contact', caption: 'Contact — the quote form sits beside a photo of the phone number printed on a Brady work shirt' },
-      { id: '07-air-conditioning', route: '/air-conditioning', desktopOnly: true, caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the Call Tom button' },
+      { id: '07-air-conditioning', route: '/air-conditioning', desktopOnly: true, caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the call button' },
       { id: '08-careers', route: '/careers', desktopOnly: true, caption: 'Careers — “Good sparks, wanted.” sits above four portraits of the crew' },
       { id: '01-hero', route: '/', mobileOnly: true, caption: 'Mobile — the photos stack under the headline, with a call and quote bar pinned to the foot of the screen' },
       { id: '02-services', route: '/', mobileOnly: true, action: atHeader('#services'), caption: 'Mobile — each service card stacks to one column with its photo above the words' },

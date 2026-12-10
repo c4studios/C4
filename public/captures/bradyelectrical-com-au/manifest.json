@@ -13,7 +13,7 @@
       "captures": [
         {
           "id": "01-hero",
-          "caption": "Hero — the headline sits above a run of photos from Brady’s branding shoot, with the trust line on a charcoal strip underneath",
+          "caption": "Hero — the headline sits above a run of photos from Brady’s branding shoot, with Brady’s years on the tools and its warranty on a charcoal strip underneath",
           "route": "/",
           "bytes": 823249,
           "dimensions": {
@@ -24,7 +24,7 @@
         },
         {
           "id": "02-services",
-          "caption": "Services — each line of work has its own photo and a list of the jobs it covers",
+          "caption": "Services — the first two of four service cards, each opening on its own photo",
           "route": "/",
           "bytes": 593026,
           "dimensions": {
@@ -46,7 +46,7 @@
         },
         {
           "id": "04-recent-work",
-          "caption": "Recent work — all ten gallery photos are on show, each labelled with the job and its type",
+          "caption": "Recent work — the gallery opens on three of its ten photos, each labelled with the job and its type",
           "route": "/",
           "bytes": 708224,
           "dimensions": {
@@ -79,7 +79,7 @@
         },
         {
           "id": "07-air-conditioning",
-          "caption": "Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the Call Tom button",
+          "caption": "Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the call button",
           "route": "/air-conditioning",
           "bytes": 627060,
           "dimensions": {
