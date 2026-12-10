@@ -4145,7 +4145,17 @@ export const CASE_STUDIES = {
      Retaken 5 Dec 2026 from the live site, which runs release fd5eb4a, put
      live that evening. The new sentences come from that release, read
      through git, and from the live pages. Sentences that were still true
-     were left as they were. */
+     were left as they were.
+     Checked against the live site again on 10 Dec 2026, sentence by
+     sentence, and every one still holds: the tools hub says 19 guides and
+     links 19, How industries use AI covers 12 industries, It sounded right
+     asked three models fourteen questions, there's a training page for each
+     of the six tools, the templates come as Word or Markdown, the enhancer
+     names Claude Sonnet 5.5, and Turnstile guards both forms and the
+     enhancer. This entry names nobody.
+     Featured since 10 Dec 2026 (Caleb: "C4site needs to go up in the
+     portfolio and web design page as well"), which puts it in the shop
+     window at the top of /Portfolio. */
   'c4site': {
     slug: 'c4site',
     name: 'C4Site',
@@ -4166,7 +4176,7 @@ export const CASE_STUDIES = {
     firstDeployed: '2026-09-30',
     category: 'web_design',
     tags: ['Website', 'Training', 'Astro', 'Cloudflare Workers', 'Perth'],
-    featured: false,
+    featured: true,
     budgetOrder: 0,
 
     cover: null,
