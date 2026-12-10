@@ -1,8 +1,10 @@
 /*
- * The four logo jobs on the ring in "Four logos we've handed over"
- * (Work.jsx), 19 Nov 2026. Only finished, paid work, and only what the
- * records say. Named logoJobs.js, not work.js: on Windows work.js and
- * Work.jsx in one folder resolve as the same module.
+ * The logo jobs on the ring in "Five logos we've handed over" (Work.jsx),
+ * 19 Nov 2026, with Black Market Games added on 10 Dec 2026. Only finished,
+ * paid work, and only what the records say. Each job has a case study on
+ * /Portfolio's Logo Design tab (caseStudy below), so the two agree. Named
+ * logoJobs.js, not work.js: on Windows work.js and Work.jsx in one folder
+ * resolve as the same module.
  *
  * Where each fact comes from (this repo is public, so the job records stay
  * in the brain; read 19 Nov 2026):
@@ -14,11 +16,16 @@
  *      TDazzzle   logo and monogram x rose gold, blush, nude, black, white and
  *                 one colour = 12
  *      Next Gen   full, compact and embroidery x charcoal, black and white = 9
+ *      Black Market Games  full, mid-size and favicon x screen, print, black
+ *                 and white = 12, plus the simple mark in black and white = 14
+ *                 (the "on-black" files put a black square behind the same
+ *                 artwork, so they aren't counted again)
  *  - Months: the month each job's final files were handed over.
  *  - Colour codes: each pack's own read-me.
  *  - Logos: copies of the delivered SVG masters in public/logo-work/. Next
  *    Gen's is its compact wordmark, with width and height added to its <svg>
- *    so a canvas draws it at its own proportions.
+ *    so a canvas draws it at its own proportions. Black Market Games' is its
+ *    full logo, print version (65 KB, where the screen version is 318 KB).
  *
  * Each line says what was handed over and nothing more: it doesn't say what
  * an owner's original logo was made with (Genesis's Canva file is the one
@@ -105,7 +112,7 @@ export const JOBS = [
     logo: '/logo-work/refine-auto.svg',
     logoAlt: 'The Refine Auto logo in silver, light blue and white',
     logoBox: [26, 76, 204, 108],
-    caseStudy: null,
+    caseStudy: 'refine-auto',
     ground: '#1C1F21',
     swatches: [
       { hex: '#00469D', name: 'Blue' },
@@ -129,7 +136,7 @@ export const JOBS = [
     name: 'TDazzzle Collective',
     title: 'TDazzzle\nCollective',
     kicker: 'Logo and monogram',
-    what: 'The logo and TDC monogram as final vector artwork, drawn by hand from the owner’s sample, with foil, emboss and engrave plates and a 45 mm label.',
+    what: 'The logo and TDC monogram as final vector artwork, with foil, emboss and engrave plates and a 45 mm label.',
     footer: 'With foil, emboss and engrave plates',
     versions: 12,
     month: 'Nov 2026',
@@ -137,7 +144,7 @@ export const JOBS = [
     logo: '/logo-work/tdazzzle-collective.svg',
     logoAlt: 'The TDazzzle Collective logo in rose gold',
     logoBox: [16, 82, 224, 96],
-    caseStudy: null,
+    caseStudy: 'tdazzzle-collective',
     ground: '#1B1918',
     swatches: [
       { hex: '#B87562', name: 'Rose gold' },
@@ -169,7 +176,7 @@ export const JOBS = [
     logo: '/logo-work/next-gen-water-systems.svg',
     logoAlt: 'The Next Gen Water Systems logo in white',
     logoBox: [24, 92, 208, 64],
-    caseStudy: null,
+    caseStudy: 'next-gen-water-systems-logo',
     ground: '#17191C',
     swatches: [
       { hex: '#17191C', name: 'Charcoal' },
@@ -184,6 +191,41 @@ export const JOBS = [
       blooms: [
         { x: 0, y: 1, color: '#094A8A', strength: 0.9, radius: 0.5 },
         { x: 1, y: 0.1, color: '#14335a', strength: 0.5, radius: 0.32 },
+      ],
+    }),
+  },
+  {
+    slug: 'black-market-games',
+    name: 'Black Market Games',
+    title: 'Black Market\nGames',
+    kicker: 'Logo redraw',
+    what: 'Their logo redrawn as vector, from the full logo down to a small icon, each with a brushed-metal finish for screens and a flat one for print.',
+    footer: 'With screen and print finishes',
+    versions: 14,
+    month: 'Dec 2026',
+    monthLong: 'December 2026',
+    logo: '/logo-work/black-market-games.svg',
+    logoAlt: 'The Black Market Games logo in silver and purple on black',
+    logoBox: [34, 64, 188, 134],
+    caseStudy: 'black-market-games',
+    ground: '#000000',
+    swatches: [
+      { hex: '#810AF4', name: 'Purple' },
+      { hex: '#C1BDBA', name: 'Silver' },
+      { hex: '#000000', name: 'Black' },
+    ],
+    // a lighter tint of the gem's lightest purple (#A42DFA): the card draws
+    // the small word beside its number in this colour, and #A42DFA itself
+    // measured 3.9:1 on the card's ground, where this measures 5.7:1
+    accent: '#BB62FB',
+    glow: '#810AF4',
+    numeral: ['#FFFFFF', '#C1BDBA'],
+    mesh: mesh({
+      base: '#120d1c',
+      edge: '#050308',
+      blooms: [
+        { x: 1, y: 1, color: '#3800A4', strength: 0.8, radius: 0.46 },
+        { x: 0, y: 0.05, color: '#2a1550', strength: 0.55, radius: 0.34 },
       ],
     }),
   },

@@ -1,5 +1,6 @@
 /*
- * "Four logos we've handed over": the finished logo jobs on a turning ring,
+ * "Five logos we've handed over" (four until Black Market Games joined on
+ * 10 Dec 2026; the number is read from the list): the finished logo jobs on a turning ring,
  * between the shapes plate and the prices (19 Nov 2026, Caleb: "Wanted to add
  * this component somewhere to the site. was thinking maybe on the logo page
  * with case studies i've completed").
@@ -12,7 +13,7 @@
  * The words are in the DOM, not only on the canvas: the list under the ring
  * names each job, says what was handed over, gives the colour codes, and
  * turns the ring when picked. The prerendered page (and anyone without
- * JavaScript) gets the same list with the four logos laid flat on their own
+ * JavaScript) gets the same list with the logos laid flat on their own
  * grounds, in a box the same height as the ring, so nothing moves when the
  * ring takes over. A browser without WebGL2 gets the component's own 2D ring.
  *
@@ -32,6 +33,10 @@ import { CARDS, JOBS } from './logoJobs';
    it stays out of the main bundle every other page downloads. Until it
    arrives the flat plates hold its place. */
 const WarpCarousel = lazy(() => import('@/components/ui/warp-carousel'));
+
+/* The heading and the ring's label count the jobs, so a job added to
+   logoJobs.js can't leave them saying the old number. */
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][JOBS.length] || String(JOBS.length);
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -64,7 +69,7 @@ function useGround(ref) {
   return ground;
 }
 
-/* The four logos laid flat on their own grounds: the prerendered page, a
+/* The logos laid flat on their own grounds: the prerendered page, a
    browser without JavaScript, and the moment before the ring arrives. */
 function FlatPlates() {
   return (
@@ -119,7 +124,7 @@ export default function Work() {
     >
       <div className="ld-frame">
         <div className="ld-work-head">
-          <h2 className="ld-h2" id="ld-work-h">Four logos we’ve handed over</h2>
+          <h2 className="ld-h2" id="ld-work-h">{`${COUNT} logos we’ve handed over`}</h2>
           <p className="ld-say">
             Each one started as a logo its owner already had. We redrew it as vector, so it stays sharp at any size,
             and handed over every version they’ll use.
@@ -143,7 +148,7 @@ export default function Work() {
               interval={4.5}
               step={1}
               background={ground}
-              ariaLabel="Four logo jobs on a turning ring. The left and right arrow keys turn it."
+              ariaLabel={`${COUNT} logo jobs on a turning ring. The left and right arrow keys turn it.`}
               announce={touched}
               className="ld-work-ring"
               style={{ minHeight: 0, aspectRatio: 'auto' }}
