@@ -1,39 +1,67 @@
 /*
- * What the audit turns up, shown as one: an inspector's read-out for the
- * example business, before the work and after it. It's the climb's first
- * two steps made concrete.
+ * The example audit, pressed through like slides.
  *
- * Every finding is invented and the panel says so. The words in it are the
- * example's own (examples.js), so the title and description it flags are
- * the ones the climb's listing starts with. Which package does each fix is
- * read from the packages' feature lines in pricing.js; a check whose
- * feature line disappears loses its package names, and a check nobody
- * lists is dropped.
+ * Caleb, 23 Nov 2026: "Example audit probably needs to be more like a
+ * PowerPoint or animation someone can press through rather then that ugly
+ * table". 10 Dec 2026: "need the seo page to be designed to be a bit more
+ * interactive and pretty to look at". So the eight-row table became a deck:
+ * one finding a slide, then the ask.
  *
- * Both states are in the HTML. The switch only changes which one shows,
- * and under reduced motion it changes without the strike.
+ * Each finding slide leads with what the fault means in plain words, then
+ * the evidence (what was found, struck through), the fix (printed on a slip)
+ * and which package does it. The last slide shows every check passing and
+ * ends on "Start a project", with the audit's price read from pricing.js.
+ *
+ * The findings are the same eight as the table's, word for word, and they're
+ * invented: the deck says "Example audit" on every slide and the page says
+ * so under it. Which package fixes each one is read from the packages'
+ * feature lines in pricing.js; a check whose feature line disappears loses
+ * its package names, and a check nobody lists is dropped.
+ *
+ * How it moves. The slides sit in a horizontal scroll-snap track, so a
+ * finger or a trackpad swipes them natively, and the page's static HTML is
+ * a deck that works with no script at all: the first slide shows, the rest
+ * are in the HTML and a swipe reaches them. Once the page has hydrated, the
+ * buttons and the arrow keys (Home and End too) move it, and the slides off
+ * screen go inert so Tab doesn't wander into them.
+ *
+ * The one moment. When a finding arrives, a line strikes the fault through,
+ * line by line, then the fix is printed on a slip of the bench's selection
+ * colour and its square fills. The first one plays when the deck comes on
+ * screen. Under useStaticMode (the prerenderer, a page while it hydrates,
+ * reduced motion) every slide is already in its finished state and the
+ * buttons jump without scrolling smoothly.
  */
-import { useState } from 'react';
-import { seoPackages } from '@/data/pricing';
-import { EXAMPLES, YOU, YOU_SITE } from './examples';
-import { list } from './plans';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Link } from '@/components/c4/SiteLink';
+import { seoPackages, GST_NOTE } from '@/data/pricing';
+import { createPageUrl } from '@/utils';
+import useStaticMode from '@/hooks/useStaticMode';
+import { PRERENDER, useHydrated } from '@/lib/hydration';
+import { EXAMPLES, YOU_SITE } from './examples';
+import { list, byKey, has, isPriced, money } from './plans';
 
 const EX = EXAMPLES[0];
+const START = createPageUrl('StartProject');
 
+/* `why` is the fault in plain words and leads its slide. Until 10 Dec 2026
+   these were the table's notes ("Says nothing about the job or the suburb.");
+   each is now a sentence so it can stand as a heading. */
 const CHECKS = [
   {
     key: 'title', check: 'Page title', re: /meta titles/i,
-    was: EX.before.title, why: 'Says nothing about the job or the suburb.',
+    was: EX.before.title, why: 'The page title says nothing about the job or the suburb.',
     now: EX.after.title,
   },
   {
     key: 'desc', check: 'Description', re: /descriptions/i,
-    was: EX.before.desc, why: 'Could be any business, anywhere.',
+    was: EX.before.desc, why: 'The description could be any business, anywhere.',
     now: EX.after.desc,
   },
   {
     key: 'address', check: 'Page address', re: /on-page optimisation/i,
-    was: `/${EX.before.path}`, why: 'A number where the words should be.',
+    was: `/${EX.before.path}`, why: 'The page address is a number where the words should be.',
     now: `/${EX.after.path}`,
   },
   {
@@ -48,7 +76,7 @@ const CHECKS = [
   },
   {
     key: 'robots', check: 'robots.txt', re: /robots\.txt/i,
-    was: 'Missing', why: 'No file telling crawlers what to skip or where the sitemap is.',
+    was: 'Missing', why: 'There’s no file telling crawlers what to skip or where the sitemap is.',
     now: 'Configured',
   },
   {
@@ -58,77 +86,278 @@ const CHECKS = [
   },
   {
     key: 'analytics', check: 'Analytics', re: /analytics/i,
-    was: 'Not installed', why: 'No record of who visits or what they do.',
+    was: 'Not installed', why: 'There’s no record of who visits or what they do.',
     now: 'Installed',
   },
 ].map((c) => ({ ...c, who: seoPackages.filter((p) => !/\/mo/.test(p.priceLabel || '')).filter((p) => (p.features || []).some((f) => c.re.test(f))).map((p) => p.name) }))
   .filter((c) => c.who.length);
 
+const LAST = CHECKS.length; // the ask, after the findings
+const TOTAL = CHECKS.length + 1;
+
+const fixedBy = (who) => (who.length === 1 ? `${who[0]} fixes this.`
+  : who.length === 2 ? `${who[0]} and ${who[1]} both fix this.`
+    : `${list(who)} all fix this.`);
+
+/* What an audit costs, said as the packages' own first lines say it. */
+const CORE = byKey['seo-core'];
+const FOUNDATION = byKey.foundation;
+const HEALTH = has('seo-core', /technical seo health check/i) && isPriced(CORE);
+const FULL = has('foundation', /technical seo audit/i) && isPriced(FOUNDATION);
+const PRICE_LINE = HEALTH && FULL
+  ? `${CORE.name} starts with a health check for ${money(CORE.price)}, and ${FOUNDATION.name} with a full audit for ${money(FOUNDATION.price)}.`
+  : HEALTH ? `${CORE.name} starts with a health check for ${money(CORE.price)}.`
+    : FULL ? `${FOUNDATION.name} starts with a full audit for ${money(FOUNDATION.price)}.` : null;
+
+/* The strike and the print take longer for longer words, within bounds. */
+const span = (chars, per, lo, hi) => Math.round(Math.min(hi, Math.max(lo, chars * per)));
+function timing(c) {
+  const strike = span(c.was.length, 9, 320, 850);
+  const print = span(c.now.length, 8, 380, 900);
+  const at = 380; // let the slide arrive first
+  const slip = at + strike + 120;
+  return {
+    '--sd': `${at}ms`, '--sl': `${strike}ms`,
+    '--wd': `${slip}ms`, '--wl': `${print}ms`,
+    '--td': `${slip + Math.round(print * 0.55)}ms`, '--md': `${slip + print}ms`,
+  };
+}
+
+const say = (i) => (i === LAST
+  ? `${TOTAL} of ${TOTAL}. Every check passes now.`
+  : `${i + 1} of ${TOTAL}. ${CHECKS[i].check}: ${CHECKS[i].why}`);
+
+function Foot({ i }) {
+  return (
+    <div className="sc-deck-foot" aria-hidden="true">
+      <span className="sc-deck-rail">
+        {CHECKS.map((c, j) => (
+          <span key={c.key} className={`sc-deck-pip${j < i ? ' is-done' : j === i ? ' is-here' : ''}`} />
+        ))}
+      </span>
+      <span className="sc-deck-count">{i + 1} of {TOTAL}</span>
+    </div>
+  );
+}
+
+function Top() {
+  return (
+    <p className="sc-deck-top">
+      <span className="sc-inspect-tag">Example audit</span>
+      <span className="sc-deck-site">{YOU_SITE}</span>
+    </p>
+  );
+}
+
+const nearest = (track) => Math.max(0, Math.min(LAST, Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+
 export default function Audit() {
-  const [after, setAfter] = useState(false);
-  const n = CHECKS.length;
+  const staticMode = useStaticMode();
+  const hydrated = useHydrated();
+  const live = hydrated && !PRERENDER; // controls work; never in the static HTML
+  const deckRef = useRef(null);
+  const trackRef = useRef(null);
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
+  const aimRef = useRef(null); // the slide a button press is scrolling to
+  const [at, setAt] = useState(0);
+  const [settled, setSettled] = useState(0);
+  const [armed, setArmed] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [played, setPlayed] = useState(0); // a bit per slide whose moment has run
+  const [announce, setAnnounce] = useState('');
+
+  /* Arm the moment once the page has hydrated with motion allowed. A deck
+     that's already on screen keeps what it shows; only slides nobody has
+     seen wait in their unprinted state. */
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (staticMode || !track) { setArmed(false); return; }
+    const i = nearest(track);
+    const r = (deckRef.current || track).getBoundingClientRect();
+    const onScreen = r.top < window.innerHeight && r.bottom > 0;
+    setAt(i);
+    setSettled(i);
+    setSeen(onScreen);
+    setPlayed(onScreen ? 1 << i : 0);
+    setArmed(true);
+  }, [staticMode]);
+
+  /* The first slide plays when the deck comes into view. */
+  useEffect(() => {
+    if (!armed || seen || !deckRef.current) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect(); }
+    }, { threshold: 0.4 });
+    io.observe(deckRef.current);
+    return () => io.disconnect();
+  }, [armed, seen]);
+
+  useEffect(() => {
+    if (armed && seen) setPlayed((p) => p | (1 << settled));
+  }, [armed, seen, settled]);
+
+  /* Follow the track as it's swiped: the nearest slide is the current one,
+     and it plays once the track comes to rest. */
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!live || !track) return undefined;
+    let raf = 0;
+    let rest = 0;
+    const read = () => {
+      raf = 0;
+      if (aimRef.current === null) setAt(nearest(track));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+      clearTimeout(rest);
+      rest = setTimeout(() => {
+        const i = nearest(track);
+        const swiped = aimRef.current === null;
+        aimRef.current = null;
+        setAt(i);
+        setSettled(i);
+        if (swiped) setAnnounce(say(i));
+      }, 130);
+    };
+    track.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      track.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+      clearTimeout(rest);
+    };
+  }, [live]);
+
+  const go = useCallback((to) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const n = Math.max(0, Math.min(LAST, to));
+    if (n === at) return;
+    /* Focus inside a slide that's about to go inert, or on a button that's
+       about to be disabled, would fall to the page and take the arrow keys
+       with it. Keep it on the control that still works. */
+    const focused = document.activeElement;
+    if (track.contains(focused) || (n === LAST && focused === nextRef.current) || (n === 0 && focused === prevRef.current)) {
+      (n > 0 ? prevRef.current : nextRef.current)?.focus({ preventScroll: true });
+    }
+    aimRef.current = n;
+    setAt(n);
+    setAnnounce(say(n));
+    if (armed) { setSeen(true); setPlayed((p) => p | (1 << n)); }
+    track.scrollTo({ left: n * track.clientWidth, behavior: staticMode ? 'auto' : 'smooth' });
+  }, [at, armed, staticMode]);
+
+  const onKeyDown = (e) => {
+    if (!live || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: LAST }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    go(to);
+  };
+
+  const slideProps = (i) => ({
+    className: `sc-deck-slide${i === LAST ? ' sc-deck-end' : ''}${armed && !(played & (1 << i)) ? ' is-pre' : ''}`,
+    role: 'group',
+    'aria-roledescription': 'slide',
+    'aria-label': `${i + 1} of ${TOTAL}`,
+    inert: live && i !== at ? '' : undefined,
+  });
+
   return (
     <section className="sc-sec sc-audit" aria-labelledby="sc-audit-h">
-      <div className="sc-frame sc-audit-grid">
-        <div className="sc-audit-text">
+      <div className="sc-frame">
+        <div className="sc-audit-head">
           <h2 className="sc-h2" id="sc-audit-h">What the audit turns up</h2>
-          <p className="sc-say">
-            The audit is a list of what&rsquo;s holding the site back, written so you can read it, with who fixes each
-            thing. This is one for the example business, before the work and after it.
-          </p>
-          <p className="sc-say">
-            None of it is clever. A page title that says Home, or a sitemap nobody sent to Google, is easy to fix once
-            someone has looked.
-          </p>
-          <p className="sc-fine">An example with made-up findings. Yours lists what&rsquo;s actually wrong with your site.</p>
+          <div>
+            <p className="sc-say">
+              The audit is a list of what&rsquo;s holding the site back, written so you can read it, with who fixes each
+              thing. This is one for the example business, before the work and after it.
+            </p>
+            <p className="sc-say">
+              None of it is clever. A page title that says Home, or a sitemap nobody sent to Google, is easy to fix once
+              someone has looked.
+            </p>
+          </div>
         </div>
 
-        <div className={`sc-inspect${after ? ' is-after' : ''}`} data-nosnippet="">
-          <div className="sc-inspect-head">
-            <p className="sc-inspect-site">
-              <span className="sc-inspect-tag">Example audit</span>
-              {YOU_SITE}
-            </p>
-            <div className="sc-switch" role="group" aria-label="Show the audit">
-              <button type="button" aria-pressed={!after} onClick={() => setAfter(false)}>Before the work</button>
-              <button type="button" aria-pressed={after} onClick={() => setAfter(true)}>After</button>
-            </div>
-          </div>
-          <table className="sc-inspect-table">
-            <caption className="sr-only">
-              {`An example audit of ${YOU}'s site: ${n} checks, what each found before the work and after it, and which package does the fix.`}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Check</th>
-                <th scope="col">Found</th>
-                <th scope="col">Fixed in</th>
-              </tr>
-            </thead>
-            <tbody>
-              {CHECKS.map((c) => (
-                <tr key={c.key}>
-                  <th scope="row" className="sc-inspect-check">{c.check}</th>
-                  <td className="sc-inspect-found">
-                    <span className="sc-inspect-was">
-                      <span className="sc-inspect-state">Fault<span className="sr-only"> before the work:</span></span>
-                      <span className="sc-inspect-val">{c.was}</span>
-                      <span className="sc-inspect-why">{c.why}</span>
-                    </span>
-                    <span className="sc-inspect-now">
-                      <span className="sc-inspect-state">Fixed<span className="sr-only"> after the work:</span></span>
-                      <span className="sc-inspect-val">{c.now}</span>
-                    </span>
-                  </td>
-                  <td className="sc-inspect-who">{list(c.who)}</td>
-                </tr>
+        <div className="sc-deck-wrap" data-left={Math.min(2, LAST - at)}>
+          <div
+            ref={deckRef}
+            className={`sc-inspect sc-deck${armed ? ' is-armed' : ''}`}
+            role="group"
+            aria-roledescription="carousel"
+            aria-label={`Example audit of ${YOU_SITE}`}
+            onKeyDown={onKeyDown}
+            data-nosnippet=""
+          >
+            <div className="sc-deck-track" ref={trackRef}>
+              {CHECKS.map((c, i) => (
+                <div key={c.key} {...slideProps(i)} style={timing(c)}>
+                  <Top />
+                  <div className="sc-deck-body">
+                    <h3 className="sc-deck-h">{c.why}</h3>
+                    <div className="sc-deck-spec">
+                      <p className="sc-deck-name">{c.check}</p>
+                      <p className="sc-deck-line sc-deck-was">
+                        <span className="sc-deck-state">Fault</span>
+                        <span className="sc-deck-val"><s>{c.was}</s></span>
+                      </p>
+                      <p className="sc-deck-line sc-deck-now">
+                        <span className="sc-deck-state">Fixed</span>
+                        <span className="sc-deck-val"><mark>{c.now}</mark></span>
+                      </p>
+                      <p className="sc-deck-who">{fixedBy(c.who)}</p>
+                    </div>
+                  </div>
+                  <Foot i={i} />
+                </div>
               ))}
-            </tbody>
-          </table>
-          <p className="sc-inspect-foot" aria-live="polite">
-            {after ? `${n} of ${n} fixed.` : `${n} of ${n} checks failed.`}
-          </p>
+
+              <div {...slideProps(LAST)} style={{ '--sd': '380ms' }}>
+                <Top />
+                <div className="sc-deck-body">
+                  <div>
+                    <h3 className="sc-deck-h">Every check passes now.</h3>
+                    <ul className="sc-deck-done">
+                      {CHECKS.map((c, j) => <li key={c.key} style={{ '--i': j }}>{c.check}</li>)}
+                    </ul>
+                  </div>
+                  <div className="sc-deck-ask">
+                    <p className="sc-deck-say">
+                      Send us the address of your site. We&rsquo;ll tell you what&rsquo;s worth fixing first, and what
+                      it costs.
+                    </p>
+                    {PRICE_LINE && (
+                      <p className="sc-deck-price">{PRICE_LINE} <a href="#prices">See every price</a>.</p>
+                    )}
+                    <Link to={`${START}?service=seo`} className="sc-btn-start">Start a project</Link>
+                    <p className="sc-deck-fine">{GST_NOTE}</p>
+                  </div>
+                </div>
+                <Foot i={LAST} />
+              </div>
+            </div>
+
+            <div className="sc-deck-ctrl">
+              <button
+                type="button" ref={prevRef} className="sc-deck-btn" aria-label="Previous"
+                disabled={!live || at === 0} onClick={() => go(at - 1)}
+              >
+                <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+              <button
+                type="button" ref={nextRef} className="sc-deck-btn sc-deck-btn--next"
+                disabled={!live || at === LAST} onClick={() => go(at + 1)}
+              >
+                <span className="sc-deck-btn-word">Next</span>
+                <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+              </button>
+            </div>
+            <p className="sr-only" aria-live="polite">{announce}</p>
+          </div>
         </div>
+
+        <p className="sc-fine sc-audit-fine">An example with made-up findings. Yours lists what&rsquo;s actually wrong with your site.</p>
       </div>
     </section>
   );

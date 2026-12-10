@@ -51,7 +51,8 @@
  * could also do with some imagery and overal more components/impressive
  * design". The climb stays the one moment. After it, the work is shown as
  * objects: the example listing first on a real phone (OnPhone), the audit
- * as a read-out (Audit), the rewrite on an example home page (Rewrite),
+ * as a read-out (Audit; since 10 Dec 2026 a deck pressed through one
+ * finding at a time), the rewrite on an example home page (Rewrite),
  * three real sites' titles as published (OurWork), an example Google
  * Business Profile (Profile) and six months of a plan (Months). Four real
  * photographs (Unsplash and Pexels, sources in seo-copy/photos.jsx and
