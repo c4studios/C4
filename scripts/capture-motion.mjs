@@ -200,10 +200,14 @@ const SITES = {
     getOnly: true,
     before: { ts: '20251105164937', url: 'http://tidygardens.com.au/' },
   },
+  /* Retaken 10 Dec 2026 from the redesign that went live that night. The quote form emails Brady,
+     so getOnly refuses anything that could send it, and Vercel's visitor count is blocked. */
   'brady-electrical': {
     url: 'https://bradyelectrical.com.au',
     folder: 'bradyelectrical-com-au',
     before: { ts: '20251111070704', url: 'https://bradyelectrical.com.au/' },
+    getOnly: true,
+    block: [/\/_vercel\/(insights|speed-insights)\//],
   },
   /* Retaken 7 Dec 2026 from the flat home page that went live on 6 Dec: the clip holds on the
      drop's "How much?" and then scrolls, which melts the words into the wordmark. quotr.us is
