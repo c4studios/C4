@@ -58,7 +58,15 @@ const OUT = path.join(ROOT, 'src', 'components', 'home', 'assets', 'doors');
    note to 823 and the brown strip from 850 to the foot of the screen. So its
    slice is the foot of the two photos, then the headline, the intro and the
    strip whole: y 560 to 900. At 680 tall the stack still ends where it did
-   with the old 668, clear of the door's title. */
+   with the old 668, clear of the door's title.
+
+   Brady's hero was redesigned around its branding shoot on 10 Dec 2026 and
+   measured again that night. The header is fixed to y 81, the intro runs y 112
+   to 218 at x 832 with the buttons under it to 294, the h1 is still at x 112
+   (y 157 to 293), and the shoot photos run edge to edge from y 338 to 779. So
+   its slice starts just above the intro and keeps its old height of 438 site
+   px: the headline, the intro and its buttons, then the top of the photos.
+   y 104 to 542. */
 const SITES = [
   {
     key: 'aquasafe', url: 'https://aquasafeplumbing.com.au/', master: 'aquasafeplumbing-com-au.png',
@@ -67,7 +75,8 @@ const SITES = [
   },
   {
     key: 'brady', url: 'https://bradyelectrical.com.au', master: 'bradyelectrical-com-au.png',
-    crop: { left: 26, top: 452, width: 2756, height: 876 },
+    block: [/\/_vercel\/(insights|speed-insights)\//],
+    crop: { left: 26, top: 208, width: 2756, height: 876 },
     about: 'Brady Electrical home page hero (bradyelectrical.com.au), a site C4 Studios built.',
   },
   {
