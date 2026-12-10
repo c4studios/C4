@@ -1,9 +1,8 @@
-/*
-  Security headers applied to all pages.
-  Cloudflare Pages reads this file from the build output directory.
-
-  Docs: https://developers.cloudflare.com/pages/configuration/headers/
-*/
+# Security headers applied to all pages.
+# Cloudflare Pages reads this file from the build output directory.
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+# Comments here must start with #. This one was a /* */ block until 3 Dec 2026,
+# and wrangler read its lines as three invalid header rules.
 
 /*
   X-Content-Type-Options: nosniff

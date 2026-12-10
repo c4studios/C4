@@ -41,7 +41,7 @@ export default function PortfolioHero() {
 
         <div className="flex flex-1 items-center justify-between gap-6 px-5 py-4 md:px-6 md:py-5">
           <div>
-            <div className="text-[9.5px] uppercase tracking-[0.22em] font-medium" style={{ color: 'var(--c4-inverted-text-faint)' }}>
+            <div className="text-[9.5px] uppercase tracking-[0.22em] font-medium" style={{ color: 'var(--c4-inverted-text-muted)' }}>
               For regular updates
             </div>
             <div className="mt-1 text-[14px] font-medium tracking-[-0.02em] md:text-[15px]" style={{ color: 'var(--c4-inverted-text)' }}>

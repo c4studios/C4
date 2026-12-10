@@ -193,7 +193,7 @@ export const PHOTOS = [
     photographer: 'Aleksey Boev',
     profile: 'https://unsplash.com/@alanveob',
     subject: 'A brass seal stamp with the letter T, on white.',
-    alt: 'A brass seal stamp on a turned wooden handle, standing on its end on a white table. Its face is cut with a capital T among leaves.',
+    alt: 'A brass seal stamp with a turned wooden handle on a white table, its face turned to the camera and cut with a capital T among leaves.',
     crop: { left: 0, top: 0, width: 3525, height: 2350 },
     ogPosition: 'centre',
     use: 'the hero of /can-you-trademark-a-canva-logo/',
