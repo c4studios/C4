@@ -179,6 +179,10 @@
   position: relative; z-index: 1;
 }
 .sc-deck :focus-visible { outline: 2px solid var(--ins-ink); outline-offset: 3px; }
+/* The site's focus mark (styles/marks.css) also sets a 2px radius, and it
+   wins over a single class, so pills would square off when focused. */
+.sc-deck .sc-deck-btn:focus-visible, .sc-deck .sc-btn-start:focus-visible { border-radius: 999px; }
+.sc-deck .sc-deck-track:focus-visible { outline-offset: -3px; }
 .sc-deck-track {
   display: flex; overflow-x: auto; overflow-y: hidden;
   scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -275,6 +279,9 @@
   .sc-deck-btn--next { width: 44px; padding: 0; }
   .sc-deck-btn-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* Under 360px the squares and the count don't both fit beside the
+   buttons, so the count says where you are on its own. */
+@media (max-width: 359.98px) { .sc-deck-rail { display: none; } }
 
 /* the last slide: every check passing, and the ask */
 .sc-deck-done {

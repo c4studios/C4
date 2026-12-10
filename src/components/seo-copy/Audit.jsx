@@ -160,6 +160,7 @@ export default function Audit() {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
   const aimRef = useRef(null); // the slide a button press is scrolling to
+  const refocusRef = useRef(null); // the button to take focus once the slide has changed
   const [at, setAt] = useState(0);
   const [settled, setSettled] = useState(0);
   const [armed, setArmed] = useState(false);
@@ -235,10 +236,12 @@ export default function Audit() {
     if (n === at) return;
     /* Focus inside a slide that's about to go inert, or on a button that's
        about to be disabled, would fall to the page and take the arrow keys
-       with it. Keep it on the control that still works. */
+       with it. It moves to the control that still works, once the change
+       has rendered and that control is enabled. */
     const focused = document.activeElement;
-    if (track.contains(focused) || (n === LAST && focused === nextRef.current) || (n === 0 && focused === prevRef.current)) {
-      (n > 0 ? prevRef.current : nextRef.current)?.focus({ preventScroll: true });
+    const leaving = track.children[at];
+    if ((leaving && leaving.contains(focused)) || (n === LAST && focused === nextRef.current) || (n === 0 && focused === prevRef.current)) {
+      refocusRef.current = n > 0 ? prevRef : nextRef;
     }
     aimRef.current = n;
     setAt(n);
@@ -246,6 +249,12 @@ export default function Audit() {
     if (armed) { setSeen(true); setPlayed((p) => p | (1 << n)); }
     track.scrollTo({ left: n * track.clientWidth, behavior: staticMode ? 'auto' : 'smooth' });
   }, [at, armed, staticMode]);
+
+  useLayoutEffect(() => {
+    const target = refocusRef.current;
+    refocusRef.current = null;
+    target?.current?.focus({ preventScroll: true });
+  }, [at]);
 
   const onKeyDown = (e) => {
     if (!live || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -290,7 +299,10 @@ export default function Audit() {
             onKeyDown={onKeyDown}
             data-nosnippet=""
           >
-            <div className="sc-deck-track" ref={trackRef}>
+            {/* Chrome makes a scroller with nothing focusable in it a Tab
+                stop of its own, and the deck's frame clips its ring. Once
+                the buttons work, the track stays out of the Tab order. */}
+            <div className="sc-deck-track" ref={trackRef} tabIndex={live ? -1 : undefined}>
               {CHECKS.map((c, i) => (
                 <div key={c.key} {...slideProps(i)} style={timing(c)}>
                   <Top />
