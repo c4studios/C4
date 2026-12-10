@@ -136,7 +136,7 @@ export const JOBS = [
     name: 'TDazzzle Collective',
     title: 'TDazzzle\nCollective',
     kicker: 'Logo and monogram',
-    what: 'The logo and TDC monogram as final vector artwork, drawn by hand from the owner’s sample, with foil, emboss and engrave plates and a 45 mm label.',
+    what: 'The logo and TDC monogram as final vector artwork, with foil, emboss and engrave plates and a 45 mm label.',
     footer: 'With foil, emboss and engrave plates',
     versions: 12,
     month: 'Nov 2026',
