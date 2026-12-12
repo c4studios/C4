@@ -114,6 +114,12 @@
   .sc-try { margin-top: 1.8rem; padding-top: 1.1rem; }
   .sc-chip { padding: 0 0.9rem; font-size: 14.5px; }
 }
+/* Under 360px the two buttons don't fit on one line: kept together they
+   ran 27px past a 320px screen and the whole page scrolled sideways
+   (measured live 12 Dec 2026). "See the prices" goes under Start there. */
+@media (max-width: 359.98px) {
+  .sc-actions { flex-wrap: wrap; }
+}
 
 /* ── the steps ──────────────────────────────────────────────────────── */
 

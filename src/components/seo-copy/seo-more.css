@@ -258,10 +258,26 @@
 .sc-deck-pip.is-here { outline: 1px solid var(--ins-ink); outline-offset: 2px; }
 .sc-deck-count { font: 400 12.5px/1 'B612 Mono', ui-monospace, monospace; color: var(--ins-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* The site's Support button is fixed in the screen's bottom-right corner
+   (c4/livesupport.css: 44px wide, 14px in from the edge, 18px from 40rem).
+   On anything narrower than a laptop the deck's Next button lined up under
+   it, so whenever the deck's foot scrolled down to the bottom of the screen
+   the Support button covered part of Next (20 by 19px on a 375 phone,
+   measured 10 Dec 2026). --ls-clear is that button's inset and width plus
+   a gap. The deck sits centred, so (100vw - 100%) / 2 is its margin to the
+   screen's edge, and the controls step in just far enough to end that gap
+   left of the Support button at any width. 100vw counts a desktop
+   scrollbar (10px here, styles/marks.css), which eats half its width from
+   the gap, so from 40rem, where a mouse and a scrollbar are likely, the
+   gap is 16px; phones have no scrollbar taking room and get 8px. On wide
+   screens --deck-pad is already more than this, so nothing moves there. */
 .sc-deck-ctrl {
-  position: absolute; right: var(--deck-pad); bottom: 0; height: var(--deck-foot);
+  --ls-clear: 66px;
+  position: absolute; right: max(var(--deck-pad), calc(var(--ls-clear) - (100vw - 100%) / 2));
+  bottom: 0; height: var(--deck-foot);
   display: flex; align-items: center; gap: 0.5rem;
 }
+@media (min-width: 40rem) { .sc-deck-ctrl { --ls-clear: 78px; } }
 .sc-deck-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
   min-width: 44px; height: 44px; padding: 0; border-radius: 999px; cursor: pointer;
@@ -275,13 +291,14 @@
 .sc-deck-btn:active:not(:disabled) { transform: scale(0.96); }
 .sc-deck-btn:disabled { opacity: 0.3; cursor: default; }
 @media (max-width: 559.98px) {
-  .sc-deck-foot { padding-right: 7rem; }
+  .sc-deck-foot { gap: 0.7rem; padding-right: 9rem; }
   .sc-deck-btn--next { width: 44px; padding: 0; }
   .sc-deck-btn-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-/* Under 360px the squares and the count don't both fit beside the
-   buttons, so the count says where you are on its own. */
-@media (max-width: 359.98px) { .sc-deck-rail { display: none; } }
+/* Under 375px the squares and the count don't both fit beside the
+   buttons once they've stepped clear of the Support button, so the count
+   says where you are on its own. */
+@media (max-width: 374.98px) { .sc-deck-rail { display: none; } }
 
 /* the last slide: every check passing, and the ask */
 .sc-deck-done {
