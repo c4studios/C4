@@ -291,11 +291,14 @@
 
 /* the window onto the page, and the camera that moves behind it */
 .sc-view { position: relative; height: calc(var(--view-h, var(--ch)) * var(--u)); overflow: hidden; }
-.sc-view.cut-top { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(28 * var(--u))); mask-image: linear-gradient(to bottom, transparent 0, #000 calc(28 * var(--u))); }
+/* The top fade is longer than one result row (about 46 units) and clear for
+   its first 18, so a row the window cuts in half fades out instead of
+   reading as sliced by the rule under the search bar (12 Dec 2026). */
+.sc-view.cut-top { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent calc(18 * var(--u)), #000 calc(58 * var(--u))); mask-image: linear-gradient(to bottom, transparent 0, transparent calc(18 * var(--u)), #000 calc(58 * var(--u))); }
 .sc-view.cut-bottom { -webkit-mask-image: linear-gradient(to top, transparent 0, #000 calc(28 * var(--u))); mask-image: linear-gradient(to top, transparent 0, #000 calc(28 * var(--u))); }
 .sc-view.cut-top.cut-bottom {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 calc(28 * var(--u)), #000 calc(100% - 28 * var(--u)), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 calc(28 * var(--u)), #000 calc(100% - 28 * var(--u)), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent calc(18 * var(--u)), #000 calc(58 * var(--u)), #000 calc(100% - 28 * var(--u)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, transparent calc(18 * var(--u)), #000 calc(58 * var(--u)), #000 calc(100% - 28 * var(--u)), transparent 100%);
 }
 .sc-cam { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--ch) * var(--u)); }
 .sc-results.is-armed .sc-cam { will-change: transform; }
