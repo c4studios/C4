@@ -24,9 +24,11 @@
  *           piece of work move it up, hears that nobody can promise first
  *           place, reads five published prices, and starts.
  *  FIRST VIEWPORT Left: the h1 at display size, the lede, the red start
- *           button, "See the prices", the example switch. Right (a band
- *           below 1024px): the results page, your listing 11th, under the
- *           horizon, its key struck.
+ *           button, "See the prices", the example switch. Right (under the
+ *           intro below 1024px): the results page, your listing 11th, under
+ *           the horizon, its key struck, and under it the first of the five
+ *           steps, pressed through with Prev and Next (12 Dec 2026; it
+ *           pinned and followed the scroll until then).
  *  FORM     The brief's own climb. Seed 0cb90b57 dealt the AFL ladder, then
  *           the eye-level shelf; both failed on truth (invented points,
  *           bought placement), so the brief's direction is built, raised by

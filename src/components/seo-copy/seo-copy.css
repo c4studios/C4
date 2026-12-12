@@ -124,48 +124,42 @@
 /* ── the steps ──────────────────────────────────────────────────────── */
 
 .sc-steps { list-style: none; margin: 0; padding: 0; }
-.sc-step-text { max-width: 33rem; }
+.sc-step-text { max-width: 36rem; }
 .sc-step-h {
-  margin: 0 0 0.95rem;
+  margin: 0 0 0.7rem;
   font-weight: 680; font-stretch: 98%;
-  font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem); line-height: 1.05; letter-spacing: -0.026em;
+  font-size: clamp(1.45rem, 1.1rem + 1vw, 1.95rem); line-height: 1.08; letter-spacing: -0.024em;
   text-wrap: balance;
 }
-.sc-step-body { margin: 0; font-size: 1.125rem; line-height: 1.68; color: var(--prose, var(--c4-text)); text-wrap: pretty; }
-.sc-step-where { margin: 1.2rem 0 0; font: 400 13px/1.6 'B612 Mono', ui-monospace, monospace; color: var(--c4-text-muted); }
-/* the position, printed as words: in ink and bold while its step holds the
-   page, quieter while another step does */
-.sc-where { color: var(--c4-text); font-weight: 700; transition: color 0.25s ease; }
-.sc-climb.is-armed .sc-step:not(.is-on) .sc-where { color: var(--c4-text-muted); font-weight: 400; }
-.sc-step-who { margin: 0.4rem 0 0; font-size: 15px; line-height: 1.55; color: var(--c4-text-muted); text-wrap: pretty; }
+.sc-step-body { margin: 0; font-size: 1.0625rem; line-height: 1.62; color: var(--prose, var(--c4-text)); text-wrap: pretty; }
+.sc-step-where { margin: 0.95rem 0 0; font: 400 13px/1.6 'B612 Mono', ui-monospace, monospace; color: var(--c4-text-muted); }
+/* the position, printed as words */
+.sc-where { color: var(--c4-text); font-weight: 700; }
+.sc-step-who { margin: 0.35rem 0 0; font-size: 15px; line-height: 1.55; color: var(--c4-text-muted); text-wrap: pretty; }
 
 /* ── layouts ────────────────────────────────────────────────────────── */
 
-.sc-stage { margin: 0; }
+/* The results page has a frame of its own height, live or still, so the
+   swap from the static HTML's still to the live page moves nothing around
+   it. Sized so the frame and the step under it fit one screen together,
+   because the point is to watch the listing move as you press. */
+.sc-climb { --stage-h: clamp(250px, 36svh, 340px); }
+.sc-stage { position: relative; margin: 0; height: var(--stage-h); overflow: hidden; }
+.sc-stage-col { min-width: 0; }
+
+@media (min-width: 640px) {
+  .sc-climb { --stage-h: clamp(320px, 44svh, 460px); }
+}
 
 @media (min-width: 1024px) {
+  .sc-climb { --stage-h: clamp(320px, calc(100svh - 440px), 600px); }
   .sc-climb-grid {
-    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto auto 1fr;
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr;
     column-gap: clamp(2.5rem, 5.5vw, 6.5rem);
   }
   .sc-intro { grid-column: 1; grid-row: 1; padding-top: clamp(0rem, 1.5vh, 1.25rem); }
   .sc-try { grid-column: 1; grid-row: 2; align-self: start; }
   .sc-stage-col { grid-column: 2; grid-row: 1 / span 2; }
-  .sc-steps { grid-column: 1 / -1; grid-row: 3; }
-
-  /* armed: the page pins beside the steps for the whole climb */
-  .sc-climb.is-armed .sc-stage-col { grid-row: 1 / span 3; }
-  .sc-climb.is-armed .sc-steps { grid-column: 1; }
-  /* sized so it fits the first screen where it starts, under the section's
-     top padding, and still clears the bar once it sticks */
-  .sc-climb.is-armed .sc-stage {
-    position: sticky; top: 92px;
-    height: calc(100vh - var(--sc-top) - 28px); height: calc(100svh - var(--sc-top) - 28px); max-height: 900px;
-  }
-  .sc-climb.is-armed .sc-step { min-height: 84vh; min-height: 84svh; padding: 22vh 0 4vh; padding: 22svh 0 4svh; }
-  .sc-climb.is-armed .sc-step:first-child { padding-top: 26svh; }
-  /* the last step holds the finished page until its words have gone by */
-  .sc-climb.is-armed .sc-step:last-child { min-height: 132vh; min-height: 132svh; }
 }
 
 /* Between 1024 and 1280 the results page takes a little more of the row,
@@ -174,45 +168,91 @@
   .sc-climb-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: clamp(2rem, 4vw, 3.5rem); }
 }
 
-/* Narrow and armed: the page pins as a band across the top, under the nav
-   bar, and the steps pass under it. The band
-   sticks at the very top with the bar's height as padding, so when the bar
-   slides away there's still bench above the page, never the words. */
 @media (max-width: 1023.98px) {
   .sc-intro { margin-bottom: 0; }
-  .sc-climb.is-armed .sc-stage-col {
-    position: sticky; top: 0; z-index: 4;
-    margin: 0 calc(-1 * var(--sc-pad)) 0;
-    padding: 76px var(--sc-pad) 12px;
-    background: var(--c4-bg);
-    box-shadow: 0 1px 0 var(--c4-border);
-  }
-  .sc-climb.is-armed .sc-stage { height: min(38vh, 360px); height: min(38svh, 360px); }
-  .sc-climb.is-armed .sc-step { min-height: 72vh; min-height: 72svh; padding-top: 8svh; }
-  .sc-climb.is-armed .sc-step:last-child { min-height: 104vh; min-height: 104svh; }
-  .sc-climb.is-armed .sc-step-h { font-size: clamp(1.55rem, 1.1rem + 2vw, 2.1rem); }
-  /* focus that scrolls back up lands below the band, never under it */
-  .sc-climb.is-armed .sc-try { scroll-margin-top: calc(110px + min(38svh, 360px)); }
-  .sc-climb.is-armed .sc-chip, .sc-climb.is-armed .sc-step-text { scroll-margin-top: calc(110px + min(38svh, 360px)); }
-  .sc-climb.is-flat .sc-stage-col { margin-top: 2rem; }
-}
-@media (min-width: 768px) and (max-width: 1023.98px) {
-  .sc-climb.is-armed .sc-stage-col { padding-top: 88px; }
-}
-/* a tall screen (a tablet held upright) gives the band more of the page */
-@media (max-width: 1023.98px) and (min-height: 900px) {
-  .sc-climb.is-armed .sc-stage { height: min(42vh, 460px); height: min(42svh, 460px); }
-  .sc-climb.is-armed .sc-try, .sc-climb.is-armed .sc-chip, .sc-climb.is-armed .sc-step-text { scroll-margin-top: calc(110px + min(42svh, 460px)); }
+  .sc-stage-col { margin-top: clamp(1.75rem, 5vw, 2.5rem); }
 }
 
-/* Flat: every step carries its own still of the page. */
-.sc-climb.is-flat .sc-steps { display: grid; gap: clamp(3.5rem, 8vw, 6rem); margin-top: clamp(4rem, 9vw, 7rem); }
-.sc-climb.is-flat .sc-step {
-  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 1.6rem clamp(2.5rem, 5.5vw, 6.5rem); align-items: center;
+/* ── the press-through ──────────────────────────────────────────────────
+   One step at a time under the results page, in a horizontal scroll-snap
+   track, so a finger or a trackpad swipes it natively and a sideways wheel
+   moves it. The same build as the audit deck (seo-more.css), on the bench's
+   own ground. */
+.sc-press { position: relative; margin-top: clamp(1.1rem, 2.4vw, 1.6rem); }
+.sc-press .sc-steps {
+  display: flex; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-@media (max-width: 1023.98px) {
-  .sc-climb.is-flat .sc-step { grid-template-columns: minmax(0, 1fr); }
+.sc-press .sc-steps::-webkit-scrollbar { display: none; }
+/* Each step carries 8px of air either side, and the track reaches 8px past
+   the column to match, so the words still line up with the results page
+   while the next step's first letters (some overhang their box) stay out
+   of sight instead of showing as slivers at the edge. */
+.sc-press .sc-steps { margin: 0 -8px; }
+.sc-press .sc-step { flex: 0 0 100%; min-width: 0; padding: 0 8px; scroll-snap-align: start; scroll-snap-stop: always; }
+.sc-press .sc-steps:focus-visible { outline-offset: -3px; }
+.sc-still { display: none; }
+
+.sc-press-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 68px; margin-top: 1.1rem; border-top: 1px solid var(--c4-border);
+}
+/* the five places in the example, passed ones in ink and the one it holds
+   printed solid: the climb at a glance */
+.sc-press-ranks {
+  display: inline-flex; gap: 0.2rem; margin: 0;
+  font: 400 13px/1 'B612 Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums;
+}
+.sc-press-ranks span {
+  min-width: 2.15em; padding: 0.5em 0.3em; border-radius: 2px; text-align: center;
+  color: var(--c4-text-muted); transition: color 0.25s ease, background-color 0.25s ease;
+}
+.sc-press-ranks .is-done { color: var(--c4-text); }
+.sc-press-ranks .is-here { color: var(--c4-bg); background-color: var(--c4-text); }
+
+/* The site's Support button is fixed in the screen's bottom-right corner
+   (c4/livesupport.css: 44px wide, 14px in from the edge, 18px from 40rem).
+   The controls end at the frame's right edge, which sits
+   max(0, (100vw - 1320px) / 2) + --sc-pad in from the screen's, so they
+   step in by whatever that leaves short of the Support button plus a gap
+   (8px on phones, 16px from 40rem where a scrollbar may take 5px of it).
+   The same rule as the audit deck's controls. */
+.sc-press-ctrl {
+  --ls-clear: 66px;
+  display: flex; align-items: center; gap: 0.5rem;
+  margin-right: max(0px, calc(var(--ls-clear) - max(0px, (100vw - 1320px) / 2) - var(--sc-pad)));
+}
+@media (min-width: 40rem) { .sc-press-ctrl { --ls-clear: 78px; } }
+.sc-press-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-width: 44px; height: 44px; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--c4-border); background: transparent; color: var(--c4-text);
+  font: 600 14.5px/1 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, box-shadow 0.25s var(--sc-ease), transform 0.16s var(--sc-ease);
+}
+.sc-press-btn--next { padding: 0 1.05rem 0 1.3rem; border-color: var(--c4-text); background: var(--c4-text); color: var(--c4-bg); }
+.sc-press-btn:hover:not(:disabled) { border-color: var(--c4-text); }
+.sc-press-btn--next:hover:not(:disabled) { box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.6); }
+.sc-press-btn:active:not(:disabled) { transform: scale(0.96); }
+.sc-press-btn:disabled { opacity: 0.3; cursor: default; }
+/* The site's focus mark (styles/marks.css) squares the corners; keep the pill. */
+.sc-press .sc-press-btn:focus-visible { border-radius: 999px; }
+@media (max-width: 559.98px) {
+  .sc-press-btn--next { width: 44px; padding: 0; }
+  .sc-press-btn-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* Under 375px the five places and the buttons don't both fit once the
+   buttons have stepped clear of the Support button; the step's own words
+   still say where the listing sits. */
+@media (max-width: 374.98px) { .sc-press-ranks { display: none; } }
+
+/* Without a script the steps stack, each with its own still of the
+   results, and there's nothing to press. */
+@media (scripting: none) {
+  .sc-press .sc-steps { display: grid; gap: clamp(3rem, 7vw, 4.5rem); overflow: visible; scroll-snap-type: none; }
+  .sc-still { display: block; margin-top: 1.4rem; }
+  .sc-press-foot { display: none; }
 }
 
 /* ── the results page ───────────────────────────────────────────────── */
@@ -601,54 +641,3 @@
   .sc-results .sc-tick, .sc-results .sc-sel, .sc-results .sc-ink { transition: none !important; }
 }
 
-/* ── before the climb arms (15 Oct 2026) ────────────────────────────────
-   The browser keeps the prerendered page, which is the flat climb, and the
-   climb arms once the app has hydrated it. In a window it will arm in
-   (JavaScript on, motion allowed, 560px tall, as Climb.jsx reads it), the
-   flat climb takes the armed geometry from its first paint: the results
-   page sits in the pinned frame it will have, and the steps take their
-   armed spacing without their stills. So nothing below the page moves when
-   the climb takes over; only the example inside the frame changes, from
-   the bars in the HTML to the live page. Without JavaScript, with reduced
-   motion, or in a short window, the flat climb is as it was. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-  .sc-climb.is-flat .sc-stage { overflow: hidden; }
-  .sc-climb.is-flat .sc-still { display: none; }
-  .sc-climb.is-flat .sc-steps { display: block; gap: 0; margin-top: 0; }
-  .sc-climb.is-flat .sc-step { display: block; }
-  .sc-climb.is-flat .sc-where { color: var(--c4-text-muted); font-weight: 400; }
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 1024px) {
-  .sc-climb.is-flat .sc-stage-col { grid-row: 1 / span 3; }
-  .sc-climb.is-flat .sc-steps { grid-column: 1; }
-  .sc-climb.is-flat .sc-stage {
-    position: sticky; top: 92px;
-    height: calc(100vh - var(--sc-top) - 28px); height: calc(100svh - var(--sc-top) - 28px); max-height: 900px;
-  }
-  .sc-climb.is-flat .sc-step { min-height: 84vh; min-height: 84svh; padding: 22vh 0 4vh; padding: 22svh 0 4svh; }
-  .sc-climb.is-flat .sc-step:first-child { padding-top: 26svh; }
-  .sc-climb.is-flat .sc-step:last-child { min-height: 132vh; min-height: 132svh; }
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-width: 1023.98px) {
-  .sc-climb.is-flat .sc-stage-col {
-    position: sticky; top: 0; z-index: 4;
-    margin: 0 calc(-1 * var(--sc-pad)) 0;
-    padding: 76px var(--sc-pad) 12px;
-    background: var(--c4-bg);
-    box-shadow: 0 1px 0 var(--c4-border);
-  }
-  .sc-climb.is-flat .sc-stage { height: min(38vh, 360px); height: min(38svh, 360px); }
-  .sc-climb.is-flat .sc-step { min-height: 72vh; min-height: 72svh; padding-top: 8svh; }
-  .sc-climb.is-flat .sc-step:last-child { min-height: 104vh; min-height: 104svh; }
-  .sc-climb.is-flat .sc-step-h { font-size: clamp(1.55rem, 1.1rem + 2vw, 2.1rem); }
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 768px) and (max-width: 1023.98px) {
-  .sc-climb.is-flat .sc-stage-col { padding-top: 88px; }
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 900px) and (max-width: 1023.98px) {
-  .sc-climb.is-flat .sc-stage { height: min(42vh, 460px); height: min(42svh, 460px); }
-}
