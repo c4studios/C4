@@ -204,17 +204,22 @@ const sections = [
       'If we email you about our services, we found your work address the way section 2 describes. Each of those emails has a link to stop them. It opens a page where one press takes you off our list. You can also reply and ask, or email us at any time. Your address then goes on a do-not-email list that we share with C4Site, our AI training business, so neither business emails you again. We may also stop emailing everyone at your business. We keep your address, and sometimes your business’s web address, on that list so we never contact you by mistake.',
   },
   {
-    title: '11. Complaints',
+    title: '11. Software that helps us decide things',
+    content:
+      'Some of our software uses personal information to make, or help us make, decisions. Our forms’ spam checks decide on their own whether a message looks automated. They go by how the form was filled in and how many messages came from one IP address, and Cloudflare Turnstile (section 4) can also turn a message away. A message that fails isn’t delivered to us. Our outreach software has Claude score each business’s public website and mark whether we might be able to help it. It also stops emailing an address on its own when an email bounces or a reply says no. A person reads every email before it goes. Email us if you’d like a decision explained or looked at again.',
+  },
+  {
+    title: '12. Complaints',
     content:
       'If you believe we have mishandled your personal information, please contact us first and we will work to resolve it. If you are not satisfied with our response, you can contact the Office of the Australian Information Commissioner (OAIC) at oaic.gov.au.',
   },
   {
-    title: '12. Changes to this policy',
+    title: '13. Changes to this policy',
     content:
       'We may update this policy from time to time by publishing a revised version on the Site. The "Effective date" above will change when we do. Your continued use of the Site after an update takes effect means you accept the revised policy.',
   },
   {
-    title: '13. Contact us',
+    title: '14. Contact us',
     email: {
       before: 'Questions about this policy, or a request about your personal information? Email ',
       address: 'caleb@c4studios.com.au',
