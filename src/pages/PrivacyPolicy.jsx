@@ -23,11 +23,16 @@ const CHECKED_ON = '12 December 2026';
 
    12 Dec 2026: sections 2, 3, 5, 6 and 10 now describe the Lead Engine's
    web design outreach, read from its live source (C4-Internal/lead-engine/
-   functions-live): engine-scraper reads Yellow Pages listings, engine-research
-   reads each business's homepage, contact and about pages and sends that text to
-   Claude (Anthropic), engine-email-finder looks for a published address, and
-   engine-outreach makes drafts in caleb@c4studios.com.au that a person sends,
-   each with an unsubscribe link. Opt-outs go on one ledger shared with C4Site.
+   functions-live): engine-scraper reads Yellow Pages listings (and falls back to
+   asking Claude for businesses), job-scanner reads job ads, engine-research
+   sends each business's homepage text to Claude for its scores and searches its
+   contact and about pages for addresses, engine-email-finder looks for a
+   published address, engine-outreach sends replies to Claude to sort and draft,
+   and makes drafts in caleb@c4studios.com.au that a person sends. Outreach
+   drafts carry an unsubscribe link that opens a confirm page. Opt-outs go on one
+   ledger shared with C4Site, and triggers can block the whole domain (DEPLOY.md).
+   linkedin-note-drafter sends a person's name, role and company to Claude.
+   A fresh review on 12 Dec 2026 tested every sentence against this source.
    The Lead Engine's Supabase project is in ap-southeast-2 (Sydney), read with
    get_project on 12 Dec 2026. Uploads are off in production (/api/config),
    so section 2 says "files you send us". C4-Internal/cookies/FINDINGS-2026-12-12.md
@@ -72,7 +77,7 @@ const sections = [
       },
       {
         term: 'Information about businesses we may contact',
-        def: 'We look for businesses that might want our help, in public listings such as the Yellow Pages and on their own websites. We keep the business’s name, website, phone number and town, and a work email address it publishes, which can be a person’s. Sometimes we also note the name and role of someone who works there, where they’re published, such as on the business’s own website. We use Claude, an AI model made by Anthropic, to read a business’s public website, find its published contact details and help us write to it. A person reads every email before it goes, and sends it from our own mailbox. Section 10 says how to stop our emails.',
+        def: 'We look for businesses that might want our help. We find them in public listings such as the Yellow Pages, in job ads, on their own websites, and by asking Claude, an AI model made by Anthropic, to suggest businesses in a trade. We keep the business’s name, website, phone number and town, and a work email address for it, usually one published on its website. That address can be a person’s. Sometimes we also note the name and role of someone who works there, where they’re published. We keep our notes on each business too, such as how its website scores and whether we think it needs our help. Claude reads the text of a business’s home page to make those notes, and helps us find its contact details and write to it. If you reply, we keep your reply, and Claude reads it to sort it and to help us draft an answer. If we write to someone on LinkedIn, Claude gets their name, role and company to help write the note. A person reads every email before it goes, and sends it from our own mailbox. Section 10 says how to stop our emails.',
       },
     ],
   },
@@ -108,7 +113,7 @@ const sections = [
       },
       {
         term: 'Our own visit counter',
-        def: <>When you open a page, our server records its address, the website that sent you (if your browser shares it), your country and your browser’s user-agent string, which is the line your browser sends to name itself and your operating system. Our host works out your country from your IP address. The counter also records a few clicks on the home page and in the menu. A random number, stored as <Key>c4_sid</Key>, links the pages you open in one tab. Your browser deletes it when you close the tab, and we keep it with the counts. We don’t keep your IP address with any of this. When someone scans one of our business cards, we record which card it was, the browser’s user-agent string, the country and the time. We use these counts to see which pages people read and how they found us.</>,
+        def: <>When you open a page, our server records its address, the website that sent you (if your browser shares it), your country and your browser’s user-agent string, which is the line your browser sends to name itself and your operating system. Our host works out your country from your IP address. The counter also records a few clicks on the home page and in the menu. A random number, stored as <Key>c4_sid</Key>, links the pages you open in one tab. Your browser deletes it when you close the tab, and we keep it with the counts. We don’t keep your IP address with any of this. When someone opens our business card’s welcome page, usually by scanning a card, we record which card it was if the link says, the browser’s user-agent string, the country and the time. We use these counts to see which pages people read and how they found us.</>,
       },
       {
         term: 'Cloudflare Web Analytics',
@@ -167,7 +172,8 @@ const sections = [
       'our booking provider (Cal.com), when you book a call;',
       'the host of our concept sites (Vercel), when you open one with Try it live;',
       'our AI provider (Anthropic), which reads businesses’ public websites and helps us write emails, as section 2 describes;',
-      'our database, file storage and email providers, used to receive and manage your enquiries and files, and to keep our list of businesses and the do-not-email list (Supabase, in Sydney); and',
+      'our database, file storage and email providers, used to receive and manage your enquiries and files;',
+      'the database that holds our list of businesses, their replies and the do-not-email list (Supabase, in Sydney); and',
       'professional advisers or authorities where we are required or permitted by law.',
     ],
     outro: 'Each provider is engaged to handle information only for the purposes we specify.',
@@ -175,7 +181,7 @@ const sections = [
   {
     title: '6. Overseas disclosure',
     content:
-      'Some of our service providers store or process information on servers outside Australia, mainly in the United States. Cloudflare, which hosts the Site, is a US company and runs servers in many countries. Resend, which delivers the emails our forms send us, processes them in the United States. Anthropic, our AI provider, is a US company. Where that happens, we take reasonable steps to ensure the information is handled consistently with the Australian Privacy Principles and this policy.',
+      'Some of our service providers store or process information on servers outside Australia, mainly in the United States. Our host Cloudflare and our AI provider Anthropic are US companies, and Cloudflare also runs servers in many other countries. Resend processes the emails our forms send us in the United States. Where that happens, we take reasonable steps to ensure the information is handled consistently with the Australian Privacy Principles and this policy.',
   },
   {
     title: '7. How we keep it safe',
@@ -195,7 +201,7 @@ const sections = [
   {
     title: '10. Direct marketing',
     content:
-      'If we email you about our services, we found your work address on your business’s public listing or website, as section 2 describes. Every email has a link to stop them, and one press is enough. You can also reply and ask, or email us at any time. Your address then goes on a do-not-email list that we share with C4Site, our AI training business, so neither business emails you again. We keep that one address on the list so we never contact you by mistake. If you ask where we found your details, we’ll tell you.',
+      'If we email you about our services, we found your work address the way section 2 describes. Each of those emails has a link to stop them. It opens a page where one press takes you off our list. You can also reply and ask, or email us at any time. Your address then goes on a do-not-email list that we share with C4Site, our AI training business, so neither business emails you again. We may also stop emailing everyone at your business. We keep your address, and sometimes your business’s web address, on that list so we never contact you by mistake.',
   },
   {
     title: '11. Complaints',
