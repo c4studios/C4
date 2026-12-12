@@ -1,25 +1,36 @@
 /*
  * The opening of /seo-and-copywriting and the page's one authored moment:
  * the climb. The results page (Results.jsx) holds an example search; your
- * listing starts at the top of page two, and each piece of work in the
- * column beside it moves it up, until it's first.
+ * listing starts at the top of page two, and each piece of work moves it
+ * up, until it's first.
  *
- * Armed (motion allowed, and a window at least 560px tall), the page pins
- * beside the steps from 1024px wide, or as a band across the top below
- * that, and the scroll drives it directly. Each step holds a position while
- * its words are read; between two steps the listing travels, overtaking the
- * results it passes one at a time, and it moves with a little weight (the
- * value it draws follows the scroll through a short damping). Nothing is
- * re-rendered while it moves: positions are written straight to the page.
+ * Pressed through, not scrolled (12 Dec 2026). Until then the page pinned
+ * beside the steps, or as a band across the top of a phone, and the scroll
+ * drove it: 5.4 phone screens, and in a short window the pinned card sat
+ * over the words (row 450; Caleb's standing rule is no sticky stages). Now
+ * nothing pins. The results page sits in a frame of its own size, and under
+ * it (in the same column from 1024px) one step is shown at a time: what the
+ * work is, where the listing now sits, and which plans do it. Prev and Next,
+ * the arrow keys, a swipe or a sideways wheel move between the five steps,
+ * the same way the example audit's deck moves (Audit.jsx).
  *
- * Flat (the prerenderer, reduced motion, or a window too short to pin), the
- * page doesn't move at all: the opening shows the starting point, and every
- * step carries its own still of the results. The words never depend on the
- * motion; each step says where the listing sits in plain text, so the climb
- * is never announced as it moves. The one thing announced, politely, is a
- * change of example search, because the visitor asked for it.
+ * How it moves. The steps are slides in a horizontal scroll-snap track, so
+ * swiping is native. The listing follows the track's position, not the
+ * button: as the track travels from one step to the next, the listing
+ * travels from one place to the next, overtaking the results it passes one
+ * at a time, with a little weight (it follows through a short damping).
+ * Nothing re-renders while it moves: positions are written straight to the
+ * page. With reduced motion the track jumps and the listing jumps with it.
+ *
+ * Without a script (and in the static HTML until the page hydrates with
+ * scripting off) the steps stack as a list, each with its own still of the
+ * results, and every step says where the listing sits in plain text. With
+ * a script, the static HTML is already laid out as the press-through, so
+ * nothing moves when the page takes over: only the example inside the frame
+ * changes, from the bars in the HTML to the live page.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Link } from '@/components/c4/SiteLink';
 import useStaticMode from '@/hooks/useStaticMode';
 import { PRERENDER, useHydrated, useMediaQuery } from '@/lib/hydration';
@@ -28,13 +39,9 @@ import { createPageUrl } from '@/utils';
 import Results, { ordinal } from './Results';
 import { EXAMPLES, RANKS } from './examples';
 
-const TALL_ENOUGH = '(min-height: 560px)';
 const WIDE = '(min-width: 1024px)';
 const COMPACT = '(max-width: 639.98px)';
 const START = createPageUrl('StartProject');
-
-const clamp01 = (v) => Math.min(1, Math.max(0, v));
-const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10); // smootherstep
 
 const STEPS = [
   {
@@ -68,6 +75,7 @@ const STEPS = [
     where: '',
   },
 ];
+const LAST = STEPS.length - 1;
 
 const byKey = Object.fromEntries(seoPackages.map((p) => [p.key, p]));
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
@@ -157,85 +165,159 @@ function useMedia(query, enabled = true) {
   return enabled && on;
 }
 
+/* Step i (0 to 4) puts the listing at RANKS[i + 1]; RANKS[0] is where it
+   starts, before any work, which is the same place as the first step. */
+const rankOf = (i) => RANKS[i + 1];
+/* The listing's place for a track position p, 0 to LAST, between steps. */
+const rankAt = (p) => {
+  const q = Math.max(0, Math.min(LAST, p));
+  const i = Math.min(LAST - 1, Math.floor(q));
+  return rankOf(i) + (rankOf(i + 1) - rankOf(i)) * (q - i);
+};
+const trackPos = (track) => track.scrollLeft / Math.max(1, track.clientWidth);
+const nearest = (track) => Math.max(0, Math.min(LAST, Math.round(trackPos(track))));
+const say = (i) => `Step ${i + 1} of ${STEPS.length}. ${STEPS[i].title}. In the example your listing is now ${ordinal(rankOf(i))}.`;
+
 export default function Climb() {
   const staticMode = useStaticMode();
   const hydrated = useHydrated();
   /* The illustration's words are bars in the static HTML (the results are
      made up), and so while the page hydrates; then the words. */
   const skeleton = PRERENDER || !hydrated;
-  const armed = useMedia(TALL_ENOUGH, !staticMode);
+  const live = hydrated && !PRERENDER; // the controls work; never in the static HTML
   const wide = useMedia(WIDE);
   const compact = useMedia(COMPACT);
   const [exKey, setExKey] = useState(EXAMPLES[0].key);
   const ex = EXAMPLES.find((e) => e.key === exKey) || EXAMPLES[0];
-  const [step, setStep] = useState(0);
+  const [at, setAt] = useState(0);
   const [said, setSaid] = useState('');
+  const [announce, setAnnounce] = useState('');
   const stageApi = useRef(null);
-  const stageRef = useRef(null);
-  const stepRefs = useRef([]);
-  const stepNow = useRef(0);
+  const trackRef = useRef(null);
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
+  const aimRef = useRef(null); // the step a button press is scrolling to
+  const refocusRef = useRef(null); // the button to take focus once the step has changed
+  const staticRef = useRef(staticMode);
+  staticRef.current = staticMode;
+  const atRef = useRef(0);
+  atRef.current = at;
 
-  /* The scroll drives the climb. Each step's words hold a position; the
-     listing travels between two of them while the next step's heading rises
-     to the reading line (56% down the screen beside the steps, or 42% of the
-     way down the room under the band). */
+  /* The track drives the listing. Every scroll of the track (a press, a
+     swipe, a wheel) sets where the listing should be; each frame it moves a
+     share of the way there, so it travels with a little weight and settles. */
   useEffect(() => {
-    if (!armed) { stepNow.current = 0; setStep(0); return undefined; }
-    const wideMq = window.matchMedia(WIDE);
+    const track = trackRef.current;
+    if (!live || !track) return undefined;
     let raf = 0;
     let last = 0;
-    let drawn = RANKS[0];
+    let rest = 0;
+    let drawn = rankAt(trackPos(track));
     let placed = NaN; // what the page was last drawn at; a hold redraws nothing
+    let width = -1; // the track's width the last time its step was squared up
 
-    const progress = () => {
-      const vh = window.innerHeight;
-      let line = vh * 0.56;
-      let travel = vh * 0.32;
-      if (!wideMq.matches && stageRef.current) {
-        const b = stageRef.current.getBoundingClientRect().bottom;
-        line = b + (vh - b) * 0.42;
-        travel = Math.max(90, (vh - b) * 0.5);
-      }
-      let p = 0;
-      stepRefs.current.forEach((el) => {
-        if (!el) return;
-        p += smooth(clamp01((line + travel - el.getBoundingClientRect().top) / travel));
-      });
-      return p;
+    /* A swipe or a wheel can reach either end while a button has focus.
+       That button is about to be disabled, so focus moves to the other one
+       as the step changes, the way a press already does (review, 12 Dec 2026). */
+    const holdFocus = (i) => {
+      const f = document.activeElement;
+      if (i === LAST && f === nextRef.current) refocusRef.current = prevRef;
+      else if (i === 0 && f === prevRef.current) refocusRef.current = nextRef;
     };
+    const settle = (i) => { holdFocus(i); setAt(i); };
 
     const frame = (t) => {
       raf = 0;
-      const p = progress();
-      const i = Math.min(RANKS.length - 2, Math.floor(p));
-      const target = RANKS[i] + (RANKS[i + 1] - RANKS[i]) * (p - i);
-      const dt = last ? Math.min(48, t - last) : 16;
-      drawn += (target - drawn) * (1 - Math.exp(-dt / 85));
-      if (Math.abs(target - drawn) < 0.002) drawn = target;
+      const target = rankAt(trackPos(track));
+      if (staticRef.current) {
+        drawn = target;
+      } else {
+        const dt = last ? Math.min(48, t - last) : 16;
+        drawn += (target - drawn) * (1 - Math.exp(-dt / 140));
+        if (Math.abs(target - drawn) < 0.002) drawn = target;
+      }
       if (stageApi.current && drawn !== placed) { stageApi.current.place(drawn); placed = drawn; }
-      const s = Math.min(STEPS.length, Math.floor(p + 0.5));
-      if (s !== stepNow.current) { stepNow.current = s; setStep(s); }
+      if (aimRef.current === null) settle(nearest(track));
       if (drawn !== target) { last = t; raf = requestAnimationFrame(frame); } else { last = 0; }
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const onScroll = () => {
+      kick();
+      clearTimeout(rest);
+      rest = setTimeout(() => {
+        const i = nearest(track);
+        const swiped = aimRef.current === null;
+        aimRef.current = null;
+        if (swiped) { settle(i); setAnnounce(say(i)); } else setAt(i);
+      }, 130);
+    };
     /* a resize can change the scale, so the next frame redraws whatever it is */
     const resized = () => { placed = NaN; kick(); };
+    /* A resize or a rotation changes the track's width while scrollLeft keeps
+       its old pixels, which lands between steps or on the wrong one (review,
+       12 Dec 2026: 768 to 1024 took step 3 to step 4). So whenever the width
+       changes, the track is squared back up on the step it was showing. It
+       counts as a press, so it says nothing. */
+    const squareUp = () => {
+      const w = track.clientWidth;
+      if (!w || w === width) return;
+      width = w;
+      const n = atRef.current;
+      if (Math.abs(track.scrollLeft - n * w) > 1) {
+        aimRef.current = n;
+        track.scrollTo({ left: n * w, behavior: 'auto' });
+      }
+      resized();
+    };
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(squareUp) : null;
+    if (ro) ro.observe(track);
 
-    /* the first frame lands where the scroll already is, with no travel */
-    const p0 = progress();
-    const i0 = Math.min(RANKS.length - 2, Math.floor(p0));
-    drawn = RANKS[i0] + (RANKS[i0 + 1] - RANKS[i0]) * (p0 - i0);
     kick();
-    window.addEventListener('scroll', kick, { passive: true });
+    track.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', resized);
     const fonts = typeof document !== 'undefined' && document.fonts && document.fonts.ready;
     if (fonts) fonts.then(resized, () => {});
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', kick);
+      clearTimeout(rest);
+      track.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', resized);
+      if (ro) ro.disconnect();
     };
-  }, [armed, wide]);
+  }, [live, wide, compact]);
+
+  const go = useCallback((to) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const n = Math.max(0, Math.min(LAST, to));
+    if (n === at) return;
+    /* Focus inside a step that's about to go inert, or on a button that's
+       about to be disabled, would fall to the page and take the arrow keys
+       with it. It moves to the control that still works. */
+    const focused = document.activeElement;
+    const leaving = track.children[at];
+    if ((leaving && leaving.contains(focused)) || (n === LAST && focused === nextRef.current) || (n === 0 && focused === prevRef.current)) {
+      refocusRef.current = n > 0 ? prevRef : nextRef;
+    }
+    aimRef.current = n;
+    setAt(n);
+    setAnnounce(say(n));
+    track.scrollTo({ left: n * track.clientWidth, behavior: staticMode ? 'auto' : 'smooth' });
+  }, [at, staticMode]);
+
+  useLayoutEffect(() => {
+    const target = refocusRef.current;
+    refocusRef.current = null;
+    target?.current?.focus({ preventScroll: true });
+  }, [at]);
+
+  const onKeyDown = (e) => {
+    if (!live || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: LAST }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    go(to);
+  };
 
   const choose = (e) => {
     setExKey(e.key);
@@ -243,7 +325,7 @@ export default function Climb() {
   };
 
   return (
-    <section className={`sc-climb ${armed ? 'is-armed' : 'is-flat'}`} aria-labelledby="sc-h1">
+    <section className={`sc-climb${live ? ' is-live' : ''}`} aria-labelledby="sc-h1">
       <div className="sc-frame sc-climb-grid">
         <header className="sc-intro">
           <h1 className="sc-h1" id="sc-h1">SEO and copywriting in Perth</h1>
@@ -258,20 +340,86 @@ export default function Climb() {
         </header>
 
         <div className="sc-stage-col">
-          <figure className="sc-stage" ref={stageRef}>
-            {/* Keyed, so arming swaps in a fresh results page rather than
-                reshaping the still one in place: on a prerendered page the
-                still is on screen when the climb arms, and reshaping it counted
-                as a layout shift (15 Oct 2026). */}
-            {armed ? (
-              <Results key="armed" ref={stageApi} ex={ex} step={step} compact={compact} foot={wide} typing />
+          <figure className="sc-stage">
+            {/* Keyed, so going live swaps in a fresh results page rather than
+                reshaping the still one in place (15 Oct 2026). The frame has
+                its own height either way, so nothing around it moves. */}
+            {live ? (
+              <Results key="live" ref={stageApi} ex={ex} step={at + 1} compact={compact} foot={wide} typing />
             ) : (
-              <Results key="still" ex={ex} step={0} still skeleton={skeleton} compact={compact} />
+              <Results key="still" ex={ex} step={1} still skeleton={skeleton} compact={compact} windowH={compact ? 380 : 400} foot={wide} />
             )}
             <figcaption className="sr-only">
               {`An example search for “${ex.query}”. Your business starts ${ordinal(RANKS[0])}, at the top of page two, and each step below moves it up.`}
             </figcaption>
           </figure>
+
+          <div
+            className="sc-press"
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="What each piece of work does to your listing"
+            onKeyDown={onKeyDown}
+          >
+            {/* The controls sit straight under the picture, so the listing
+                and Next share the first screen and you watch it move as you
+                press (review, 12 Dec 2026: under the words, Next fell below
+                the fold on most laptops). */}
+            <div className="sc-press-foot">
+              {/* the five places, passed ones in ink: the climb at a glance */}
+              <p className="sc-press-ranks" aria-hidden="true">
+                {STEPS.map((s, i) => (
+                  <span key={s.key} className={i < at ? 'is-done' : i === at ? 'is-here' : undefined}>{rankOf(i)}</span>
+                ))}
+              </p>
+              <div className="sc-press-ctrl">
+                <button
+                  type="button" ref={prevRef} className="sc-press-btn" aria-label="Previous step"
+                  disabled={!live || at === 0} onClick={() => go(at - 1)}
+                >
+                  <ArrowLeft size={18} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+                <button
+                  type="button" ref={nextRef} className="sc-press-btn sc-press-btn--next"
+                  disabled={!live || at === LAST} onClick={() => go(at + 1)}
+                >
+                  <span className="sc-press-btn-word">Next step</span>
+                  <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            {/* Chrome makes a scroller with nothing focusable in it a Tab
+                stop of its own. Once the buttons work, the track stays out of
+                the Tab order. */}
+            <ol className="sc-steps" ref={trackRef} tabIndex={live ? -1 : undefined}>
+              {STEPS.map((s, i) => (
+                <li
+                  key={s.key}
+                  className={`sc-step${i === at ? ' is-on' : ''}`}
+                  aria-roledescription="slide"
+                  aria-label={`Step ${i + 1} of ${STEPS.length}`}
+                  inert={live && i !== at ? '' : undefined}
+                >
+                  <div className="sc-step-text">
+                    <h2 className="sc-step-h">{s.title}</h2>
+                    <p className="sc-step-body">{s.body}</p>
+                    <p className="sc-step-where">
+                      In the example: <b className="sc-where">{ordinal(rankOf(i))}</b>
+                      {s.where ? `, ${s.where}` : ''}.
+                    </p>
+                    <WhoDoesIt step={s.key} />
+                  </div>
+                  {!live ? (
+                    <div className="sc-still">
+                      <Results ex={ex} step={i + 1} still skeleton={skeleton} compact={compact} windowH={compact ? 380 : 400} query={false} foot={false} />
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+            <p className="sr-only" aria-live="polite">{announce}</p>
+          </div>
         </div>
 
         <div className="sc-try">
@@ -291,35 +439,10 @@ export default function Climb() {
           </div>
           <p className="sc-try-note">
             The search is an example. The other results are stand-ins, and in real life the climb takes months.
-            {armed ? ' Scroll down and watch what each piece of work does to your listing.' : ' Each step below shows where your listing sits once that work is done.'}
+            {live ? ' Go through the steps and watch what each piece of work does to your listing.' : ' Each step shows where your listing sits once that work is done.'}
           </p>
           <p className="sr-only" aria-live="polite">{said}</p>
         </div>
-
-        <ol className="sc-steps">
-          {STEPS.map((s, i) => {
-            const rank = RANKS[i + 1];
-            const on = armed && step === i + 1;
-            return (
-              <li key={s.key} className={`sc-step${on ? ' is-on' : ''}`}>
-                <div className="sc-step-text" ref={(el) => { stepRefs.current[i] = el; }}>
-                  <h2 className="sc-step-h">{s.title}</h2>
-                  <p className="sc-step-body">{s.body}</p>
-                  <p className="sc-step-where">
-                    In the example: <b className="sc-where">{ordinal(rank)}</b>
-                    {s.where ? `, ${s.where}` : ''}.
-                  </p>
-                  <WhoDoesIt step={s.key} />
-                </div>
-                {!armed ? (
-                  <div className="sc-still">
-                    <Results ex={ex} step={i + 1} still skeleton={skeleton} compact={compact} windowH={compact ? 380 : 400} query={false} foot={false} />
-                  </div>
-                ) : null}
-              </li>
-            );
-          })}
-        </ol>
       </div>
     </section>
   );
