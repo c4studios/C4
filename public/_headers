@@ -4,6 +4,9 @@
 # Comments here must start with #. This one was a /* */ block until 3 Dec 2026,
 # and wrangler read its lines as three invalid header rules.
 
+# The Content-Security-Policy for /* is added to dist/_headers at build time by
+# scripts/csp-headers.mjs, which hashes the built pages' inline scripts. Don't
+# add one here (site_issues 395).
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
