@@ -107,6 +107,27 @@ const scrollToY = (y) => async (page) => {
   await page.waitForTimeout(900);
 };
 
+/* Puts the top of an element right under a fixed header, so no strip of the
+   section before it shows (Brady Electrical). With `panel` set it climbs from
+   the element to the first box with a background of its own and uses that,
+   for a heading that sits in a coloured panel under tall photos. */
+const atHeader = (selector, { panel = false } = {}) => async (page) => {
+  await page.evaluate(([sel, pnl]) => {
+    let el = document.querySelector(sel);
+    if (!el) return;
+    if (pnl) {
+      while (el.parentElement && el !== document.body) {
+        const bg = getComputedStyle(el).backgroundColor;
+        if (bg && bg !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(bg)) break;
+        el = el.parentElement;
+      }
+    }
+    const head = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
+    scrollTo(0, Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - head)));
+  }, [selector, panel]);
+  await page.waitForTimeout(900);
+};
+
 /* Evidence Advisory's home page opens on a 3D phone in pieces, which go back
    together as the reader scrolls through the pinned first screen. If the 3D
    scene fails, the site shows "This page couldn't load" instead. eaCheck then
@@ -989,6 +1010,43 @@ export const CONFIGS = {
          the other two phone frames show the logo. Those two end on a photo
          with no words cut, so they stay at the top of the page. */
       { id: '03-lab-builds', route: '/lab-builds/', mobileOnly: true, action: scrollToY(56), caption: 'On a phone the lab builds page opens on a photo of a forensic laboratory’s sign' },
+    ],
+  },
+
+  // Brady Electrical, first shot with this script on 10 Dec 2026, the night its
+  // redesign went live (brady-electrical PR #4, squash-merged as 109c713). The
+  // site is built around the photos from Brady's branding shoot now, so every
+  // frame of the old design (first shot 9 Aug 2026) is replaced. 03-standard is
+  // retired: the commissioning certificate it showed is gone. The quote form
+  // emails Brady, so getOnly refuses anything that could send it, and nothing is
+  // typed into it. reducedMotion shoots the pages at rest: the opening photos
+  // show in colour at once and the feeder map is already energised. Captions
+  // match caseStudyData.jsx.
+  'bradyelectrical-com-au': {
+    site: 'https://www.bradyelectrical.com.au',
+    getOnly: true,
+    reducedMotion: true,
+    block: [/\/_vercel\/(insights|speed-insights)\/|google-analytics\.com|googletagmanager\.com/],
+    targets: [
+      { id: '01-hero', route: '/', desktopOnly: true, caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with Brady’s years on the tools and its warranty on a charcoal strip underneath' },
+      { id: '02-services', route: '/', desktopOnly: true, action: atHeader('#services'), caption: 'Services — the first two of four service cards, each opening on its own photo' },
+      /* The section starts on two tall photos and is taller than the screen.
+         Climbing from the heading lands on the section's own top, so the frame
+         holds both photos and the start of the charcoal panel under them. */
+      { id: '03-four-words', route: '/', desktopOnly: true, action: atHeader('#why-heading', { panel: true }), caption: 'Built on four words — an underground control panel beside a wall-mounted head unit, above the line “Same standard, same care.”' },
+      { id: '04-recent-work', route: '/', desktopOnly: true, selector: '#recent-work', caption: 'Recent work — the gallery opens on three of its ten photos, each labelled with the job and its type' },
+      /* Desktop only: on a phone the map comes after the seven questions. */
+      { id: '05-coverage', route: '/', desktopOnly: true, selector: '#faq', caption: 'Questions — the Perth feeder map sits beside the FAQ, which starts with “Do you cover my suburb?”' },
+      { id: '06-contact', route: '/', desktopOnly: true, selector: '#contact', caption: 'Contact — the quote form sits beside a photo of the phone number printed on a Brady work shirt' },
+      { id: '07-air-conditioning', route: '/air-conditioning', desktopOnly: true, caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the call button' },
+      { id: '08-careers', route: '/careers', desktopOnly: true, caption: 'Careers — “Good sparks, wanted.” sits above four portraits of the crew' },
+      { id: '01-hero', route: '/', mobileOnly: true, caption: 'Mobile — the photos stack under the headline, with a call and quote bar pinned to the foot of the screen' },
+      { id: '02-services', route: '/', mobileOnly: true, action: atHeader('#services'), caption: 'Mobile — each service card stacks to one column with its photo above the words' },
+      { id: '03-four-words', route: '/', mobileOnly: true, action: atHeader('#why-heading', { panel: true }), caption: 'Mobile — the two photos sit above the charcoal panel, where the four words begin' },
+      { id: '04-recent-work', route: '/', mobileOnly: true, selector: '#recent-work', caption: 'Mobile — the gallery photos keep their labels underneath' },
+      { id: '06-contact', route: '/', mobileOnly: true, selector: '#contact', caption: 'Mobile — the shirt photo sits above the heading and the number to call' },
+      { id: '07-air-conditioning', route: '/air-conditioning', mobileOnly: true, caption: 'Mobile — the air conditioning page opens on a large photo of the smiling technician' },
+      { id: '08-careers', route: '/careers', mobileOnly: true, caption: 'Mobile — the four crew portraits sit two by two under the headline' },
     ],
   },
 };

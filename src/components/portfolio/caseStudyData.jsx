@@ -2708,7 +2708,7 @@ export const CASE_STUDIES = {
   'brady-electrical': {
     slug: 'brady-electrical',
     name: 'Brady Electrical',
-    oneLiner: 'A site for a Perth electrician built around a live single-line diagram of the metro — feeders energise out from the depot and each suburb powers on as the page loads.',
+    oneLiner: 'A site for a Perth electrician built around photos from its own branding shoot, in the charcoal and lime of the Brady uniform.',
     client: 'Brady Electrical Services',
     location: 'Neerabup, Perth WA',
     timeline: '2 weeks',
@@ -2729,45 +2729,56 @@ export const CASE_STUDIES = {
     cover: null,
     brandColor: '#547C2A',
     thumbnail: '/captures/bradyelectrical-com-au/desktop/01-hero.png',
+    /* Straight apostrophe: photoCredit is set in B612 Mono. The shoot is
+       Tom's own (work_log 1695 and 1716), so the photos are credited as
+       Brady's, the same way Tidy Gardens' are. */
+    photoCredit: 'The photos in these screenshots are Brady Electrical\'s own.',
 
-    overview: 'Brady Electrical Services is a licensed electrical contractor (EC15752) working out of Neerabup and covering the Perth metro: domestic and commercial work, split-system air conditioning, property maintenance for landlords and agents, and heavy industrial work. The firm positions itself on "15+ years on the tools" and a "mining-grade standard", and that range — an underground control panel and a living-room split system on the same page — is the thing the site had to carry. The build replaced an ageing WordPress presence on the same domain, so the old URL set was mapped to permanent redirects before the cutover rather than left to 404. Rather than reach for stock imagery, the homepage opens on a hand-built single-line diagram of the Perth metro: real coastline, river and lake geometry projected from OpenStreetMap data, with copper feeders running from the Neerabup depot out to each suburb Brady actually services. On load the network energises — feeders draw in sequence, and each town label powers on as the current reaches it, with a haptic tick on supporting devices. It doubles as the service-area map, so the most decorative element on the page is also the most informative. Around it sits a conventional, conversion-focused local-trade site done carefully: four service lines, the brand values rendered as a signed commissioning certificate instead of an icon row, a gallery of Brady\'s own job photography, a four-step process, reviews, an FAQ marked up for search, a dedicated air-conditioning landing page with a room-size calculator, a careers page, and a quote form that delivers straight to the business inbox. Every page is statically rendered with its own metadata and structured data.',
+    overview: 'Brady Electrical Services is a licensed electrical contractor (EC15752) working out of Neerabup and covering the Perth metro: domestic and commercial work, split-system air conditioning, property maintenance for landlords and agents, and heavy industrial work. The firm positions itself on "15+ years on the tools" and a "mining-grade standard". That range is the thing the site had to carry: an underground control panel and a living-room split system on the same page. The build replaced an ageing WordPress presence on the same domain, so the old URL set was mapped to permanent redirects before the cutover and old links still land on a page. A redesign that went live on 10 December 2026 rebuilt the site around photos from Brady\'s own branding shoot, in the charcoal of the Brady polo and the lime of its sleeve trim, which is also the logo green. Each of its three pages opens on its headline above a run of those photos. They start in black and white and turn to colour as a lime band runs beneath them. The single-line diagram of the Perth metro now sits beside the FAQ: real coastline, river and lake geometry projected from OpenStreetMap data, with feeders running from the Neerabup depot out to the eight areas Brady lists as its service area. When it scrolls into view the feeders energise and each area\'s label turns green as the current reaches it. It doubles as the service-area map, beside the question "Do you cover my suburb?". Around the photos sits a conventional, conversion-focused local-trade site done carefully: four service lines, each with its own photo, the business\'s four values on a charcoal panel, a ten-photo gallery of recent work, a four-step process, reviews, an FAQ marked up for search, a dedicated air-conditioning page, a careers page, and a quote form that delivers straight to the business inbox. Every page is statically rendered with its own metadata and structured data.',
 
+    /* Retaken 10 Dec 2026 from the live redesign (brady-electrical PR #4,
+       109c713) by recapture.mjs bradyelectrical-com-au. The first set was shot
+       on 9 Aug 2026. Captions match recapture.config.mjs. */
     screenshots: [
-      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits beside a live single-line diagram of the Perth metro that energises on load, tracing feeders from the Neerabup depot out to each serviced suburb' },
-      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — the four lines of work (domestic & commercial, air conditioning, real estate maintenance, mining & industrial), each card carrying its own capability list and enquiry link' },
-      { url: '/captures/bradyelectrical-com-au/desktop/03-standard.png', caption: 'Workmanship standard — the brand values presented as a signed-off commissioning certificate with a licence number and pass column, instead of a row of icons' },
-      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — Brady\'s own job photography in a uniform square grid, each frame tagged by job type from mine site to domestic switchboard' },
-      { url: '/captures/bradyelectrical-com-au/desktop/05-air-conditioning.png', caption: 'Air conditioning — a dedicated landing page for split-system supply and install, with its own hero, licence credentials and fixed-quote call to action' },
-      { url: '/captures/bradyelectrical-com-au/desktop/06-contact.png', caption: 'Contact — the quote request form with field-level validation, beside a call-direct card and the same-business-day response commitment' },
+      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with Brady’s years on the tools and its warranty on a charcoal strip underneath' },
+      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — the first two of four service cards, each opening on its own photo' },
+      { url: '/captures/bradyelectrical-com-au/desktop/03-four-words.png', caption: 'Built on four words — an underground control panel beside a wall-mounted head unit, above the line “Same standard, same care.”' },
+      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — the gallery opens on three of its ten photos, each labelled with the job and its type' },
+      { url: '/captures/bradyelectrical-com-au/desktop/05-coverage.png', caption: 'Questions — the Perth feeder map sits beside the FAQ, which starts with “Do you cover my suburb?”' },
+      { url: '/captures/bradyelectrical-com-au/desktop/06-contact.png', caption: 'Contact — the quote form sits beside a photo of the phone number printed on a Brady work shirt' },
+      { url: '/captures/bradyelectrical-com-au/desktop/07-air-conditioning.png', caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the call button' },
+      { url: '/captures/bradyelectrical-com-au/desktop/08-careers.png', caption: 'Careers — “Good sparks, wanted.” sits above four portraits of the crew' },
     ],
 
     desktopScreenshots: [
-      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits beside a live single-line diagram of the Perth metro that energises on load, tracing feeders from the Neerabup depot out to each serviced suburb' },
-      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — the four lines of work (domestic & commercial, air conditioning, real estate maintenance, mining & industrial), each card carrying its own capability list and enquiry link' },
-      { url: '/captures/bradyelectrical-com-au/desktop/03-standard.png', caption: 'Workmanship standard — the brand values presented as a signed-off commissioning certificate with a licence number and pass column, instead of a row of icons' },
-      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — Brady\'s own job photography in a uniform square grid, each frame tagged by job type from mine site to domestic switchboard' },
-      { url: '/captures/bradyelectrical-com-au/desktop/05-air-conditioning.png', caption: 'Air conditioning — a dedicated landing page for split-system supply and install, with its own hero, licence credentials and fixed-quote call to action' },
-      { url: '/captures/bradyelectrical-com-au/desktop/06-contact.png', caption: 'Contact — the quote request form with field-level validation, beside a call-direct card and the same-business-day response commitment' },
+      { url: '/captures/bradyelectrical-com-au/desktop/01-hero.png', caption: 'Hero — the headline sits above a run of photos from Brady’s branding shoot, with Brady’s years on the tools and its warranty on a charcoal strip underneath' },
+      { url: '/captures/bradyelectrical-com-au/desktop/02-services.png', caption: 'Services — the first two of four service cards, each opening on its own photo' },
+      { url: '/captures/bradyelectrical-com-au/desktop/03-four-words.png', caption: 'Built on four words — an underground control panel beside a wall-mounted head unit, above the line “Same standard, same care.”' },
+      { url: '/captures/bradyelectrical-com-au/desktop/04-recent-work.png', caption: 'Recent work — the gallery opens on three of its ten photos, each labelled with the job and its type' },
+      { url: '/captures/bradyelectrical-com-au/desktop/05-coverage.png', caption: 'Questions — the Perth feeder map sits beside the FAQ, which starts with “Do you cover my suburb?”' },
+      { url: '/captures/bradyelectrical-com-au/desktop/06-contact.png', caption: 'Contact — the quote form sits beside a photo of the phone number printed on a Brady work shirt' },
+      { url: '/captures/bradyelectrical-com-au/desktop/07-air-conditioning.png', caption: 'Air conditioning — the page opens on its own strip of shoot photos, ending on a smiling technician under the call button' },
+      { url: '/captures/bradyelectrical-com-au/desktop/08-careers.png', caption: 'Careers — “Good sparks, wanted.” sits above four portraits of the crew' },
     ],
 
     mobileScreenshots: [
-      { url: '/captures/bradyelectrical-com-au/mobile/01-hero.png', caption: 'Mobile — the hero reflows to a single column with a call/quote bar pinned to the bottom of the viewport' },
-      { url: '/captures/bradyelectrical-com-au/mobile/02-services.png', caption: 'Mobile — service cards stack to one column, each keeping its full capability list' },
-      { url: '/captures/bradyelectrical-com-au/mobile/03-standard.png', caption: 'Mobile — the workmanship certificate narrows to a single column while keeping the item / result reading' },
-      { url: '/captures/bradyelectrical-com-au/mobile/04-recent-work.png', caption: 'Mobile — the job gallery in single-column square frames with the job-type tag under each photo' },
-      { url: '/captures/bradyelectrical-com-au/mobile/05-air-conditioning.png', caption: 'Mobile — the air-conditioning landing page with credentials wrapped to two columns' },
-      { url: '/captures/bradyelectrical-com-au/mobile/06-contact.png', caption: 'Mobile — the quote form stacked beneath the call-direct card' },
+      { url: '/captures/bradyelectrical-com-au/mobile/01-hero.png', caption: 'Mobile — the photos stack under the headline, with a call and quote bar pinned to the foot of the screen' },
+      { url: '/captures/bradyelectrical-com-au/mobile/02-services.png', caption: 'Mobile — each service card stacks to one column with its photo above the words' },
+      { url: '/captures/bradyelectrical-com-au/mobile/03-four-words.png', caption: 'Mobile — the two photos sit above the charcoal panel, where the four words begin' },
+      { url: '/captures/bradyelectrical-com-au/mobile/04-recent-work.png', caption: 'Mobile — the gallery photos keep their labels underneath' },
+      { url: '/captures/bradyelectrical-com-au/mobile/06-contact.png', caption: 'Mobile — the shirt photo sits above the heading and the number to call' },
+      { url: '/captures/bradyelectrical-com-au/mobile/07-air-conditioning.png', caption: 'Mobile — the air conditioning page opens on a large photo of the smiling technician' },
+      { url: '/captures/bradyelectrical-com-au/mobile/08-careers.png', caption: 'Mobile — the four crew portraits sit two by two under the headline' },
     ],
 
     delivered: [
       'Complete website — design, build, content structuring and deployment',
       'Animated single-line diagram of the Perth metro, energising outward from the Neerabup depot, doubling as the service-area map',
+      'A December 2026 redesign around the photos from Brady\'s own branding shoot',
       'Four service lines, each with its own capability list and enquiry path',
-      'Workmanship standard presented as a signed commissioning certificate',
-      'Job-photography gallery in a uniform grid, tagged by job type',
+      'Job-photography gallery of ten photos, each labelled with the job and its type',
       'Four-step process explainer from first call to final test',
-      'Dedicated air-conditioning landing page with brand line-up and specials',
-      'Room-size calculator returning a capacity and indicative install price',
+      'Dedicated air-conditioning landing page with the brand line-up',
       'Careers page with vacancies and an application path',
       'Quote form with field-level validation and server-side delivery',
       'FAQ marked up as FAQPage structured data',
@@ -2775,15 +2786,14 @@ export const CASE_STUDIES = {
     ],
 
     features: [
-      'Animated single-line diagram of the Perth metro — feeders energise outward from the Neerabup depot on page load and each suburb label powers on as the current reaches it',
+      'Each page opens on its headline above a run of branding-shoot photos that turn from black and white to colour as a lime band runs beneath them',
+      'Animated single-line diagram of the Perth metro — feeders energise outward from the Neerabup depot when the map scrolls into view, and each area\'s label turns green as the current reaches it',
       'The map doubles as the service-area map: every node is a suburb the business actually covers, with a spur out to the Goldfields for mine work',
-      'Haptic feedback on supporting devices as each node energises, and a master switch to replay the sequence',
-      'Four service lines, each with its own capability list and enquiry link',
-      'Workmanship standard rendered as a signed commissioning certificate — licence number, item/result rows and a certifying name',
-      'Real job-photography gallery in a uniform square grid, tagged by job type',
+      'Four service lines, each with its own capability list and a link to enquire or read more',
+      'The four values set in lime on a charcoal panel, each with a line on what it means',
+      'Ten-photo gallery of recent work, each photo labelled with the job and its type',
       'Four-step "first call to final test" process explainer',
-      'Dedicated air-conditioning landing page with brand line-up and a specials table',
-      'Room-size calculator on the AC page that recommends a capacity from floor area and returns an indicative install price',
+      'Dedicated air-conditioning landing page with a brand line-up and a service-and-clean section',
       'Careers page with current vacancies and an application path',
       'Quote request form with field-level validation and server-side delivery',
       'FAQ accordion marked up as FAQPage structured data for search',
@@ -2805,33 +2815,31 @@ export const CASE_STUDIES = {
 
     integrations: [
       'Resend for transactional email — quote enquiries post to a server-side route and land in the business inbox',
-      'OpenStreetMap coastline, river and lake geometry, projected and simplified to draw the hero map (credited on the map itself)',
+      'OpenStreetMap coastline, river and lake geometry, projected and simplified to draw the service-area map (credited on the map itself)',
       'Electrician / LocalBusiness and FAQPage JSON-LD, plus an XML sitemap and robots.txt',
       'Click-to-call and mailto links wired through the header, mobile bar and footer',
       'Permanent redirects from the previous WordPress URL set to their new equivalents',
     ],
 
     performance: [
-      'Measured on the live site from Perth (headless Chromium, desktop 1440x900, Vercel syd1 edge): 47 ms time to first byte, largest contentful paint around 0.55 s, DOM content loaded around 0.5 s',
-      'Homepage loads in roughly 30 requests for about 540 kB total',
+      'Measured on the August 2026 build from Perth (headless Chromium, desktop 1440x900, Vercel syd1 edge): 47 ms time to first byte, largest contentful paint around 0.55 s, DOM content loaded around 0.5 s',
+      'That build\'s home page loaded in roughly 30 requests for about 540 kB total',
       'Job photography served as AVIF through the Next.js image pipeline and sized per breakpoint',
       'Fonts self-hosted and subset at build time — no third-party font requests',
       'All three pages statically rendered with their own metadata and structured data',
-      'The hero map is inline SVG rather than an image, so it stays sharp at any size and costs no extra request',
+      'The map is inline SVG, so it stays sharp at any size and costs no extra request',
     ],
 
     challenges: [
       'Replacing a live WordPress site on the same domain without losing its search footprint — the old URL set was mapped to permanent redirects before the cutover',
       'Finding a device that makes a trade site memorable without tipping into gimmick: the single-line diagram is drawn from real geography and earns its place by doubling as the service-area map',
-      'Drawing a recognisable Perth metro at hero scale — coastline, river and lakes had to be simplified enough to stay legible beside feeder lines and suburb labels',
-      'Making the load-time animation read as "power arriving" rather than decoration, and having it resolve instantly for anyone who has asked for reduced motion',
-      'Turning a mixed set of on-site phone photographs, mostly portrait, into a gallery that reads as a considered set rather than a camera roll',
-      'Structuring the air-conditioning specials so pricing can be withheld and reinstated from content alone, so the page never shows figures that have aged out',
+      'Drawing a recognisable Perth metro as a diagram — coastline, river and lakes had to be simplified enough to stay legible beside feeder lines and suburb labels',
+      'Making the animation read as "power arriving", and having it resolve instantly for anyone who has asked for reduced motion',
+      'Turning a mixed set of on-site phone photographs, mostly portrait, into a gallery that reads as a considered set',
+      'Structuring the air-conditioning price table so it can be switched off and back on from content alone',
     ],
 
     improvements: [
-      'Settle www against the apex domain — hosting currently serves www as primary while the canonical tags and sitemap point at the apex',
-      'Reinstate air-conditioning pricing once a current list is supplied; the table already supports it behind a single content flag',
       'Pull live Google Business Profile reviews in place of hand-entered testimonials',
       'Give the client an admin or CMS for the job gallery, reviews and vacancies',
       'Extend the map into a per-suburb view surfacing recent jobs in each area',
@@ -3821,6 +3829,320 @@ export const CASE_STUDIES = {
     improvements: [],
   },
 
+  /* The other four finished, paid logo jobs (Caleb, 10 Dec 2026: "Need the
+     logo designs I've been apart of to show in the portfolio logo section").
+     The same four sit on the ring on /logo-design (logoJobs.js), so the two
+     agree. Every fact comes from the brain (each client's records, read
+     10 Dec 2026) or from the job's final pack in
+     Projects/Clients, which is never committed: its read-me gives the
+     versions and the colour codes, and the files were counted on 10 Dec.
+     The pictures are rendered from the pack's own SVG files by
+     scripts/logo-case-studies.mjs. Each says what was handed over and
+     nothing more: not what an owner's original logo was made with, no
+     concept work, and no testimonial (none has been approved). No person is
+     named. */
+
+  /* Next Gen also has a website job that isn't live yet, so the logo study
+     keeps a slug of its own and the website can take the plain name later.
+     The final files went over in October 2026 (the brain's records, and the
+     pack's README says "Version 1, October 2026"). The day isn't on record,
+     so there's no firstDeployed and the markup carries no date. The README
+     calls NEXT GEN custom lettering, and the job was a redraw, so the copy
+     says the lettering is custom without claiming it was designed here. */
+  'next-gen-water-systems-logo': {
+    slug: 'next-gen-water-systems-logo',
+    name: 'Next Gen Water Systems',
+    oneLiner: 'The logo of a whole-house water filter business, redrawn as vector, with a compact version for small spaces and an embroidery version for shirts and caps.',
+    client: 'Next Gen Water Systems, a water filter business',
+    location: '',
+    timeline: 'Final files in October 2026',
+    budget: '',
+    role: 'Solo (redraw, compact and embroidery cuts, files, guide)',
+    liveUrl: '',
+    year: '2026',
+    category: 'logo_design',
+    tags: ['Logo Design', 'Vector Redraw', 'Embroidery', 'Water Filters'],
+    featured: false,
+    budgetOrder: 0,
+
+    cover: '/covers/next-gen-water-systems-logo.png',
+    coverAlt: 'The Next Gen Water Systems logo in white',
+    brandColor: '#17191C',
+    backdropStyle: { backgroundColor: '#17191C' },
+    shareImage: '/covers/next-gen-water-systems-logo-share.jpg',
+    thumbnail: '/captures/next-gen-water-systems-logo/versions/01-full-charcoal.png',
+    sectionTitles: { screenshots: 'The three main versions in each colour', features: 'The colours the files use' },
+
+    overview: 'Next Gen Water Systems sells a whole-house water filter system. The business already had a logo, and the job was to redraw it as vector so it stays sharp at any size. NEXT GEN is custom lettering. WATER SYSTEMS and the tagline are set in Hanken Grotesk and turned into shapes, so nobody needs the font to use the files. There are three versions. The full logo has the rule and the tagline, for signs and anywhere with room. The compact logo keeps NEXT GEN and WATER SYSTEMS for small spaces like a website header. The embroidery version is the compact layout with a heavier second line, for shirts and caps. Each one comes in charcoal, black and white. The final files went over in October 2026 as SVG, PDF and PNG, with a two-page guide.',
+
+    screenshots: [
+      { url: '/captures/next-gen-water-systems-logo/versions/01-full-charcoal.png', caption: 'The full logo in charcoal, on white' },
+      { url: '/captures/next-gen-water-systems-logo/versions/02-full-black.png', caption: 'The full logo in black, on white' },
+      { url: '/captures/next-gen-water-systems-logo/versions/03-full-white.png', caption: 'The full logo in white, on the brand\'s charcoal' },
+      { url: '/captures/next-gen-water-systems-logo/versions/04-compact-charcoal.png', caption: 'The compact logo in charcoal, on white' },
+      { url: '/captures/next-gen-water-systems-logo/versions/05-compact-black.png', caption: 'The compact logo in black, on white' },
+      { url: '/captures/next-gen-water-systems-logo/versions/06-compact-white.png', caption: 'The compact logo in white, on the brand\'s charcoal' },
+      { url: '/captures/next-gen-water-systems-logo/versions/07-embroidery-charcoal.png', caption: 'The embroidery version in charcoal, on white' },
+      { url: '/captures/next-gen-water-systems-logo/versions/08-embroidery-black.png', caption: 'The embroidery version in black, on white' },
+      { url: '/captures/next-gen-water-systems-logo/versions/09-embroidery-white.png', caption: 'The embroidery version in white, on the brand\'s charcoal' },
+    ],
+
+    delivered: [
+      'The logo redrawn as vector, custom NEXT GEN lettering included',
+      'WATER SYSTEMS and the tagline set in Hanken Grotesk and turned into shapes, so no font needs installing',
+      'Three versions: the full logo, the compact logo, and the embroidery version for shirts and caps',
+      'Each version in charcoal, black and white',
+      'A two-tone full logo as well, with its second line in deep blue',
+      'SVG masters for a designer or the web, and vector PDFs for printers and sign writers',
+      'See-through PNGs 3,000 and 1,200 pixels wide, and 1,080-pixel squares for profile pictures',
+      'A two-page guide that shows the versions and how to use them',
+    ],
+
+    features: [
+      'Charcoal #17191C, RGB 23 25 28, for the main versions',
+      'Deep blue #094A8A, for the second line of the two-tone full logo',
+    ],
+
+    stack: [],
+    integrations: [],
+    performance: [],
+    challenges: [],
+    improvements: [],
+  },
+
+  /* Refine Auto: the Logo Rebuild, agreed 4 Nov 2026 (brain, clients row
+     refine-auto). Its read-me is dated 7 Nov 2026, the pack holds 147 files
+     and the read-me, and the owners chose the dark grey R from the
+     five-page round-one proof. /logo-design links the study from its
+     package. */
+  'refine-auto': {
+    slug: 'refine-auto',
+    name: 'Refine Auto',
+    oneLiner: 'A mobile paint repair business\'s logo, redrawn as vector in 20 versions, from a metallic finish for screens to a simplified cut for embroidery.',
+    client: 'Refine Auto, a mobile paint repair business',
+    location: '',
+    timeline: 'Three days from go-ahead to final files (4 – 7 Nov 2026)',
+    budget: '',
+    role: 'Solo (redraw, metallic finish, print files, read-me)',
+    liveUrl: '',
+    year: '2026',
+    category: 'logo_design',
+    logoPackage: 'logo-rebuild',
+    tags: ['Logo Design', 'Vector Redraw', 'Print Files', 'Automotive'],
+    featured: false,
+    budgetOrder: 0,
+
+    cover: '/covers/refine-auto.png',
+    coverAlt: 'The Refine Auto logo in white',
+    brandColor: '#00469D',
+    backdropStyle: { backgroundColor: '#00469D' },
+    shareImage: '/covers/refine-auto-share.jpg',
+    thumbnail: '/captures/refine-auto/versions/01-full-metallic.png',
+    sectionTitles: { screenshots: 'Every version we handed over', features: 'The colours the files use' },
+
+    overview: 'Refine Auto is a mobile SMART repair business. It fixes paint damage at the customer\'s place. The business already had a logo, and C4 redrew it as vector in colours taken from the original. There are three versions. The full logo carries MOBILE SMART REPAIRS under the name, with a line either side. The simplified logo leaves the small lettering off and opens up the gaps, for embroidery and small sizes. The icon is the RA mark on its own, for profile pictures and website tabs. The full logo and the icon also have a metallic finish with smooth gradients. Every version comes in flat colour, in a flat version for dark backgrounds, and in four single colours: blue, charcoal, black and white. The owners picked the dark grey for the R from a five-page proof. The final files went over in November 2026, with a read-me that says which file to use where, down to the one for the sign writer doing the van.',
+
+    screenshots: [
+      { url: '/captures/refine-auto/versions/01-full-metallic.png', caption: 'The full logo with its metallic finish, on white' },
+      { url: '/captures/refine-auto/versions/02-full-flat-colour.png', caption: 'The full logo in flat colour, on white' },
+      { url: '/captures/refine-auto/versions/03-full-flat-colour-for-dark.png', caption: 'The full logo in flat colour for dark backgrounds, on the brand\'s charcoal' },
+      { url: '/captures/refine-auto/versions/04-full-blue.png', caption: 'The full logo in one colour blue, on white' },
+      { url: '/captures/refine-auto/versions/05-full-charcoal.png', caption: 'The full logo in one colour charcoal, on white' },
+      { url: '/captures/refine-auto/versions/06-full-black.png', caption: 'The full logo in one colour black, on white' },
+      { url: '/captures/refine-auto/versions/07-full-white.png', caption: 'The full logo in white, on the brand\'s charcoal' },
+      { url: '/captures/refine-auto/versions/08-icon-metallic.png', caption: 'The RA icon with its metallic finish, on white' },
+      { url: '/captures/refine-auto/versions/09-icon-flat-colour.png', caption: 'The RA icon in flat colour, on white' },
+      { url: '/captures/refine-auto/versions/10-icon-flat-colour-for-dark.png', caption: 'The RA icon in flat colour for dark backgrounds, on the brand\'s charcoal' },
+      { url: '/captures/refine-auto/versions/11-icon-blue.png', caption: 'The RA icon in one colour blue, on white' },
+      { url: '/captures/refine-auto/versions/12-icon-charcoal.png', caption: 'The RA icon in one colour charcoal, on white' },
+      { url: '/captures/refine-auto/versions/13-icon-black.png', caption: 'The RA icon in one colour black, on white' },
+      { url: '/captures/refine-auto/versions/14-icon-white.png', caption: 'The RA icon in white, on the brand\'s charcoal' },
+      { url: '/captures/refine-auto/versions/15-simplified-flat-colour.png', caption: 'The simplified logo in flat colour, on white' },
+      { url: '/captures/refine-auto/versions/16-simplified-flat-colour-for-dark.png', caption: 'The simplified logo in flat colour for dark backgrounds, on the brand\'s charcoal' },
+      { url: '/captures/refine-auto/versions/17-simplified-blue.png', caption: 'The simplified logo in one colour blue, on white' },
+      { url: '/captures/refine-auto/versions/18-simplified-charcoal.png', caption: 'The simplified logo in one colour charcoal, on white' },
+      { url: '/captures/refine-auto/versions/19-simplified-black.png', caption: 'The simplified logo in one colour black, on white' },
+      { url: '/captures/refine-auto/versions/20-simplified-white.png', caption: 'The simplified logo in white, on the brand\'s charcoal' },
+    ],
+
+    delivered: [
+      'The logo redrawn as vector, in colours taken from the original',
+      'Three versions: the full logo, a simplified logo for embroidery and small sizes, and the RA icon',
+      'A metallic finish with smooth gradients for the full logo and the icon',
+      'Every version in flat colour, in flat colour for dark backgrounds, in one colour blue, charcoal or black, and in white',
+      'A thin gap between the R and the A in the flat, one-colour and white versions, so both letters still read',
+      'An SVG, a screen PDF, a print PDF in CMYK, see-through PNGs and a JPEG of every version',
+      'Smallest sizes for the simplified logo: 90 mm wide for embroidery, 40 mm in print and 140 pixels on screen',
+      '147 files in all, with a read-me that says which file to use where',
+      'A five-page proof before anything was final, from which the owners picked the dark grey for the R',
+    ],
+
+    features: [
+      'Blue #00469D, RGB 0 70 157, CMYK 99 76 1 0',
+      'Grey #5A5E60, RGB 90 94 96, CMYK 60 48 46 36, for the R',
+      'Charcoal #323637, RGB 50 54 55, CMYK 71 59 56 63',
+      'Light silver #B8BBBE and light blue #01A3F5, for the versions made for dark backgrounds',
+      'Black #000000, printed in black ink alone',
+      'Every colour apart from black was taken from the original logo. The CMYK values are for standard coated printing (FOGRA39).',
+    ],
+
+    stack: [],
+    integrations: [],
+    performance: [],
+    challenges: [],
+    improvements: [],
+  },
+
+  /* TDazzzle Collective: the go-ahead was 21 Oct 2026 and the final files
+     went over in November 2026 (the read-me: "Final artwork, November
+     2026"). The pack holds 122 files and the read-me. The gift box and
+     pouch files hadn't been made when it went, so they aren't claimed.
+     Neither this study nor the ring on /logo-design says who drew the marks. */
+  'tdazzzle-collective': {
+    slug: 'tdazzzle-collective',
+    name: 'TDazzzle Collective',
+    oneLiner: 'TDazzzle Collective\'s logo and TDC monogram as final vector artwork, with a print plate for each finish and a 45 mm round label.',
+    client: 'TDazzzle Collective',
+    location: '',
+    timeline: 'Go-ahead 21 Oct 2026, final files in November 2026',
+    budget: '',
+    role: 'Final artwork and print plates for both marks',
+    liveUrl: '',
+    year: '2026',
+    category: 'logo_design',
+    tags: ['Logo Design', 'Monogram', 'Foil Plates', 'Label'],
+    featured: false,
+    budgetOrder: 0,
+
+    cover: '/covers/tdazzzle-collective.png',
+    coverAlt: 'The TDazzzle Collective logo in rose gold',
+    brandColor: '#1B1918',
+    backdropStyle: { backgroundColor: '#1B1918' },
+    shareImage: '/covers/tdazzzle-collective-share.jpg',
+    thumbnail: '/captures/tdazzzle-collective/versions/01-logo-rose-gold.png',
+    sectionTitles: { screenshots: 'Every version we handed over', features: 'The colours the files use' },
+
+    overview: 'TDazzzle Collective needed its logo and a TDC monogram as final artwork for its packaging and a 45 mm round label. The word collective is set in Bellefair and turned into outlines, so no font is needed. The logo is the full lock-up, for larger jobs like the gift box and signs. The monogram is for small spaces like the label or a social media avatar. Each mark comes in rose gold, blush, nude, black and white, plus a one-colour version that prints as a single named foil colour. Foil printers generally ask for lines of at least 0.3 mm. So the print plates use a slightly heavier copy of each mark, with every edge moved out by 0.07 mm on the logo at 90 mm wide. The label comes on blush and on black, with the foil and the cut line on their own layers. The final files went over in November 2026, with a brand guide that sets the clear space and the smallest sizes.',
+
+    screenshots: [
+      { url: '/captures/tdazzzle-collective/versions/01-logo-rose-gold.png', caption: 'The logo in rose gold, on white' },
+      { url: '/captures/tdazzzle-collective/versions/02-logo-blush.png', caption: 'The logo in blush, on the brand\'s black' },
+      { url: '/captures/tdazzzle-collective/versions/03-logo-nude.png', caption: 'The logo in nude, on white' },
+      { url: '/captures/tdazzzle-collective/versions/04-logo-black.png', caption: 'The logo in black, on white' },
+      { url: '/captures/tdazzzle-collective/versions/05-logo-white.png', caption: 'The logo in white, on the brand\'s black' },
+      { url: '/captures/tdazzzle-collective/versions/06-logo-one-colour.png', caption: 'The one-colour logo, as the screen preview of its single foil colour' },
+      { url: '/captures/tdazzzle-collective/versions/07-monogram-rose-gold.png', caption: 'The TDC monogram in rose gold, on white' },
+      { url: '/captures/tdazzzle-collective/versions/08-monogram-blush.png', caption: 'The TDC monogram in blush, on the brand\'s black' },
+      { url: '/captures/tdazzzle-collective/versions/09-monogram-nude.png', caption: 'The TDC monogram in nude, on white' },
+      { url: '/captures/tdazzzle-collective/versions/10-monogram-black.png', caption: 'The TDC monogram in black, on white' },
+      { url: '/captures/tdazzzle-collective/versions/11-monogram-white.png', caption: 'The TDC monogram in white, on the brand\'s black' },
+      { url: '/captures/tdazzzle-collective/versions/12-monogram-one-colour.png', caption: 'The one-colour monogram, as the screen preview of its single foil colour' },
+    ],
+
+    delivered: [
+      'The TDazzzle Collective logo and the TDC monogram as final vector artwork',
+      'Each mark in rose gold, blush, nude, black and white, and in one colour for a single ink or foil',
+      'RGB files for screens and CMYK files for print, as SVG, PDF, EPS and PNG',
+      'A foil plate for each mark, with plates for embossing and engraving, as PDF and EPS',
+      'The 45 mm round label on blush and on black, with the foil and the cut line on their own layers',
+      'A brand guide that sets the clear space and the smallest sizes',
+      '122 files in all, with a read-me that says which file to use where',
+    ],
+
+    features: [
+      'Rose gold #B87562, RGB 184 117 98, CMYK 22 58 56 12',
+      'Blush #E4B4A7, RGB 228 180 167, CMYK 9 35 32 1',
+      'Nude #BD876D, RGB 189 135 109, CMYK 22 49 54 11',
+      'Black #1B1918, RGB 27 25 24, CMYK 72 68 63 84',
+      'White, for the reversed files on dark backgrounds',
+      'The black CMYK files of each mark use black ink alone, so fine lines can\'t fall out of register',
+      'Rose gold on a screen is a flat stand-in. The real rose gold comes from the printer\'s foil.',
+    ],
+
+    stack: [],
+    integrations: [],
+    performance: [],
+    challenges: [],
+    improvements: [],
+  },
+
+  /* Black Market Games: the go-ahead was 17 Nov 2026 (brain, clients row
+     black-market-games). The final files were sent on 3 Dec 2026 and an
+     updated set followed on 4 Dec (the read-me says so). The pack holds 104
+     files and the read-me. The colours are the read-me's own. Its
+     firstDeployed is the day the final files were sent. */
+  'black-market-games': {
+    slug: 'black-market-games',
+    name: 'Black Market Games',
+    oneLiner: 'A trading card store\'s logo, redrawn as vector, with a brushed-metal finish for screens and a flat finish for print.',
+    client: 'Black Market Games, a trading card and games store',
+    location: '',
+    timeline: '16 days from go-ahead to final files (17 Nov – 3 Dec 2026)',
+    budget: '',
+    role: 'Solo (redraw, two finishes, print files, read-me)',
+    liveUrl: '',
+    year: '2026',
+    firstDeployed: '2026-12-03',
+    category: 'logo_design',
+    tags: ['Logo Design', 'Vector Redraw', 'Print Files', 'Trading Cards'],
+    featured: false,
+    budgetOrder: 0,
+
+    cover: '/covers/black-market-games.png',
+    coverAlt: 'The Black Market Games logo in brushed silver and purple',
+    brandColor: '#000000',
+    backdropStyle: { backgroundColor: '#000000' },
+    shareImage: '/covers/black-market-games-share.jpg',
+    thumbnail: '/captures/black-market-games/versions/01-full-screen.png',
+    sectionTitles: { screenshots: 'Every version we handed over', features: 'The colours the files use' },
+
+    overview: 'Black Market Games sells trading cards and tabletop games online. The owner asked for the logo the business already had to be redrawn as vector, with the irregularities taken out and the banner text centred. Every part of the redraw is its own named shape, so any piece can be edited on its own in Affinity Designer. There are three layouts. The full logo carries the TRADING CARDS • COLLECTIBLES banner. The mid-size logo leaves the banner off so it can sit smaller. The favicon is just the three cards and the gem, for profile pictures and website tabs. Each layout has a screen finish in brushed silver and purple with its shading, and a print finish in the same colours as solid areas. One-colour versions in black and in white cover packing slips and stamps, and a simple mark in thick lines covers sizes too small for the detail. The purple and the silver were measured from the owner\'s original files. The final files went over on 3 December 2026, and an updated set followed the next day.',
+
+    screenshots: [
+      { url: '/captures/black-market-games/versions/01-full-screen.png', caption: 'The full logo with its screen finish, on black' },
+      { url: '/captures/black-market-games/versions/02-full-print.png', caption: 'The full logo with its print finish, on black' },
+      { url: '/captures/black-market-games/versions/03-full-black.png', caption: 'The full logo in one colour black, on white' },
+      { url: '/captures/black-market-games/versions/04-full-white.png', caption: 'The full logo in one colour white, on black' },
+      { url: '/captures/black-market-games/versions/05-mid-size-screen.png', caption: 'The mid-size logo with its screen finish, on black' },
+      { url: '/captures/black-market-games/versions/06-mid-size-print.png', caption: 'The mid-size logo with its print finish, on black' },
+      { url: '/captures/black-market-games/versions/07-mid-size-black.png', caption: 'The mid-size logo in one colour black, on white' },
+      { url: '/captures/black-market-games/versions/08-mid-size-white.png', caption: 'The mid-size logo in one colour white, on black' },
+      { url: '/captures/black-market-games/versions/09-favicon-screen.png', caption: 'The favicon with its screen finish, on black' },
+      { url: '/captures/black-market-games/versions/10-favicon-print.png', caption: 'The favicon with its print finish, on black' },
+      { url: '/captures/black-market-games/versions/11-favicon-black.png', caption: 'The favicon in one colour black, on white' },
+      { url: '/captures/black-market-games/versions/12-favicon-white.png', caption: 'The favicon in one colour white, on black' },
+      { url: '/captures/black-market-games/versions/13-simple-mark-black.png', caption: 'The simple mark in black, on white' },
+      { url: '/captures/black-market-games/versions/14-simple-mark-white.png', caption: 'The simple mark in white, on black' },
+    ],
+
+    delivered: [
+      'The logo redrawn as vector, with the TRADING CARDS • COLLECTIBLES banner centred',
+      'Three layouts: the full logo, a mid-size logo without the banner, and a favicon of the three cards and the gem',
+      'A screen finish in brushed silver and purple, and a flat print finish, for each layout',
+      'One-colour versions in black and in white, and a simple mark for the smallest sizes',
+      'SVG files that open in Affinity Designer with every part as its own named shape',
+      'See-through PNGs in several sizes, and website tab icons at 32, 180 and 512 pixels',
+      'EPS and vector PDF files in CMYK for signs, printing and packaging',
+      '104 files in all, with a read-me that says which file to use where',
+      'Proofs before anything was final, with the versions approved on 2 December 2026',
+    ],
+
+    features: [
+      'Purple #810AF4, RGB 129 10 244, CMYK 88 98 0 0',
+      'Silver #C1BDBA, RGB 193 189 186, CMYK 16 15 15 5',
+      'The gem in four purples, from #A42DFA at its lightest to #3800A4 at its darkest',
+      'Card faces #161616, and black #000000 printed in black ink alone',
+      'The purple and the silver were measured from the owner\'s original files. The CMYK values are for standard coated printing (US SWOP).',
+      'The purple is brighter on screen than printing inks can go, so the read-me suggests matching a Pantone ink for signs and shirts.',
+    ],
+
+    stack: [],
+    integrations: [],
+    performance: [],
+    challenges: [],
+    improvements: [],
+  },
+
   /* C4Site's website (Caleb, 30 Oct 2026: "and the c4 site website"). C4Site
      is the sister business, and its HQ is the source of truth for its offers,
      prices and team, so none of them is stated here: this describes the
@@ -3831,7 +4153,17 @@ export const CASE_STUDIES = {
      Retaken 5 Dec 2026 from the live site, which runs release fd5eb4a, put
      live that evening. The new sentences come from that release, read
      through git, and from the live pages. Sentences that were still true
-     were left as they were. */
+     were left as they were.
+     Checked against the live site again on 10 Dec 2026, sentence by
+     sentence, and every one still holds: the tools hub says 19 guides and
+     links 19, How industries use AI covers 12 industries, It sounded right
+     asked three models fourteen questions, there's a training page for each
+     of the six tools, the templates come as Word or Markdown, the enhancer
+     names Claude Sonnet 5.5, and Turnstile guards both forms and the
+     enhancer. This entry names nobody.
+     Featured since 10 Dec 2026 (Caleb: "C4site needs to go up in the
+     portfolio and web design page as well"), which puts it in the shop
+     window at the top of /Portfolio. */
   'c4site': {
     slug: 'c4site',
     name: 'C4Site',
@@ -3852,7 +4184,7 @@ export const CASE_STUDIES = {
     firstDeployed: '2026-09-30',
     category: 'web_design',
     tags: ['Website', 'Training', 'Astro', 'Cloudflare Workers', 'Perth'],
-    featured: false,
+    featured: true,
     budgetOrder: 0,
 
     cover: null,
@@ -4169,6 +4501,12 @@ export const BUILD_ORDER = [
   'genesis-realty-group',
   // ZaZa Silks' store, launched on zazasilks.site 30 Oct 2026
   'zaza-silks',
+  // the other four logo jobs, added 10 Dec 2026 in the order their final
+  // files went over: Next Gen in October, Refine Auto and TDazzzle in
+  // November, Black Market Games on 3 Dec. Next Gen's went over before
+  // Genesis's but joins the line here, so the posting order already set
+  // doesn't move.
+  'next-gen-water-systems-logo', 'refine-auto', 'tdazzzle-collective', 'black-market-games',
 ];
 
 /* The concepts /Portfolio shows first, as featured cards and in this order,

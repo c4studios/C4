@@ -657,6 +657,7 @@ export default function Contact() {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  aria-required="true"
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
@@ -688,6 +689,7 @@ export default function Contact() {
                   name="email"
                   type="email"
                   autoComplete="email"
+                  aria-required="true"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
@@ -721,6 +723,7 @@ export default function Contact() {
                   id="ct-message"
                   name="message"
                   rows={3}
+                  aria-required="true"
                   value={message}
                   onChange={(e) => {
                     setMessage(e.target.value);

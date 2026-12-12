@@ -193,13 +193,14 @@
 /CaseStudy/people-power    /Portfolio/  302
 /CaseStudy/people-power/   /Portfolio/  302
 
-# Real 404s. This used to be `/*  /index.html  200`, which returned HTTP 200
-# with the homepage for every wrong URL — so any typo, dead backlink or
+# Real 404s. This file used to end with `/*  /index.html  200`, which returned
+# HTTP 200 with the homepage for every wrong URL, so any typo, dead backlink or
 # crawler probe produced another copy of the front page at a new address.
 # Google reads that as a soft 404 and, at worst, as duplicate content across
-# unlimited URLs. Serving 404.html with a 404 status ends it.
-/404       /404.html  404
-/404/      /404.html  404
+# unlimited URLs. There is no catch-all now. When no file and no rule matches,
+# Cloudflare Pages serves the top-level 404.html with a 404 status by itself.
+# Rules with status 404 were here until 3 Dec 2026, but Pages accepts only 200,
+# 301, 302, 303, 307 and 308, so wrangler rejected them and they never ran.
 
 # The splat rules, kept together here after every static rule. Cloudflare Pages
 # allows 2,000 static rules but only 100 dynamic ones, its docs say static
@@ -224,5 +225,3 @@
 # The software section's product pages, retired 9 September 2026, go home.
 /SoftwareProduct/*  /  301
 
-# The catch-all 404 (see "Real 404s" above). It must stay the very last rule.
-/*  /404.html  404

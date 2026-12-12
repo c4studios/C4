@@ -44,7 +44,7 @@ export default {
       heading: 'Search work on two sites in Joondalup and Neerabup',
       cases: [
         { name: 'CIA Solutions', tag: 'Joondalup', summary: 'Its old site and its sister firm’s were chasing the same searches. We rebuilt it and sent the old service pages to the sister firm’s matching pages with permanent redirects, so the search history CIA had built up now points at the firm that does that work.', href: '/CaseStudy/cia-solutions' },
-        { name: 'Brady Electrical', tag: 'Neerabup', summary: 'The new site replaced an old WordPress one on the same domain, so the old addresses were mapped to permanent redirects before the switch. It carries Electrician and FAQ structured data, and its hero map shows each suburb the business covers.', href: '/CaseStudy/brady-electrical' },
+        { name: 'Brady Electrical', tag: 'Neerabup', summary: 'The new site replaced an old WordPress one on the same domain, so the old addresses were mapped to permanent redirects before the switch. It carries Electrician and FAQ structured data, and the map on its home page shows the areas the business covers.', href: '/CaseStudy/brady-electrical' },
       ],
     },
     {
