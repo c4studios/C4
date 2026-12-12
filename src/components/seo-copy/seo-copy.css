@@ -104,7 +104,12 @@
 @media (max-width: 639.98px) {
   .sc-climb { padding-top: 6.25rem; }
   .sc-lede { margin-top: 1.1rem; font-size: 1.05rem; line-height: 1.55; }
-  .sc-actions { flex-wrap: nowrap; gap: 0.9rem; margin-top: 1.4rem; }
+  /* The buttons keep the base rule's wrap: "See the prices" drops under
+     Start only when the two don't fit on one line. A fixed nowrap ran them
+     27px past a 320px screen (measured live 12 Dec 2026), and a px
+     breakpoint missed larger default text, since the buttons are sized in
+     rem. */
+  .sc-actions { gap: 0.9rem; margin-top: 1.4rem; }
   .sc-btn-start { min-height: 52px; padding: 0 1.35rem; letter-spacing: 0.12em; }
   .sc-btn-ghost {
     min-height: 44px; padding: 0 0.2rem; border-color: transparent; letter-spacing: 0.12em;
@@ -113,12 +118,6 @@
   .sc-btn-ghost:hover { background: transparent; color: var(--c4-text); text-decoration-color: currentColor; }
   .sc-try { margin-top: 1.8rem; padding-top: 1.1rem; }
   .sc-chip { padding: 0 0.9rem; font-size: 14.5px; }
-}
-/* Under 360px the two buttons don't fit on one line: kept together they
-   ran 27px past a 320px screen and the whole page scrolled sideways
-   (measured live 12 Dec 2026). "See the prices" goes under Start there. */
-@media (max-width: 359.98px) {
-  .sc-actions { flex-wrap: wrap; }
 }
 
 /* ── the steps ──────────────────────────────────────────────────────── */

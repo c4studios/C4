@@ -205,9 +205,17 @@ export default function Audit() {
     if (!live || !track) return undefined;
     let raf = 0;
     let rest = 0;
+    /* A swipe or a wheel can reach either end while a button has focus.
+       That button is about to be disabled, so focus moves to the other one
+       as the slide changes, the same way go() handles it (review, 12 Dec 2026). */
+    const holdFocus = (i) => {
+      const f = document.activeElement;
+      if (i === LAST && f === nextRef.current) refocusRef.current = prevRef;
+      else if (i === 0 && f === prevRef.current) refocusRef.current = nextRef;
+    };
     const read = () => {
       raf = 0;
-      if (aimRef.current === null) setAt(nearest(track));
+      if (aimRef.current === null) { const i = nearest(track); holdFocus(i); setAt(i); }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(read);
@@ -216,6 +224,7 @@ export default function Audit() {
         const i = nearest(track);
         const swiped = aimRef.current === null;
         aimRef.current = null;
+        if (swiped) holdFocus(i);
         setAt(i);
         setSettled(i);
         if (swiped) setAnnounce(say(i));

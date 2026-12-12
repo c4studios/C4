@@ -267,16 +267,23 @@
    a gap. The deck sits centred, so (100vw - 100%) / 2 is its margin to the
    screen's edge, and the controls step in just far enough to end that gap
    left of the Support button at any width. 100vw counts a desktop
-   scrollbar (10px here, styles/marks.css), which eats half its width from
-   the gap, so from 40rem, where a mouse and a scrollbar are likely, the
-   gap is 16px; phones have no scrollbar taking room and get 8px. On wide
-   screens --deck-pad is already more than this, so nothing moves there. */
+   scrollbar, which eats half its width from the gap. Chrome draws it 15px
+   wide here, not the 10px styles/marks.css asks for, because marks.css
+   also sets scrollbar-color, and Chrome then ignores ::-webkit-scrollbar;
+   Firefox on Windows can draw 17px. So wherever a mouse is likely (from
+   40rem, or a fine pointer in a narrow window) the gap is set at 16px,
+   which leaves at least 7.5px with the widest scrollbar; phones have no
+   scrollbar taking room and get 8px. On wide screens --deck-pad is
+   already more than this, so nothing moves there. */
 .sc-deck-ctrl {
   --ls-clear: 66px;
   position: absolute; right: max(var(--deck-pad), calc(var(--ls-clear) - (100vw - 100%) / 2));
   bottom: 0; height: var(--deck-foot);
   display: flex; align-items: center; gap: 0.5rem;
 }
+/* a narrow window with a mouse: +8px, so the gap holds 8px past the scrollbar
+   without crowding the squares in the foot (review, 12 Dec 2026) */
+@media (pointer: fine) { .sc-deck-ctrl { --ls-clear: 74px; } }
 @media (min-width: 40rem) { .sc-deck-ctrl { --ls-clear: 78px; } }
 .sc-deck-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
