@@ -140,18 +140,20 @@
 
 /* The results page has a frame of its own height, live or still, so the
    swap from the static HTML's still to the live page moves nothing around
-   it. Sized so the frame and the step under it fit one screen together,
-   because the point is to watch the listing move as you press. */
-.sc-climb { --stage-h: clamp(250px, 36svh, 340px); }
+   it. Sized so the frame and the controls under it fit one screen together,
+   because the point is to watch the listing move as you press. On a laptop
+   the frame takes the first screen less the section's top and the control
+   row (about 250px), so the page reads near the size the pinned one did. */
+.sc-climb { --stage-h: clamp(270px, 44svh, 400px); }
 .sc-stage { position: relative; margin: 0; height: var(--stage-h); overflow: hidden; }
 .sc-stage-col { min-width: 0; }
 
 @media (min-width: 640px) {
-  .sc-climb { --stage-h: clamp(320px, 44svh, 460px); }
+  .sc-climb { --stage-h: clamp(320px, 48svh, 480px); }
 }
 
 @media (min-width: 1024px) {
-  .sc-climb { --stage-h: clamp(320px, calc(100svh - 440px), 600px); }
+  .sc-climb { --stage-h: clamp(320px, calc(100svh - 250px), 640px); }
   .sc-climb-grid {
     display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr;
     column-gap: clamp(2.5rem, 5.5vw, 6.5rem);
@@ -195,7 +197,8 @@
 
 .sc-press-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  min-height: 68px; margin-top: 1.1rem; border-top: 1px solid var(--c4-border);
+  min-height: 68px; margin: 0.4rem 0 1.5rem;
+  border-top: 1px solid var(--c4-border); border-bottom: 1px solid var(--c4-border);
 }
 /* the five places in the example, passed ones in ink and the one it holds
    printed solid: the climb at a glance */
@@ -241,10 +244,6 @@
   .sc-press-btn--next { width: 44px; padding: 0; }
   .sc-press-btn-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-/* Under 375px the five places and the buttons don't both fit once the
-   buttons have stepped clear of the Support button; the step's own words
-   still say where the listing sits. */
-@media (max-width: 374.98px) { .sc-press-ranks { display: none; } }
 
 /* Without a script the steps stack, each with its own still of the
    results, and there's nothing to press. */
@@ -387,6 +386,8 @@
 .sc-you-names { display: flex; flex-direction: column; min-width: 0; }
 .sc-you-name { font-size: calc(14 * var(--u)); font-weight: 650; line-height: 1.25; }
 .sc-you-url { font-size: calc(12.5 * var(--u)); line-height: 1.3; color: var(--c4-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the marked address takes full ink: muted on the marker read 3.97:1 (review, 12 Dec 2026) */
+.sc-you-url .sc-sel.is-on { color: var(--c4-text); }
 .sc-you-copy { display: block; }
 .sc-you-title {
   display: block; margin-top: calc(10 * var(--u));
