@@ -206,7 +206,7 @@ const sections = [
   {
     title: '11. Software that helps us decide things',
     content:
-      'Some of our software uses personal information to make, or help us make, decisions. Our forms’ spam checks decide on their own whether a message looks automated. They go by how the form was filled in and how many messages came from one IP address, and Cloudflare Turnstile (section 4) can also turn a message away. A message that fails isn’t delivered to us. Our outreach software has Claude score each business’s public website and mark whether we might be able to help it. It also stops emailing an address on its own when an email bounces or a reply says no. A person reads every email before it goes. Email us if you’d like a decision explained or looked at again.',
+      'Some of our software uses personal information to make, or help us make, decisions. Our forms’ spam checks decide on their own whether a message looks automated. They go by how the form was filled in and how many messages came from one IP address. If we switch on Cloudflare Turnstile (section 4), it can turn a message away too. A message that fails isn’t delivered to us, and some of these checks don’t tell you it failed, so email us if you don’t hear back. Our outreach software has Claude score each business’s public website and mark whether we might be able to help it. That mark decides whether we email a business at all, and the score sets the order. The software also stops emailing an address on its own when an email bounces or a reply says no. A person reads every email before it goes. Email us if you’d like a decision explained or looked at again.',
   },
   {
     title: '12. Complaints',
