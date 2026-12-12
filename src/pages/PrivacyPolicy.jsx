@@ -3,10 +3,15 @@ import useDocumentHead from '@/hooks/useDocumentHead';
 import { breadcrumbSchema } from '@/lib/schema';
 import LegalDocument from '@/components/legal/LegalDocument';
 
-const EFFECTIVE_DATE = '9 December 2026';
+/* EFFECTIVE_DATE is the day this version goes live. This version waits on
+   Caleb's yes: if it goes live after 12 Dec 2026, move EFFECTIVE_DATE to that day. */
+const EFFECTIVE_DATE = '12 December 2026';
 /* The day section 4 was last checked against the live site. After a release
-   that changes section 4, move it and EFFECTIVE_DATE to the day of that check. */
-const CHECKED_ON = '9 December 2026';
+   that changes section 4, move it and EFFECTIVE_DATE to the day of that check.
+   Re-checked 12 Dec 2026 (C4-Internal/cookies/measure/live-2026-12-12): nothing
+   new is stored or loaded since 9 Dec, and every page in the sitemap loads only
+   Cloudflare's analytics script from another company. */
+const CHECKED_ON = '12 December 2026';
 
 /* Section 4 lists what the live site was measured to set and load on
    9 Dec 2026, in a fresh Chrome profile, plus three items read from the code
@@ -14,7 +19,19 @@ const CHECKED_ON = '9 December 2026';
    welcome page's way back (C4-Internal/cookies/FINDINGS.md has the lists and
    the method). If the Site starts storing something new in the browser, or
    loads something from another company, this section changes in the same
-   commit, and so does EFFECTIVE_DATE. */
+   commit, and so does EFFECTIVE_DATE.
+
+   12 Dec 2026: sections 2, 3, 5, 6 and 10 now describe the Lead Engine's
+   web design outreach, read from its live source (C4-Internal/lead-engine/
+   functions-live): engine-scraper reads Yellow Pages listings, engine-research
+   reads each business's homepage, contact and about pages and sends that text to
+   Claude (Anthropic), engine-email-finder looks for a published address, and
+   engine-outreach makes drafts in caleb@c4studios.com.au that a person sends,
+   each with an unsubscribe link. Opt-outs go on one ledger shared with C4Site.
+   The Lead Engine's Supabase project is in ap-southeast-2 (Sydney), read with
+   get_project on 12 Dec 2026. Uploads are off in production (/api/config),
+   so section 2 says "files you send us". C4-Internal/cookies/FINDINGS-2026-12-12.md
+   has the rest. */
 function SourceLink({ href, children }) {
   return (
     <a
@@ -43,15 +60,19 @@ const sections = [
   },
   {
     title: '2. Information we collect',
-    intro: 'We only collect information we reasonably need to run the studio and deliver our services. This falls into two broad categories.',
+    intro: 'We only collect information we reasonably need to run the studio and deliver our services. This falls into three broad categories.',
     items: [
       {
         term: 'Information you give us',
-        def: 'Your name, email address, business name, and the details you include when you submit an enquiry, project brief, support request, or venture idea; files or attachments you upload; and the contents of emails and messages you send us.',
+        def: 'Your name, email address, business name, and the details you include when you submit an enquiry, project brief or support request; any files you send us; and the contents of emails and messages you send us.',
       },
       {
         term: 'Information collected automatically',
-        def: 'Basic technical and usage information such as your device and browser type, approximate location (country), the pages you view, and how you reached the Site, including any campaign or referral tag in a link you followed. Payments are handled by our payment processor, which collects the details needed to process a transaction; we do not store your full card number.',
+        def: 'Basic technical and usage information such as your device and browser type, approximate location (country), the pages you view, the website that sent you, and which of our business cards you scanned if you came from one. Section 4 lists exactly what is recorded. Payments are handled by our payment processor, which collects the details needed to process a transaction; we do not store your full card number.',
+      },
+      {
+        term: 'Information about businesses we may contact',
+        def: 'We look for businesses that might want our help, in public listings such as the Yellow Pages and on their own websites. We keep the business’s name, website, phone number and town, and a work email address it publishes, which can be a person’s. Sometimes we also note the name and role of someone who works there, where they’re published, such as on the business’s own website. We use Claude, an AI model made by Anthropic, to read a business’s public website, find its published contact details and help us write to it. A person reads every email before it goes, and sends it from our own mailbox. Section 10 says how to stop our emails.',
       },
     ],
   },
@@ -62,6 +83,7 @@ const sections = [
       'respond to your enquiries, quotes and support requests;',
       'scope, deliver, support and improve our services;',
       'process payments and manage subscriptions or care plans;',
+      'find businesses that might want our services, and email them about it;',
       'operate, secure and improve the Site and understand how it is used;',
       'protect against spam, fraud and misuse; and',
       'meet our legal, accounting and record-keeping obligations.',
@@ -104,7 +126,7 @@ const sections = [
         term: 'Spam checks on our forms',
         def: (
           <>
-            Our forms check for spam on our own server, from how the form was filled in and how many messages come from one IP address in a short time. They can also use Cloudflare Turnstile, which tells people from bots using your IP address and details about your browser. Turnstile loads only when a page or panel with one of our forms opens. When it runs, it keeps one item in your browser under Cloudflare’s own web address. Cloudflare’s{' '}
+            Our forms check for spam on our own server, from how the form was filled in and how many messages come from one IP address in ten minutes. Our host keeps that count for ten minutes and then drops it. They can also use Cloudflare Turnstile, which tells people from bots using your IP address and details about your browser. Turnstile loads only when a page or panel with one of our forms opens. When it runs, it keeps one item in your browser under Cloudflare’s own web address. Cloudflare’s{' '}
             <SourceLink href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile Privacy Addendum</SourceLink>{' '}
             explains what it collects.
           </>
@@ -144,7 +166,8 @@ const sections = [
       'our payment processor (Stripe), where you buy a product or service;',
       'our booking provider (Cal.com), when you book a call;',
       'the host of our concept sites (Vercel), when you open one with Try it live;',
-      'our database, file storage and email providers, used to receive and manage your enquiries and files; and',
+      'our AI provider (Anthropic), which reads businesses’ public websites and helps us write emails, as section 2 describes;',
+      'our database, file storage and email providers, used to receive and manage your enquiries and files, and to keep our list of businesses and the do-not-email list (Supabase, in Sydney); and',
       'professional advisers or authorities where we are required or permitted by law.',
     ],
     outro: 'Each provider is engaged to handle information only for the purposes we specify.',
@@ -152,7 +175,7 @@ const sections = [
   {
     title: '6. Overseas disclosure',
     content:
-      'Some of our service providers store or process information on servers outside Australia. Where that happens, we take reasonable steps to ensure the information is handled consistently with the Australian Privacy Principles and this policy.',
+      'Some of our service providers store or process information on servers outside Australia, mainly in the United States. Cloudflare, which hosts the Site, is a US company and runs servers in many countries. Resend, which delivers the emails our forms send us, processes them in the United States. Anthropic, our AI provider, is a US company. Where that happens, we take reasonable steps to ensure the information is handled consistently with the Australian Privacy Principles and this policy.',
   },
   {
     title: '7. How we keep it safe',
@@ -172,7 +195,7 @@ const sections = [
   {
     title: '10. Direct marketing',
     content:
-      'If we send you marketing communications, every message includes a way to opt out, and we will honour your request. You can also ask us at any time to stop sending you marketing.',
+      'If we email you about our services, we found your work address on your business’s public listing or website, as section 2 describes. Every email has a link to stop them, and one press is enough. You can also reply and ask, or email us at any time. Your address then goes on a do-not-email list that we share with C4Site, our AI training business, so neither business emails you again. We keep that one address on the list so we never contact you by mistake. If you ask where we found your details, we’ll tell you.',
   },
   {
     title: '11. Complaints',
